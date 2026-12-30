@@ -135,6 +135,24 @@ code { font-family: var(--mono); }
 .project-box { margin-top: 40px; }
 .project-box ol { padding-left: 22px; }
 .project-box li { padding: 3px 0; }
+.exercise-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 28px 0 38px; }
+.exercise-index a { display: flex; align-items: center; gap: 11px; padding: 12px 14px; border: 1px solid #d5e0e9; background: var(--white); color: var(--ink); font-size: 12px; font-weight: 700; text-decoration: none; }
+.exercise-index a:hover { border-color: #337d97; color: #14667d; }
+.exercise-index span { color: #337d97; font: 500 10px var(--mono); }
+.solution-exercise { margin: 34px 0; padding: 27px; border: 1px solid #d5e0e9; background: var(--white); box-shadow: 0 8px 30px rgba(17, 47, 76, .04); }
+.solution-exercise > h2 { margin: 8px 0 20px; font-size: clamp(24px, 3vw, 32px); }
+.statement { padding: 18px 20px; border-left: 3px solid #66d5e8; background: #f1f6f9; }
+.statement h3, .solution-body h3 { margin: 0 0 8px; color: #18374e; font-size: 16px; }
+.statement p { margin: 0; color: #58697f; font-size: 13px; }
+.equation { padding: 11px 14px; border-left: 2px solid #66d5e8; background: #f1f6f9; }
+.solution-details { margin-top: 20px; }
+.solution-details > summary { padding: 12px 15px; border: 1px solid #d5e0e9; background: #fbfcfd; color: #176f86; font-size: 12px; }
+.solution-details[open] > summary { border-color: rgba(51, 135, 161, .4); background: #edf6f7; }
+.solution-body { padding-top: 19px; }
+.solution-body h3 { margin-top: 24px; }
+.solution-body h3:first-child { margin-top: 0; }
+.solution-body p { color: #58697f; font-size: 12px; }
+.solution-body pre { font-size: 11px; }
 
 .quiz-card { margin: 18px 0; padding: 24px; border: 1px solid #d5e0e9; border-radius: 6px; background: var(--white); box-shadow: 0 8px 30px rgba(17, 47, 76, .05); }
 .card-level { margin: 0 0 7px; color: #337d97; font: 500 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
@@ -203,6 +221,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .course-card { min-height: auto; padding: 22px; }
   .card-symbol { margin: 24px 0 16px; }
   .course-card p { min-height: auto; }
+  .exercise-index { grid-template-columns: 1fr; }
+  .solution-exercise { padding: 19px; }
+  .statement { padding: 15px; }
   .lesson { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
   .lesson-number { width: 34px; height: 34px; border-radius: 10px; }
   .answers { grid-template-columns: 1fr; }
