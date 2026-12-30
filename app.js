@@ -1,3 +1,136 @@
+const languageButton = document.querySelector(".language-toggle");
+const header = document.querySelector(".site-header");
+const main = document.querySelector("main");
+const isHome = Boolean(document.querySelector(".hero#accueil"));
+
+if (languageButton && header && main) {
+  const english = {
+    "Aller au contenu": "Skip to content",
+    "Python, à votre rythme": "Python, at your own pace",
+    "Ouvrir le menu": "Open menu",
+    "Débutant": "Beginner",
+    "Intermédiaire": "Intermediate",
+    "Solutions TP": "Practice solutions",
+    "Solutions CC": "Assessment solutions",
+    "Exercices": "Exercises",
+    "Cours de programmation · Tous niveaux": "Programming courses · All levels",
+    "Comprendre le code.": "Understand code.",
+    "Construire des projets.": "Build projects.",
+    "Des premiers programmes aux simulations numériques et à la modélisation, progressez avec des notions expliquées simplement et des exercices pour pratiquer.": "From your first programs to numerical simulations and modelling, learn with clear explanations and practical exercises.",
+    "Algorithmique": "Algorithms",
+    "Calcul scientifique": "Scientific computing",
+    "Explorer les parcours": "Explore courses",
+    "Faire des exercices": "Try exercises",
+    "Parcours débutant · intermédiaire · avancé": "Beginner · intermediate · advanced courses",
+    "n : ℕ → expérience": "n : ℕ → experiment",
+    "Syntaxe & logique": "Syntax & logic",
+    "De la théorie aux applications": "From theory to practice",
+    "Choisir un parcours": "Choose a course",
+    "De l’écriture du premier script": "From your first script",
+    "à la modélisation.": "to modelling.",
+    "Vous pouvez commencer par les bases, puis approfondir les outils de calcul scientifique à votre rythme.": "Start with the basics, then explore scientific computing tools at your own pace.",
+    "01 / FONDAMENTAUX": "01 / FUNDAMENTALS",
+    "Les fondamentaux de Python": "Python fundamentals",
+    "Variables, conditions, boucles, fonctions et listes : les outils pour écrire vos premiers programmes.": "Variables, conditions, loops, functions and lists: the tools to write your first programs.",
+    "Syntaxe": "Syntax",
+    "Logique": "Logic",
+    "Commencer le cours": "Start learning",
+    "02 / MODÉLISATION": "02 / MODELLING",
+    "Calcul scientifique et modèles": "Scientific computing and models",
+    "Explorez les simulations, les approximations numériques et l'ajustement de modèles aux données.": "Explore simulations, numerical approximations and fitting models to data.",
+    "Découvrir le parcours": "Explore the course",
+    "03 / ENTRAÎNEMENT": "03 / PRACTICE",
+    "Exercices avec correction": "Exercises with solutions",
+    "Testez votre compréhension avec des questions immédiates, des indices et des solutions expliquées.": "Test your understanding with quick questions, hints and explained solutions.",
+    "Pratique": "Practice",
+    "S'entraîner": "Start practising",
+    "La méthode": "The method",
+    "Comprendre, pratiquer,": "Understand, practise,",
+    "progresser.": "make progress.",
+    "Découvrir": "Discover",
+    "Une notion expliquée à la fois.": "One concept explained at a time.",
+    "Pratiquer": "Practise",
+    "Des exercices pour réutiliser le code.": "Exercises to put code into practice.",
+    "Appliquer": "Apply",
+    "Un mini-projet pour consolider.": "A mini-project to reinforce your skills.",
+    "Cours de programmation Python": "Python programming courses",
+    "Revenir en haut ↑": "Back to top ↑"
+  };
+  const roots = [header, document.querySelector(".skip-link")];
+  if (isHome) roots.push(main, document.querySelector(".site-footer"));
+  const textNodes = [];
+  for (const root of roots.filter(Boolean)) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.parentElement.closest("code, .language-toggle")) continue;
+      const original = node.nodeValue;
+      if (Object.hasOwn(english, original.trim())) {
+        textNodes.push({ node, original, translation: english[original.trim()] });
+      }
+    }
+  }
+
+  const notice = document.createElement("p");
+  notice.className = "language-notice";
+  notice.lang = "en";
+  notice.textContent = "The English translation is in progress. This page's lessons and solutions are currently in French.";
+  notice.hidden = true;
+  main.before(notice);
+
+  const attributes = [
+    [header.querySelector(".wordmark[aria-label]"), "aria-label", "Python, at your own pace — home"],
+    [header.querySelector(".site-nav"), "aria-label", "Main navigation"]
+  ];
+  if (isHome) {
+    attributes.push(
+      [document.querySelector(".hero-tags"), "aria-label", "Course topics"],
+      [document.querySelector(".code-window"), "aria-label", "Python code example"],
+      [document.querySelector('meta[name="description"]'), "content", "Progressive courses and exercises for learning Python programming."]
+    );
+  }
+  const translatedAttributes = attributes.filter(([element]) => element)
+    .map(([element, name, translation]) => ({ element, name, original: element.getAttribute(name), translation }));
+  const originalTitle = document.title;
+
+  function applyLanguage(language) {
+    const useEnglish = language === "en";
+    for (const { node, original, translation } of textNodes) {
+      node.nodeValue = useEnglish ? original.replace(original.trim(), translation) : original;
+    }
+    for (const { element, name, original, translation } of translatedAttributes) {
+      element.setAttribute(name, useEnglish ? translation : original);
+    }
+    document.documentElement.lang = useEnglish && isHome ? "en" : "fr";
+    header.lang = useEnglish ? "en" : "fr";
+    const skipLink = document.querySelector(".skip-link");
+    if (skipLink) skipLink.lang = useEnglish ? "en" : "fr";
+    notice.hidden = !useEnglish || isHome;
+    languageButton.textContent = useEnglish ? "FR" : "EN";
+    languageButton.setAttribute("aria-label", useEnglish ? "Passer en français" : "Switch to English");
+    languageButton.lang = useEnglish ? "fr" : "en";
+    document.title = useEnglish && isHome ? "Python, at your own pace — Courses" : originalTitle;
+  }
+
+  let language = "fr";
+  try {
+    if (localStorage.getItem("site-language") === "en") language = "en";
+  } catch (error) {
+    console.warn("Language preference could not be read:", error);
+  }
+  applyLanguage(language);
+  languageButton.hidden = false;
+  languageButton.addEventListener("click", () => {
+    language = language === "fr" ? "en" : "fr";
+    applyLanguage(language);
+    try {
+      localStorage.setItem("site-language", language);
+    } catch (error) {
+      console.warn("Language preference could not be saved:", error);
+    }
+  });
+}
+
 document.querySelectorAll(".quiz-card").forEach((quiz) => {
   const feedback = quiz.querySelector(".quiz-feedback");
 
