@@ -132,13 +132,19 @@ window.solutionsTranslations = {
   "est (−1)": "is (−1)",
   ". Les d autres coefficients sont obtenus avec une matrice de Vandermonde et": ". The other d coefficients are obtained using a Vandermonde matrix and",
   ". Cette interpolation peut être très mal conditionnée : les résultats sont numériques et ne constituent pas une preuve du théorème.": ". This interpolation can be very ill-conditioned: the results are numerical and do not constitute a proof of the theorem.",
-  "Revoir les exercices sur les équations et les nombres": "Review the exercises on equations and numbers"
+  "Revoir les exercices sur les équations et les nombres": "Review the exercises on equations and numbers",
+  "Illustration de la convergence de la fréquence empirique vers la probabilité stationnaire": "Illustration of empirical frequency convergence to the stationary probability",
+  "Répartition empirique des trois états dans une simulation exacte de Gillespie": "Distribution of the three states in an exact Gillespie simulation",
+  "Illustration de la décroissance géométrique de l'erreur spectrale": "Illustration of geometric decay of the spectral error"
 };
 for (let n = 1; n <= 11; n++) {
   const number = String(n).padStart(2, "0");
   window.solutionsTranslations[`EXERCICE ${number}`] = `EXERCISE ${number}`;
 }
 window.solutionImageTranslations = {
+  "Illustration de la convergence de la fréquence empirique vers la probabilité stationnaire": "Illustration of empirical frequency convergence to the stationary probability",
+  "Répartition empirique des trois états dans une simulation exacte de Gillespie": "Distribution of the three states in an exact Gillespie simulation",
+  "Illustration de la décroissance géométrique de l'erreur spectrale": "Illustration of geometric decay of the spectral error",
   "Cible en forme de cœur dans le rectangle [-1,1] × [-1,2], remplie par les flèches qui l'ont atteinte": "Heart-shaped target in the rectangle [-1,1] × [-1,2], filled with the arrows that hit it",
   "Courbe de f sur [0,1] superposée aux dix polynômes d'interpolation de degré 2": "Graph of f on [0,1] with the ten degree-2 interpolating polynomials",
   "Nuage de 30 points et polynôme de degré 2 ajusté par moindres carrés": "Scatter plot of 30 points and a degree-2 polynomial fitted by least squares",

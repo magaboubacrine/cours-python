@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320">
+  <rect width="720" height="320" fill="#f7fafc"/>
+  <g font-family="Arial,sans-serif" fill="#07182d">
+    <text x="360" y="36" text-anchor="middle" font-size="21" font-weight="700">Fréquence empirique de l'état 3</text>
+  </g>
+  <g stroke="#d8e3ed" stroke-width="1">
+    <line x1="70" y1="250" x2="680" y2="250"/>
+    <line x1="70" y1="70" x2="680" y2="70"/>
+  </g>
+  <g stroke="#8ba1b8" stroke-width="1">
+    <line x1="70" y1="250" x2="70" y2="70"/>
+  </g>
+  <polyline points="70,248 92,220 115,205 138,214 162,184 185,197 208,174 231,188 255,167 278,175 301,162 324,170 348,156 371,162 394,150 417,156 440,147 463,152 486,145 509,149 532,146 555,148 578,143 601,146 624,144 647,146 680,143" fill="none" stroke="#176f86" stroke-width="3"/>
+  <line x1="70" y1="143" x2="680" y2="143" stroke="#ef8b56" stroke-width="2" stroke-dasharray="8 7"/>
+  <g font-family="Arial,sans-serif" font-size="14" fill="#526881">
+    <text x="70" y="278">1</text>
+    <text x="230" y="278">100</text>
+    <text x="430" y="278">1 000</text>
+    <text x="620" y="278">3 000 pas</text>
+    <text x="690" y="147" fill="#a34d32">π₃ = 2/7</text>
+  </g>
+</svg>

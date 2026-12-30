@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320">
+  <rect width="720" height="320" fill="#f7fafc"/>
+  <g font-family="Arial,sans-serif" fill="#07182d">
+    <text x="360" y="36" text-anchor="middle" font-size="21" font-weight="700">Erreur en fonction du nombre de pas</text>
+  </g>
+  <g stroke="#d8e3ed" stroke-width="1">
+    <line x1="70" y1="250" x2="680" y2="250"/><line x1="70" y1="70" x2="680" y2="70"/>
+  </g>
+  <line x1="70" y1="250" x2="70" y2="70" stroke="#8ba1b8"/>
+  <polyline points="70,92 100,113 130,132 160,150 190,168 220,184 250,200 280,212 310,223 340,231 370,237 400,241 430,244 460,246 490,248 520,249 550,250 580,250 610,250 640,250 680,250" fill="none" stroke="#176f86" stroke-width="3"/>
+  <line x1="70" y1="250" x2="680" y2="250" stroke="#ef8b56" stroke-width="2" stroke-dasharray="8 7"/>
+  <g font-family="Arial,sans-serif" font-size="14" fill="#526881">
+    <text x="70" y="278">n = 0</text><text x="210" y="278">n = 5</text><text x="360" y="278">n = 10</text><text x="510" y="278">n = 15</text><text x="620" y="278">n = 20</text>
+  </g>
+</svg>

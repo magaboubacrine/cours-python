@@ -94,7 +94,7 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
 .section-heading h2 { color: var(--ink); }
 .section-intro { max-width: 350px; margin: 0 0 4px; color: #68798f; font-size: 12px; line-height: 1.8; }
 
-.course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.course-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .course-card { position: relative; display: flex; min-height: 300px; flex-direction: column; padding: 26px 24px 23px; border: 1px solid #d5e0e9; background: var(--white); box-shadow: 0 8px 30px rgba(17, 47, 76, .05); transition: transform .25s ease, border-color .25s ease, background .25s ease; }
 .course-card:hover { transform: translateY(-5px); border-color: rgba(51, 135, 161, .55); }
 .course-card-featured { border-color: rgba(51, 135, 161, .45); background: linear-gradient(145deg, #eef6f8, var(--white) 75%); }

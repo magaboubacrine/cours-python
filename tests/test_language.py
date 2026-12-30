@@ -11,7 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
-    "index.html", "cours-debutant.html", "cours-intermediaire.html",
+    "index.html", "cours-debutant.html", "cours-intermediaire.html", "cours-avance.html",
     "exercices.html", "solutions-exercices-cc.html",
     "solutions-tp2.html", "solutions-tp3.html",
 )
@@ -89,24 +89,27 @@ class LanguageMarkupTests(unittest.TestCase):
                 parser.feed((ROOT / page).read_text(encoding="utf-8"))
                 self.assertEqual(len(parser.buttons), 1)
                 self.assertIn("hidden", parser.buttons[0])
-                self.assertIn("app.js?v=language-6", parser.scripts)
+                self.assertIn("app.js?v=language-7", parser.scripts)
                 if page in ("cours-debutant.html", "cours-intermediaire.html"):
-                    self.assertLess(parser.scripts.index("course-translations.js?v=language-6"),
-                                    parser.scripts.index("app.js?v=language-6"))
+                    self.assertLess(parser.scripts.index("course-translations.js?v=language-7"),
+                                    parser.scripts.index("app.js?v=language-7"))
+                if page == "cours-avance.html":
+                    self.assertLess(parser.scripts.index("advanced-translations.js?v=language-7"),
+                                    parser.scripts.index("app.js?v=language-7"))
                 for script in {
                     "exercices.html": ("practice-translations.js",),
                     "solutions-exercices-cc.html": ("solutions-translations.js", "assessment-translations.js"),
                     "solutions-tp2.html": ("solutions-translations.js",),
                     "solutions-tp3.html": ("solutions-translations.js",),
                 }.get(page, ()):
-                    self.assertLess(parser.scripts.index(f"{script}?v=language-6"),
-                                    parser.scripts.index("app.js?v=language-6"))
+                    self.assertLess(parser.scripts.index(f"{script}?v=language-7"),
+                                    parser.scripts.index("app.js?v=language-7"))
                 self.assertIn("styles.css?v=language-3", parser.styles)
 
     def test_lesson_and_practice_text_has_english_translations(self):
         entries = re.compile(r'^\s*("(?:\\.|[^"\\])*")\s*:\s*("(?:\\.|[^"\\])*")\s*,?\s*$', re.M)
         dictionaries = {}
-        for filename in ("app.js", "course-translations.js", "practice-translations.js",
+        for filename in ("app.js", "course-translations.js", "advanced-translations.js", "practice-translations.js",
                          "solutions-translations.js", "assessment-translations.js"):
             translations = {}
             for key, value in entries.findall((ROOT / filename).read_text(encoding="utf-8")):
@@ -118,6 +121,7 @@ class LanguageMarkupTests(unittest.TestCase):
         files = {
             "cours-debutant.html": ("course-translations.js",),
             "cours-intermediaire.html": ("course-translations.js",),
+            "cours-avance.html": ("advanced-translations.js",),
             "exercices.html": ("practice-translations.js",),
             "solutions-exercices-cc.html": ("solutions-translations.js", "assessment-translations.js"),
             "solutions-tp2.html": ("solutions-translations.js",),

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cours avancé Python sur les chaînes de Markov, le renouvellement, l'ergodicité et les simulations.">
+  <title>Chaînes de Markov, renouvellement et ergodicité — Avancé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=language-3">
+  <script src="advanced-translations.js?v=language-7" defer></script>
+  <script src="app.js?v=language-7" defer></script>
+</head>
+<body data-course="advanced">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html"><span class="wordmark-mark">Py</span><span class="wordmark-name">Python, à votre rythme</span></a>
+      <button class="language-toggle" type="button" hidden>EN</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Ouvrir le menu</span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="cours-debutant.html">Débutant</a>
+        <a href="cours-intermediaire.html">Intermédiaire</a>
+        <a href="cours-avance.html" aria-current="page">Avancé</a>
+        <a href="solutions-tp2.html">Solutions TP</a>
+        <a href="solutions-exercices-cc.html">Solutions CC</a>
+        <a href="exercices.html" class="nav-contact">Exercices <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content">
+    <a class="back-link" href="index.html">← Tous les parcours</a>
+    <header class="page-intro">
+      <p class="eyebrow eyebrow-blue">Parcours 03 · Avancé</p>
+      <h1>Chaînes de Markov, renouvellement et ergodicité</h1>
+      <p>Temps de premier passage, réversibilité, spectre des matrices de transition, temps continu et simulations reproductibles.</p>
+    </header>
+
+    <aside class="callout">
+      <strong>Prérequis</strong>
+      <p>Probabilités conditionnelles, algèbre linéaire, matrices stochastiques, NumPy et Matplotlib.</p>
+    </aside>
+
+    <section class="lesson" id="premier-passage">
+      <span class="lesson-number">01</span>
+      <div>
+        <h2>Temps de premier passage</h2>
+        <p>Pour une chaîne de Markov homogène <code>(Xₙ)</code> à temps discret, le temps de premier passage en <code>j</code> est</p>
+        <pre><code>tau_j <span class="tok-operator">=</span> <span class="tok-builtin">min</span><span class="tok-operator">(</span>n <span class="tok-operator">&gt;=</span> <span class="tok-number">1</span> <span class="tok-keyword">for</span> n, x <span class="tok-keyword">in</span> <span class="tok-builtin">enumerate</span><span class="tok-operator">(</span>X<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">:</span><span class="tok-operator">]</span>, start<span class="tok-operator">=</span><span class="tok-number">1</span><span class="tok-operator">)</span> <span class="tok-keyword">if</span> x <span class="tok-operator">==</span> j<span class="tok-operator">)</span></code></pre>
+        <p>L'événement <code>{τₘ = n}</code> signifie que <code>j</code> est atteint pour la première fois à l'instant <code>n</code>. Si <code>X₀ = j</code>, <code>τⱼ</code> est appelé temps de retour.</p>
+        <p>La loi vérifie une relation de renouvellement. Pour <code>i ≠ j</code>,</p>
+        <pre><code>k_ij <span class="tok-operator">=</span> <span class="tok-number">1</span> <span class="tok-operator">+</span> <span class="tok-builtin">sum</span><span class="tok-operator">(</span>P[i, m] <span class="tok-operator">*</span> k_mj <span class="tok-keyword">for</span> m <span class="tok-keyword">in</span> Etats <span class="tok-keyword">if</span> m <span class="tok-operator">!=</span> j<span class="tok-operator">)</span></code></pre>
+        <p>Sur un espace fini irréductible, les temps moyens d'atteinte sont finis. Sur un espace infini, certains temps peuvent être infinis.</p>
+      </div>
+    </section>
+
+    <section class="lesson" id="reccurrence">
+      <span class="lesson-number">02</span>
+      <div>
+        <h2>Récurrence et transience</h2>
+        <p>Un état est transitoire si sa probabilité de retour est strictement inférieure à 1. Il est récurrent si le retour est presque sûr.</p>
+        <div class="card-tags"><span>Récurrent positif</span><span>Récurrent nul</span><span>Transient</span></div>
+        <p><strong>Récurrent positif :</strong> retour presque sûr et temps moyen fini. <strong>Récurrent nul :</strong> retour presque sûr mais temps moyen infini. <strong>Transient :</strong> probabilité non nulle de ne jamais revenir.</p>
+        <details><summary>Exemple : marche symétrique sur Z</summary>
+          <p>La marche aléatoire simple sur Z est récurrente nulle. Sa fonction génératrice au point de retour vérifie</p>
+          <pre><code>F00(s) <span class="tok-operator">=</span> <span class="tok-number">1</span> <span class="tok-operator">-</span> np<span class="tok-operator">.</span><span class="tok-builtin">sqrt</span><span class="tok-operator">(</span><span class="tok-number">1</span> <span class="tok-operator">-</span> s<span class="tok-operator">*</span>s<span class="tok-operator">)</span></code></pre>
+          <p><code>f₀₀ = 1</code>, donc l'origine est récurrente. Sa dérivée diverge en 1, donc le temps moyen de retour est infini.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="ergodicite">
+      <span class="lesson-number">03</span>
+      <div>
+        <h2>Théorème ergodique</h2>
+        <p>Dans une chaîne irréductible récurrente positive, la fréquence de visite de l'état <code>j</code> converge presque sûrement vers</p>
+        <pre><code>pi[j] <span class="tok-operator">=</span> <span class="tok-number">1</span> <span class="tok-operator">/</span> k_jj</code></pre>
+        <p>Cette loi est valide même pour une chaîne périodique. Elle donne une loi forte des grands nombres pour les temps passés dans chaque état.</p>
+        <figure class="plot">
+          <img src="images/avertissement-ergodique.svg" alt="Illustration de la convergence de la fréquence empirique vers la probabilité stationnaire">
+          <figcaption>La fréquence empirique fluctue puis converge vers π₃ = 2/7.</figcaption>
+        </figure>
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+
+np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>seed<span class="tok-operator">(</span><span class="tok-number">42</span><span class="tok-operator">)</span>
+P <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[[</span><span class="tok-number">.5</span>, <span class="tok-number">.5</span>, <span class="tok-number">0</span><span class="tok-operator">]</span>,
+             <span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span>, <span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span>, <span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">]</span>,
+             <span class="tok-operator">[</span><span class="tok-number">0</span>, <span class="tok-number">.5</span>, <span class="tok-number">.5</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+
+s, visites <span class="tok-operator">=</span> <span class="tok-number">0</span>, np<span class="tok-operator">.</span>zeros<span class="tok-operator">(</span><span class="tok-number">3000</span><span class="tok-operator">)</span>
+<span class="tok-keyword">for</span> n <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">3000</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    s <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>choice<span class="tok-operator">(</span><span class="tok-number">3</span>, p<span class="tok-operator">=</span>P<span class="tok-operator">[</span>s<span class="tok-operator">]</span><span class="tok-operator">)</span>
+    visites<span class="tok-operator">[</span>n<span class="tok-operator">]</span> <span class="tok-operator">=</span> s <span class="tok-operator">==</span> <span class="tok-number">2</span>
+
+frequence <span class="tok-operator">=</span> np<span class="tok-operator">.</span>cumsum<span class="tok-operator">(</span>visites<span class="tok-operator">)</span> <span class="tok-operator">/</span> np<span class="tok-operator">.</span><span class="tok-builtin">arange</span><span class="tok-operator">(</span><span class="tok-number">1</span>, <span class="tok-number">3001</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span>frequence<span class="tok-operator">[</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">]</span>, <span class="tok-number">2</span><span class="tok-operator">/</span><span class="tok-number">7</span><span class="tok-operator">)</span></code></pre>
+      </div>
+    </section>
+
+    <section class="lesson" id="renouvellement">
+      <span class="lesson-number">04</span>
+      <div>
+        <h2>Renouvellement et apériodicité</h2>
+        <p>Les instants successifs de retour forment un processus de renouvellement. Une chaîne irréductible récurrente positive converge en loi si elle est apériodique:</p>
+        <pre><code>P<span class="tok-operator">^</span>n <span class="tok-operator">-&gt;</span> Pi <span class="tok-keyword">when</span> n <span class="tok-operator">-&gt;</span> infini</code></pre>
+        <p>Sans apériodicité, <code>Pⁿ</code> peut osciller. Les moyennes de Cesàro convergent néanmoins vers la loi stationnaire. Pour un cycle orienté de période 3, chaque état a une fréquence asymptotique <code>1/3</code> sans que la loi actuelle converge.</p>
+      </div>
+    </section>
+
+    <section class="lesson" id="puissances">
+      <span class="lesson-number">05</span>
+      <div>
+        <h2>Puissances matricielles et vitesse spectrale</h2>
+        <p>Pour une matrice stochastique irréductible apériodique, <code>Pⁿ(x,y)</code> converge vers <code>π(y)</code>. Si <code>P</code> est diagonalisable,</p>
+        <pre><code>P<span class="tok-operator">^</span>n <span class="tok-operator">=</span> Pi <span class="tok-operator">+</span> <span class="tok-builtin">sum</span><span class="tok-operator">(</span>lambda_k<span class="tok-operator">^</span>n <span class="tok-operator">*</span> r_k <span class="tok-operator">@</span> l_k<span class="tok-operator">)</span></code></pre>
+        <p>La valeur propre <code>λ⋆</code> de plus grand module hors de 1 contrôle la vitesse: convergence géométrique en <code>O(λ⋆ⁿ)</code>. Une chaîne réversible est symétrique dans l'espace pondéré par <code>π</code>, ce qui garantit une analyse spectrale réelle.</p>
+        <figure class="plot">
+          <img src="images/avertissement-spectre.svg" alt="Illustration de la décroissance géométrique de l'erreur spectrale">
+          <figcaption>La matrice de l'exercice 3 converge en 2⁻ⁿ.</figcaption>
+        </figure>
+        <pre><code>P <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">([[</span><span class="tok-number">.5</span>, <span class="tok-number">.5</span>, <span class="tok-number">0</span><span class="tok-operator">]</span>,
+             <span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span>, <span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span>, <span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">]</span>,
+             <span class="tok-operator">[</span><span class="tok-number">0</span>, <span class="tok-number">.5</span>, <span class="tok-number">.5</span><span class="tok-operator">]</span><span class="tok-operator">]</span>)
+Pi <span class="tok-operator">=</span> np<span class="tok-operator">.</span><span class="tok-builtin">tile</span><span class="tok-operator">([</span><span class="tok-number">2</span><span class="tok-operator">/</span><span class="tok-number">7</span>, <span class="tok-number">3</span><span class="tok-operator">/</span><span class="tok-number">7</span>, <span class="tok-number">2</span><span class="tok-operator">/</span><span class="tok-number">7</span><span class="tok-operator">]</span>, <span class="tok-operator">(</span><span class="tok-number">3</span>, <span class="tok-number">1</span><span class="tok-operator">))</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span>np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span><span class="tok-builtin">eigvals</span><span class="tok-operator">(</span>P<span class="tok-operator">))</span>
+<span class="tok-keyword">for</span> n <span class="tok-keyword">in</span> <span class="tok-operator">(</span><span class="tok-number">1</span>, <span class="tok-number">5</span>, <span class="tok-number">10</span>, <span class="tok-number">20</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    err <span class="tok-operator">=</span> <span class="tok-builtin">abs</span><span class="tok-operator">(</span>np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>matrix_power<span class="tok-operator">(</span>P, n<span class="tok-operator">)</span> <span class="tok-operator">-</span> Pi<span class="tok-operator">)</span><span class="tok-operator">.</span><span class="tok-builtin">max</span><span class="tok-operator">()</span>
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span>n, err<span class="tok-operator">)</span></code></pre>
+      </div>
+    </section>
+
+    <section class="lesson" id="temps-continu">
+      <span class="lesson-number">06</span>
+      <div>
+        <h2>Temps continu et chaîne incluse</h2>
+        <p>Un générateur <code>Q</code> décrit les taux de saut. La matrice semi-groupale est <code>P(t) = exp(tQ)</code>. Les temps de séjour sont exponentiels.</p>
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+
+Q <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">([[</span><span class="tok-operator">-</span><span class="tok-number">2</span>, <span class="tok-number">2</span>, <span class="tok-number">0</span><span class="tok-operator">]</span>,
+             <span class="tok-operator">[</span><span class="tok-number">1</span>, <span class="tok-operator">-</span><span class="tok-number">4</span>, <span class="tok-number">3</span><span class="tok-operator">]</span>,
+             <span class="tok-operator">[</span><span class="tok-number">5</span>, <span class="tok-number">0</span>, <span class="tok-operator">-</span><span class="tok-number">5</span><span class="tok-operator">]</span><span class="tok-operator">])</span>
+w, V <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>eig<span class="tok-operator">(</span>Q<span class="tok-operator">.</span>T<span class="tok-operator">)</span>
+pi <span class="tok-operator">=</span> V<span class="tok-operator">[:,</span> np<span class="tok-operator">.</span>argmin<span class="tok-operator">(</span><span class="tok-builtin">abs</span><span class="tok-operator">(</span>w<span class="tok-operator">))]</span><span class="tok-operator">.</span>real
+pi <span class="tok-operator">/=</span> pi<span class="tok-operator">.</span><span class="tok-builtin">sum</span><span class="tok-operator">()</span></code></pre>
+        <p>La chaîne incluse garde les sauts <code>\u005c\u0077tilde Pᵢⱼ = qᵢⱼ/qᵢ</code> pour <code>i ≠ j</code> et ignore les temps de séjour. La loi stationnaire continue vérifie <code>πQ = 0</code>.</p>
+        <figure class="plot">
+          <img src="images/avertissement-gillespie.svg" alt="Répartition empirique des trois états dans une simulation exacte de Gillespie">
+          <figcaption>Temps stationnaire empirique dans le modèle de maintenance.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="lesson" id="gillespie">
+      <span class="lesson-number">07</span>
+      <div>
+        <h2>Algorithme de Gillespie</h2>
+        <p>L'algorithme tire un temps de séjour exponentiel, puis choisit l'état suivant proportionnellement aux taux sortants.</p>
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+
+np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>seed<span class="tok-operator">(</span><span class="tok-number">42</span><span class="tok-operator">)</span>
+q <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">([</span><span class="tok-number">2.</span>, <span class="tok-number">4.</span>, <span class="tok-number">5.</span><span class="tok-operator">])</span>
+Pt <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">([[</span><span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span><span class="tok-operator">]</span>,
+              <span class="tok-operator">[</span><span class="tok-number">.25</span>, <span class="tok-number">0</span>, <span class="tok-number">.75</span><span class="tok-operator">]</span>,
+              <span class="tok-operator">[</span><span class="tok-number">1</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">])</span>
+t, t_max, s <span class="tok-operator">=</span> <span class="tok-number">0.</span>, <span class="tok-number">1500.</span>, <span class="tok-number">0</span>
+temps <span class="tok-operator">=</span> np<span class="tok-operator">.</span>zeros<span class="tok-operator">(</span><span class="tok-number">3</span><span class="tok-operator">)</span>
+<span class="tok-keyword">while</span> t <span class="tok-operator">&lt;</span> t_max<span class="tok-operator">:</span>
+    dt <span class="tok-operator">=</span> <span class="tok-builtin">min</span><span class="tok-operator">(</span>np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>exponential<span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">/</span>q<span class="tok-operator">[</span>s<span class="tok-operator">]</span><span class="tok-operator">)</span>, t_max <span class="tok-operator">-</span> t<span class="tok-operator">)</span>
+    temps<span class="tok-operator">[</span>s<span class="tok-operator">]</span> <span class="tok-operator">+=</span> dt
+    t <span class="tok-operator">+=</span> dt
+    s <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>choice<span class="tok-operator">(</span><span class="tok-number">3</span>, p<span class="tok-operator">=</span>Pt<span class="tok-operator">[</span>s<span class="tok-operator">]</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span>temps <span class="tok-operator">/</span> t_max<span class="tok-operator">)</span></code></pre>
+        <p>Pour ce modèle, la loi théorique est <code>(5/9, 5/18, 1/6)</code>.</p>
+      </div>
+    </section>
+
+    <section class="lesson" id="exercices-avances">
+      <span class="lesson-number">08</span>
+      <div>
+        <h2>Exercices corrigés</h2>
+
+        <article class="statement">
+          <p class="eyebrow eyebrow-dark">Exercice 1 · Défectuosité et ruine</p>
+          <p>Depuis l'état 1, rester en 1 avec probabilité <code>q</code>, passer en 0 avec probabilité <code>p</code> ou en 2 avec probabilité <code>r</code>. Calculer la loi de <code>τ₀</code>.</p>
+          <details><summary>Afficher la solution</summary>
+            <p>Après <code>n−1</code> retours en 1 puis un saut en 0:</p>
+            <pre><code>f_10(n) <span class="tok-operator">=</span> q<span class="tok-operator">**</span><span class="tok-operator">(</span>n <span class="tok-operator">-</span> <span class="tok-number">1</span><span class="tok-operator">)</span> <span class="tok-operator">*</span> p
+f_10 <span class="tok-operator">=</span> p <span class="tok-operator">/</span> <span class="tok-operator">(</span>p <span class="tok-operator">+</span> r<span class="tok-operator">)</span></code></pre>
+            <p>La variable est défectueuse lorsque <code>r &gt; 0</code> et une trajectoire peut rester indéfiniment dans 1 ou atteindre 2.</p>
+          </details>
+        </article>
+
+        <article class="statement">
+          <p class="eyebrow eyebrow-dark">Exercice 2 · Marche symétrique sur Z</p>
+          <p>Montrer que l'origine est récurrente nulle et vérifier <code>(1/n)N₀⁽ⁿ⁾ → 0</code> presque sûrement.</p>
+          <details><summary>Afficher la solution</summary>
+            <p><code>P₀₀(s) = (1−s²)⁻¹/²</code>. Ainsi <code>F₀₀(s)=1−sqrt(1−s²)</code>, donc <code>f₀₀=1</code>. Comme <code>F′₀₀(s) → +∞</code>, le temps moyen de retour est infini.</p>
+          </details>
+        </article>
+
+        <article class="statement">
+          <p class="eyebrow eyebrow-dark">Exercice 3 · Vitesse spectrale</p>
+          <p>Pour la matrice <code>P</code> de ce parcours, calculer le spectre et montrer que <code>Pⁿ → Π</code> à vitesse <code>2⁻ⁿ</code>.</p>
+          <details><summary>Afficher la solution</summary>
+            <p>Le spectre est <code>{1, 1/2, −1/6}</code>. Comme les deux autres modules sont strictement inférieurs à 1, <code>Pⁿ→Π</code>. Le second module dominant vaut <code>1/2</code>.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="project-box">
+      <p class="eyebrow eyebrow-blue">Mini-projet</p>
+      <h2>Du premier passage à l'ergodicité</h2>
+      <ol>
+        <li>Implémentez une chaîne discrète à partir de sa matrice de transition.</li>
+        <li>Estimez les temps moyens de premier passage par Monte-Carlo.</li>
+        <li>Comparez <code>Pⁿ</code>, sa moyenne de Cesàro et sa loi stationnaire.</li>
+        <li>Ajoutez une chaîne continue avec un temps de séjour exponentiel.</li>
+      </ol>
+      <a class="text-link" href="exercices.html">Continuer vers les exercices <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark footer-wordmark" href="index.html"><span class="wordmark-mark">Py</span><span class="wordmark-name">Python, à votre rythme</span></a>
+      <p><a href="cours-intermediaire.html">Revoir le parcours intermédiaire</a></p>
+      <a class="back-top" href="#">Revenir en haut ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

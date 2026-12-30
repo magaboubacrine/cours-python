@@ -7,6 +7,7 @@ Petit site pédagogique statique, sans dépendance ni étape de compilation.
 - `index.html` : accueil et parcours
 - `cours-debutant.html` : premiers concepts Python, divisibilité et sommes
 - `cours-intermediaire.html` : matrices, graphiques, simulations et modélisation
+- `cours-avance.html` : chaînes de Markov, renouvellement, ergodicité, temps continu et simulations
 - `exercices.html` : quiz et exercices à coder avec corrections dépliables
 - `solutions-exercices-cc.html` : solutions de quelques exercices de CC (énoncés reformulés)
 - `solutions-tp2.html` : solutions d'exercices sur les équations et les nombres

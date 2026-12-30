@@ -10,9 +10,13 @@ const courses = {
   intermediate: {
     title: "Scientific computing and models — Intermediate",
     description: "Intermediate Python: matrices, graphs, simulations, interpolation and regression."
+  },
+  advanced: {
+    title: "Markov chains, renewal and ergodicity — Advanced",
+    description: "Advanced Python course on Markov chains, first passage times, renewal, ergodicity and continuous-time simulations."
   }
 };
-const course = window.courseTranslations && Object.hasOwn(courses, document.body.dataset.course)
+const course = Object.hasOwn(courses, document.body.dataset.course)
   ? courses[document.body.dataset.course] : null;
 const practicePages = {
   exercises: {
@@ -66,6 +70,7 @@ if (languageButton && header && main) {
     "Ouvrir le menu": "Open menu",
     "Débutant": "Beginner",
     "Intermédiaire": "Intermediate",
+    "Avancé": "Advanced",
     "Solutions TP": "Practice solutions",
     "Solutions CC": "Assessment solutions",
     "Exercices": "Exercises",
@@ -95,6 +100,10 @@ if (languageButton && header && main) {
     "Calcul scientifique et modèles": "Scientific computing and models",
     "Explorez les simulations, les approximations numériques et l'ajustement de modèles aux données.": "Explore simulations, numerical approximations and fitting models to data.",
     "Découvrir le parcours": "Explore the course",
+    "03 / AVANCÉ": "03 / ADVANCED",
+    "Chaînes de Markov et renouvellement": "Markov chains and renewal",
+    "Temps de passage, ergodicité, spectre, simulations continues et chaînes de renouvellement.": "Hitting times, ergodicity, spectra, continuous-time simulations and renewal chains.",
+    "Explorer le niveau avancé": "Explore the advanced course",
     "03 / ENTRAÎNEMENT": "03 / PRACTICE",
     "Exercices avec correction": "Exercises with solutions",
     "Testez votre compréhension avec des questions immédiates, des indices et des solutions expliquées.": "Test your understanding with quick questions, hints and explained solutions.",
@@ -115,6 +124,9 @@ if (languageButton && header && main) {
     "Autres profils": "Other profiles"
   };
   if (course) Object.assign(english, window.courseTranslations);
+  if (course?.title === "Markov chains, renewal and ergodicity — Advanced" && window.advancedTranslations) {
+    Object.assign(english, window.advancedTranslations);
+  }
   if (translatedPractice) Object.assign(english, translatedPractice.translations);
   const roots = [header, document.querySelector(".skip-link")];
   if (isTranslatedPage) roots.push(main, document.querySelector(".site-footer"));
@@ -186,7 +198,7 @@ if (languageButton && header && main) {
   if (course || translatedPractice) {
     attributes.push([document.querySelector('meta[name="description"]'), "content", (course || translatedPractice).description]);
   }
-  if (translatedPractice) {
+  if (translatedPractice || course) {
     document.querySelectorAll(".answers[aria-label]").forEach((element) => {
       attributes.push([element, "aria-label", "Choose an answer"]);
     });
