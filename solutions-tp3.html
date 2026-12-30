@@ -36,24 +36,24 @@
     </header>
     <aside class="callout">
       <strong>Avant de commencer</strong>
-      <p>Le document commence à l'exercice 2. Les exemples utilisent NumPy ; les exercices graphiques utilisent aussi Matplotlib : <code>python -m pip install numpy matplotlib</code>.</p>
+      <p>Les exercices de cette page sont renumérotés à partir de 1 ; le document source commence à l'exercice 2. Les exemples utilisent NumPy ; les exercices graphiques utilisent aussi Matplotlib : <code>python -m pip install numpy matplotlib</code>.</p>
     </aside>
     <nav class="exercise-index" aria-label="Sommaire des exercices sur les matrices et les graphiques">
-      <a href="#tp3-2"><span>02</span> Pivot de Gauss</a>
-      <a href="#tp3-3"><span>03</span> Matrices particulières</a>
-      <a href="#tp3-4"><span>04</span> Tracés de fonctions</a>
-      <a href="#tp3-5"><span>05</span> Lemniscates</a>
-      <a href="#tp3-6"><span>06</span> Réflexion sur une parabole</a>
-      <a href="#tp3-7"><span>07</span> Traitement d'image</a>
-      <a href="#tp3-8"><span>08</span> Déterminant récursif</a>
-      <a href="#tp3-9"><span>09</span> Spectre et système linéaire</a>
-      <a href="#tp3-10"><span>10</span> Rang</a>
-      <a href="#tp3-11"><span>11</span> Puissances et Cayley-Hamilton</a>
-      <a href="#tp3-12"><span>12</span> Polynôme caractéristique</a>
+      <a href="#tp3-2"><span>01</span> Pivot de Gauss</a>
+      <a href="#tp3-3"><span>02</span> Matrices particulières</a>
+      <a href="#tp3-4"><span>03</span> Tracés de fonctions</a>
+      <a href="#tp3-5"><span>04</span> Lemniscates</a>
+      <a href="#tp3-6"><span>05</span> Réflexion sur une parabole</a>
+      <a href="#tp3-7"><span>06</span> Traitement d'image</a>
+      <a href="#tp3-8"><span>07</span> Déterminant récursif</a>
+      <a href="#tp3-9"><span>08</span> Spectre et système linéaire</a>
+      <a href="#tp3-10"><span>09</span> Rang</a>
+      <a href="#tp3-11"><span>10</span> Puissances et Cayley-Hamilton</a>
+      <a href="#tp3-12"><span>11</span> Polynôme caractéristique</a>
     </nav>
 
     <section class="solution-exercise" id="tp3-2">
-      <p class="card-index">EXERCICE 02</p>
+      <p class="card-index">EXERCICE 01</p>
       <h2>Pivot de Gauss et déterminant</h2>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Échelonner une matrice par opérations sur les lignes et calculer le déterminant d'une matrice carrée.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
@@ -102,7 +102,7 @@ print("Déterminant :", determinant(A), "| NumPy :", np.linalg.det(A))</code></p
     </section>
 
     <section class="solution-exercise" id="tp3-3">
-      <p class="card-index">EXERCICE 03</p><h2>Matrices circulantes et de Vandermonde</h2>
+      <p class="card-index">EXERCICE 02</p><h2>Matrices circulantes et de Vandermonde</h2>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Construire une matrice circulante de deux manières et une matrice de Vandermonde, puis comparer son déterminant à la formule produit.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>La matrice circulante décale chaque ligne d'un rang vers la droite. Pour <code>V[i,j] = x[i]**j</code>, <code>det(V) = ∏(x[j] − x[i])</code> sur les couples i &lt; j.</p>
@@ -152,9 +152,9 @@ print(determinant_vandermonde(L), np.linalg.det(vandermonde(L)))</code></pre>
     </section>
 
     <section class="solution-exercise" id="tp3-4">
-      <p class="card-index">EXERCICE 04</p><h2>Tracés de fonctions</h2>
+      <p class="card-index">EXERCICE 03</p><h2>Tracés de fonctions</h2>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Tracer x², cos(x), sin(x), sin(x)+sin(2x) et une somme de N sinus.</p></div>
-      <figure class="plot"><img src="images/tp3-fonctions.png" alt="Quatre graphiques : parabole, cosinus, comparaison de deux sinus et somme de dix sinus."><figcaption>Fonctions et sommes de sinus de l'exercice 4.</figcaption></figure>
+      <figure class="plot"><img src="images/tp3-fonctions.png" alt="Quatre graphiques : parabole, cosinus, comparaison de deux sinus et somme de dix sinus."><figcaption>Fonctions et sommes de sinus de l'exercice 3.</figcaption></figure>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <pre><code>import numpy as np
 import matplotlib.pyplot as plt
@@ -189,7 +189,7 @@ plt.show()</code></pre>
     </section>
 
     <section class="solution-exercise" id="tp3-5">
-      <p class="card-index">EXERCICE 05</p><h2>Lemniscates de Bernoulli</h2>
+      <p class="card-index">EXERCICE 04</p><h2>Lemniscates de Bernoulli</h2>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Tracer une ou plusieurs lemniscates paramétrées et observer l'effet du paramètre a.</p></div>
       <figure class="plot"><img src="images/tp3-lemniscates.png" alt="Trois lemniscates emboîtées pour a égal à 0,2, 1 et 3."><figcaption>Lemniscates pour a = 0,2, 1 et 3 ; les deux axes ont la même échelle.</figcaption></figure>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
@@ -217,7 +217,7 @@ plt.show()</code></pre>
     </section>
 
     <section class="solution-exercise" id="tp3-6">
-      <p class="card-index">EXERCICE 06</p><h2>Réflexion sur une parabole</h2>
+      <p class="card-index">EXERCICE 05</p><h2>Réflexion sur une parabole</h2>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Tracer la parabole y = x² et des rayons parallèles réfléchis, puis faire varier leur direction pour animer la configuration.</p></div>
       <figure class="plot"><img src="images/tp3-reflexion.png" alt="Rayons verticaux incidents et rayons réfléchis par la parabole y égale x carré passant par son foyer."><figcaption>Rayons verticaux : les rayons réfléchis passent par le foyer (0 ; 1/4).</figcaption></figure>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
@@ -280,7 +280,7 @@ plt.show()</code></pre>
     </section>
 
     <section class="solution-exercise" id="tp3-7">
-      <p class="card-index">EXERCICE 07</p><h2>Images et composantes de couleur</h2>
+      <p class="card-index">EXERCICE 06</p><h2>Images et composantes de couleur</h2>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Extraire une partie d'image, inverser des composantes, isoler les canaux RVB et calculer une image en niveaux de gris.</p></div>
       <figure class="plot"><img src="images/tp3-images.png" alt="Image synthétique et ses versions recadrée, négatives, rouge, verte, bleue et en niveaux de gris."><figcaption>Illustration avec une image synthétique : aucune image extérieure n'est nécessaire.</figcaption></figure>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
@@ -320,7 +320,7 @@ plt.show()</code></pre>
     </section>
 
     <section class="solution-exercise" id="tp3-8">
-      <p class="card-index">EXERCICE 08</p><h2>Déterminant par développement récursif</h2>
+      <p class="card-index">EXERCICE 07</p><h2>Déterminant par développement récursif</h2>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Calculer les déterminants 2 × 2 et 3 × 3, puis développer récursivement en dimension n.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Le développement de Laplace est pédagogique mais très coûteux lorsque la dimension augmente. Pour les grandes matrices, privilégier <code>np.linalg.det</code>.</p>
@@ -358,7 +358,7 @@ print(det3d(M), detNd(M), np.linalg.det(M))</code></pre>
     </section>
 
     <section class="solution-exercise" id="tp3-9">
-      <p class="card-index">EXERCICE 09</p><h2>Spectre et système linéaire</h2>
+      <p class="card-index">EXERCICE 08</p><h2>Spectre et système linéaire</h2>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Calculer des valeurs et vecteurs propres, puis résoudre un système linéaire.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Les colonnes de P sont des vecteurs propres. On vérifie <code>AP = PD</code> ; la diagonalisation n'est possible que si les vecteurs propres forment une base. Pour le système, <code>solve</code> évite de former l'inverse.</p>
@@ -382,7 +382,7 @@ print("Solution :", x, "| résidu :", M @ x - b)</code></pre>
     </section>
 
     <section class="solution-exercise" id="tp3-10">
-      <p class="card-index">EXERCICE 10</p><h2>Rang d'une matrice</h2>
+      <p class="card-index">EXERCICE 09</p><h2>Rang d'une matrice</h2>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Calculer le rang de deux matrices rectangulaires.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Le rang est la dimension de l'espace engendré par les colonnes ; NumPy le calcule numériquement à partir des valeurs singulières et d'un seuil.</p>
@@ -397,7 +397,7 @@ print("Rang de N :", np.linalg.matrix_rank(N))</code></pre>
     </section>
 
     <section class="solution-exercise" id="tp3-11">
-      <p class="card-index">EXERCICE 11</p><h2>Puissances et théorème de Cayley-Hamilton</h2>
+      <p class="card-index">EXERCICE 10</p><h2>Puissances et théorème de Cayley-Hamilton</h2>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Calculer une puissance matricielle par itération et vérifier Cayley-Hamilton pour des matrices 2 × 2 et 3 × 3.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Si χ<sub>A</sub>(t) = det(A − tI), le théorème affirme que χ<sub>A</sub>(A) = 0. <code>np.poly</code> fournit les coefficients de det(tI − A) dans l'ordre décroissant ; on adapte donc leur signe.</p>
@@ -433,7 +433,7 @@ for A in (np.array([[2, -3], [1, -1]]),
     </section>
 
     <section class="solution-exercise" id="tp3-12">
-      <p class="card-index">EXERCICE 12</p><h2>Interpolation du polynôme caractéristique</h2>
+      <p class="card-index">EXERCICE 11</p><h2>Interpolation du polynôme caractéristique</h2>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Évaluer det(A − λI), retrouver ses coefficients par interpolation et évaluer ce polynôme en une matrice.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Le coefficient de λ<sup>d</sup> est (−1)<sup>d</sup>. Les d autres coefficients sont obtenus avec une matrice de Vandermonde et <code>solve</code>. Cette interpolation peut être très mal conditionnée : les résultats sont numériques et ne constituent pas une preuve du théorème.</p>
