@@ -110,8 +110,11 @@ def simulerfleches(n, rng=None):
     return aire_estimee, fig, ax
 
 # Exemple reproductible :
-aire, fig, ax = simulerfleches(100_000, np.random.default_rng(2025))
 plt.show()</code></pre>
+          <figure class="plot">
+            <img src="images/exercice1-coeur.png" alt="Cible en forme de cœur dans le rectangle [-1,1] × [-1,2], remplie par les flèches qui l'ont atteinte" loading="lazy">
+            <figcaption>Figure 1. 100 000 tirs (graine 2025) : 52 394 touches, aire estimée 3,1436.</figcaption>
+          </figure>
           <p>Une estimation Monte-Carlo n'est jamais identique d'une exécution à l'autre, sauf si l'on fixe la graine. Une valeur proche de <code>3.14</code> est attendue pour un grand nombre de tirs.</p>
         </div>
       </details>
@@ -245,11 +248,13 @@ def tracerIF(f, a, b, n, k):
         coefficients = P(int(degre), f, gauche, droite)
         x_local = np.linspace(gauche, droite, 100)
         ax.plot(x_local, np.polyval(coefficients, x_local),
+                linestyle="--", linewidth=3,
                 label=f"P{i + 1}, degré {degre}")
+    for borne in bornes:
+        ax.axvline(borne, color="gray", linewidth=0.5, alpha=0.4)
     ax.set(xlim=(a, b), xlabel="x", ylabel="y",
            title="Fonction et interpolations par morceaux")
-    ax.grid(True)
-    ax.legend()
+    ax.legend(ncol=2, fontsize=8)
     return fig, ax
 
 # Intégrande et test (10 sous-intervalles, degré 2 sur chacun).
@@ -261,6 +266,10 @@ k = (2,) * n
 print(IF(f, 0, 1, n, k))  # proche de 0.33871
 fig, ax = tracerIF(f, 0, 1, n, k)
 plt.show()</code></pre>
+          <figure class="plot">
+            <img src="images/exercice3-interpolation.png" alt="Courbe de f sur [0,1] superposée aux dix polynômes d'interpolation de degré 2" loading="lazy">
+            <figcaption>Figure 2. La fonction f (noir) et les 10 interpolations de degré 2 (pointillés), presque confondues avec elle.</figcaption>
+          </figure>
           <p>Avec des degrés deux sur chaque sous-intervalle, la méthode est une règle de Simpson locale. Pour une subdivision suffisamment fine, on obtient une valeur proche de l'indication <code>0.33871</code>. Pour n=0, P est la constante égale à f(s). Pour les autres degrés, les nœuds incluent les extrémités.</p>
         </div>
       </details>
@@ -337,6 +346,10 @@ rng = np.random.default_rng(2025)
 fig, ax, coefficients_estimes = nuage([1, -2, 0.5], 30, sigma=1.0, rng=rng)
 print("Coefficients ajustés :", coefficients_estimes)
 plt.show()</code></pre>
+          <figure class="plot">
+            <img src="images/exercice4-regression.png" alt="Nuage de 30 points et polynôme de degré 2 ajusté par moindres carrés" loading="lazy">
+            <figcaption>Figure 3. P(x) = 1 − 2x + 0,5x², 30 points, σ = 1 (graine 2025).</figcaption>
+          </figure>
 
           <h3>4. Que se passe-t-il si n &lt; d+1 ?</h3>
           <p>Il y a davantage de coefficients à déterminer que d'équations d'observation. La matrice A ne peut pas être de rang colonne plein et <code>AᵀA</code> est singulière : la formule avec son inverse ne s'applique pas et les coefficients ne sont pas uniques. Pour des abscisses distinctes, des polynômes de degré au plus d peuvent toutefois interpoler les n observations exactement ; il existe alors généralement plusieurs solutions de résidu nul. Une routine de moindres carrés peut fournir une solution de norme minimale, mais ce n'est pas l'unique polynôme déterminé par les données.</p>

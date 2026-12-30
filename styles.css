@@ -153,6 +153,9 @@ code { font-family: var(--mono); }
 .solution-body h3:first-child { margin-top: 0; }
 .solution-body p { color: #58697f; font-size: 12px; }
 .solution-body pre { font-size: 11px; }
+.plot { margin: 18px 0; text-align: center; }
+.plot img { max-width: 100%; height: auto; border: 1px solid #dbe5ec; }
+.plot figcaption { color: #58697f; font-size: 12px; }
 
 .quiz-card { margin: 18px 0; padding: 24px; border: 1px solid #d5e0e9; border-radius: 6px; background: var(--white); box-shadow: 0 8px 30px rgba(17, 47, 76, .05); }
 .card-level { margin: 0 0 7px; color: #337d97; font: 500 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
