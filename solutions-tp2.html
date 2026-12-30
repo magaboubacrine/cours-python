@@ -203,8 +203,9 @@ for f in (avec_boucle, avec_comprehension, avec_map):
       <details class="solution-details">
         <summary>Afficher la solution</summary>
         <div class="solution-body">
-          <p>On remplace <code>(a, b)</code> par <code>(b, a % b)</code> jusqu'à obtenir <code>b = 0</code> : le PGCD est alors a.</p>
+          <p>On prend d'abord les valeurs absolues, puis on remplace <code>(a, b)</code> par <code>(b, a % b)</code> jusqu'à obtenir <code>b = 0</code> : le PGCD est alors a. Par convention, le résultat est 0 si les deux entiers sont nuls.</p>
           <pre><code>def pgcd(a, b):
+    a, b = abs(a), abs(b)
     cpt = 0
     print(f"Boucle {cpt} : a = {a} et b = {b}")
     while b != 0:
@@ -234,10 +235,12 @@ print(pgcd(1444323442333, 133345676))</code></pre>
       <details class="solution-details">
         <summary>Afficher la solution</summary>
         <div class="solution-body">
-          <p>Pour les carrés, la limite <code>π²/6</code> est connue. Pour les cubes, on encadre le reste par <code>0 &lt; R_N &lt; 1/(2N²)</code> : si <code>S</code> et <code>S + 1/(2N²)</code> ont les mêmes d premières décimales, ce sont celles de la limite. Valable pour de petites valeurs de d (précision des flottants).</p>
+          <p>Pour les carrés, la limite <code>π²/6</code> est connue. Pour les cubes, on encadre mathématiquement le reste par <code>0 &lt; R_N &lt; 1/(2N²)</code> : si les bornes exactes ont les mêmes d premières décimales, ce sont celles de la limite. Le programme utilise des flottants : à cause des arrondis, il illustre ce critère sans garantir les décimales. Il se limite aux petites valeurs de d.</p>
           <pre><code>from math import pi
 
 def eulerDecimalesExactes(d):
+    if not isinstance(d, int) or not 0 &lt;= d &lt;= 4:
+        raise ValueError("d doit être un entier entre 0 et 4")
     cible = int(pi**2/6 * 10**d)
     S, N = 0, 0
     while int(S * 10**d) != cible:
@@ -246,6 +249,8 @@ def eulerDecimalesExactes(d):
     return S, N
 
 def eulerDecimalesExactes2(d):
+    if not isinstance(d, int) or not 0 &lt;= d &lt;= 4:
+        raise ValueError("d doit être un entier entre 0 et 4")
     S, N = 1, 1
     while int(S * 10**d) != int((S + 1/(2*N**2)) * 10**d):
         N += 1
@@ -343,6 +348,8 @@ def nbpremiers(n):
     return [i for i in range(2, n+1) if estPremier(i)]
 
 def eratosthene(n):
+    if n &lt; 2:
+        return []
     Test = [False, False] + [True] * (n-1)
     for i in range(2, isqrt(n) + 1):
         if Test[i]:
@@ -375,7 +382,9 @@ print(nbjumeaux(100))</code></pre>
         <div class="solution-body">
           <p>On ajoute 1 à l'une des parts, si la liste reste décroissante, ou on ajoute une nouvelle part égale à 1. La copie évite de modifier la partition de départ.</p>
           <pre><code>def estPartition(n, Part):
-    if sum(Part) != n or any(p &lt;= 0 for p in Part):
+    if not isinstance(n, int) or n &lt; 0:
+        return False
+    if any(not isinstance(p, int) or p &lt;= 0 for p in Part) or sum(Part) != n:
         return False
     return all(Part[i] &gt;= Part[i+1] for i in range(len(Part) - 1))
 
@@ -392,7 +401,7 @@ def part_n1(n, Part):
     return L
 
 try:
-    part_n1(20, [5, 6, 5, 4])  # non décroissante
+    part_n1(20, [5, 6, 5, 4])  # liste non ordonnée par ordre décroissant
 except ValueError as erreur:
     print(erreur)
 print(part_n1(20, [10, 5, 2, 2, 1]))

@@ -117,8 +117,9 @@ def simulerfleches(n, rng=None):
     return aire_estimee, fig, ax
 
 # Exemple reproductible :
+aire, fig, ax = simulerfleches(100_000, np.random.default_rng(2025))
 plt.show()</code></pre>
-          <p>Une estimation Monte-Carlo n'est jamais identique d'une exécution à l'autre, sauf si l'on fixe la graine. Une valeur proche de <code>3.14</code> est attendue pour un grand nombre de tirs.</p>
+          <p>Une estimation Monte-Carlo peut varier d'une exécution à l'autre. Fixer la graine rend les tirages reproductibles ; une valeur proche de <code>3.14</code> est attendue pour un grand nombre de tirs.</p>
         </div>
       </details>
     </section>
@@ -243,8 +244,13 @@ def IF(f, a, b, n, k):
 
 def tracerIF(f, a, b, n, k):
     degres = tuple(k)
-    if len(degres) != n:
-        raise ValueError("k doit contenir un degré par intervalle")
+    if not isinstance(n, int) or n &lt;= 0 or not a &lt; b:
+        raise ValueError("Il faut n entier strictement positif et a &lt; b")
+    if len(degres) != n or any(
+        not isinstance(degre, (int, np.integer)) or degre &lt; 0
+        for degre in degres
+    ):
+        raise ValueError("k doit contenir n degrés entiers positifs ou nuls")
     bornes = np.linspace(a, b, n + 1)
     fig, ax = plt.subplots()
     x_total = np.linspace(a, b, 1000)
@@ -396,13 +402,17 @@ plt.show()</code></pre>
           <p>Avec <code>V0 = a = (1,1)</code>, on obtient la suite de Fibonacci, qui diverge vers +∞. Dans le second cas, les racines de <code>r² = (r+1)/2</code> sont 1 et −1/2 : <code>vₙ = 2/3 − (2/3)(−1/2)ⁿ → 2/3</code>. Avec <code>u₀ = 1</code> et <code>u₁ = e</code>, on a <code>wₙ = vₙ</code>, donc <code>uₙ → e^{2/3}</code>.</p>
 
           <h3>6. Cas p = 3</h3>
-          <p>Le polynôme caractéristique vérifie <code>3r³ − r² − r − 1 = (r−1)(3r² + 2r + 1)</code>. Les valeurs propres sont 1, <code>z = (−1 + i√2)/3</code> et son conjugué. On obtient α, β, γ en résolvant les équations écrites pour n = 0, 1, 2. Comme <code>|z| = 1/√3 &lt; 1</code>, les termes en zⁿ et z̄ⁿ tendent vers 0, donc <code>vₙ → α = 4/3</code>. Pour <code>U0 = (1, e, e²)</code>, <code>uₙ = exp(vₙ) → e^{4/3}</code>.</p>
+          <p>Le polynôme caractéristique vérifie <code>3r³ − r² − r − 1 = (r−1)(3r² + 2r + 1)</code>. Les valeurs propres sont 1, <code>z = (−1 + i√2)/3</code> et son conjugué. En résolvant les équations pour n = 0, 1, 2, on trouve <code>α = 4/3</code>, <code>β = −2/3 + 7i/(6√2)</code> et <code>γ = β̄</code>. Comme <code>|z| = 1/√3 &lt; 1</code>, les termes en zⁿ et z̄ⁿ tendent vers 0, donc <code>vₙ → 4/3</code>. Pour <code>U0 = (1, e, e²)</code>, <code>uₙ = exp(vₙ) → e^{4/3}</code>.</p>
 
           <pre><code>import numpy as np
 import matplotlib.pyplot as plt
 
 def suiteV(V0, a, n):
     p = len(V0)
+    if p == 0 or len(a) != p:
+        raise ValueError("V0 et a doivent avoir la même longueur non nulle")
+    if not isinstance(n, (int, np.integer)) or n &lt; 0:
+        raise ValueError("n doit être un entier naturel")
     if n &lt; p:
         return V0[n]
     M = np.eye(p, k=1)
@@ -412,7 +422,10 @@ def suiteV(V0, a, n):
 
 def suiteU(U0, n):
     p = len(U0)
-    return np.exp(suiteV(np.log(U0), [1 / p] * p, n))
+    valeurs = np.asarray(U0, dtype=float)
+    if p == 0 or np.any(valeurs &lt;= 0) or not np.all(np.isfinite(valeurs)):
+        raise ValueError("Les termes initiaux doivent être strictement positifs et finis")
+    return np.exp(suiteV(np.log(valeurs), [1 / p] * p, n))
 
 def tracer(ax, suite, titre, limite=None):
     n = np.arange(1000)
@@ -491,6 +504,10 @@ import matplotlib.pyplot as plt
 rng = np.random.default_rng(2026)
 
 def marche_drift(n, p, d):
+    if not isinstance(n, (int, np.integer)) or n &lt; 0:
+        raise ValueError("n doit être un entier naturel")
+    if not 0 &lt;= p &lt;= 1:
+        raise ValueError("p doit être comprise entre 0 et 1")
     S = np.where(rng.random(n) &lt; p, 1, -1)
     return np.concatenate(([0.0], np.cumsum(S + d)))
 

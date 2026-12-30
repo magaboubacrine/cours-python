@@ -62,7 +62,9 @@ print(proportion_de_six)</code></pre>
 x = np.array([0.0, 1.0, 2.0])
 y = np.array([1.0, 2.0, 5.0])
 coefficients = np.polynomial.polynomial.polyfit(x, y, deg=2)</code></pre>
-        <p>Les polynômes peuvent ensuite servir à approximer une fonction sur un intervalle et à estimer son intégrale. Vérifiez la qualité de l'approximation en comparant le modèle à la fonction sur un graphique.</p>
+        <p>Les coefficients sont dans l'ordre croissant : ici ils sont proches de <code>[1, 0, 1]</code>, pour le polynôme 1 + x². Avec trois abscisses distinctes, un unique polynôme de degré au plus 2 passe par les trois points. L'interpolation ne garantit pas une bonne approximation entre les points ou en dehors de leur intervalle.</p>
+        <p>On peut intégrer le polynôme pour approcher une intégrale. Les degrés élevés et les nœuds mal choisis peuvent amplifier les erreurs numériques : comparez le modèle à la fonction sur un graphique.</p>
+        <a class="text-link" href="solutions-exercices-cc.html#exercice-3">Voir l'interpolation par morceaux →</a>
       </div>
     </section>
 
@@ -79,7 +81,9 @@ degre = 2
 coefficients = np.polynomial.polynomial.polyfit(x, y, degre)
 predictions = np.polynomial.polynomial.polyval(x, coefficients)
 print("Prédictions :", predictions)</code></pre>
-        <p>Tracez les données et la courbe ajustée ensemble. Un degré élevé n'est pas toujours préférable : il peut suivre le bruit plutôt que la tendance générale.</p>
+        <p>Contrairement à l'interpolation, l'ajustement n'impose pas de passer par chaque observation. Le résidu est la différence entre une valeur observée et sa prédiction ; les moindres carrés minimisent la somme des carrés de ces résidus.</p>
+        <p>Tracez les données et la courbe ajustée ensemble. Un degré élevé n'est pas toujours préférable : il peut suivre le bruit plutôt que la tendance générale. Réservez des données pour évaluer la prédiction hors de l'échantillon d'ajustement.</p>
+        <a class="text-link" href="solutions-exercices-cc.html#exercice-4">Voir la régression détaillée →</a>
       </div>
     </section>
 
@@ -96,7 +100,8 @@ x = np.linalg.solve(A, b)
 print("Solution :", x)              # [2. 1.]
 print("Vérification :", A @ x)       # [5. 5.]
 print("Déterminant :", np.linalg.det(A))  # 5</code></pre>
-        <p><code>solve</code> exige une matrice carrée inversible. Le pivot de Gauss transforme un système par opérations sur les lignes ; un échange de lignes change le signe du déterminant. Les résultats flottants sont approximatifs.</p>
+        <p>Dans cet exemple, multiplier la première équation par 3 puis lui soustraire la seconde donne 5x = 10 : x = 2 et y = 1. Le produit <code>A @ x</code> reconstitue le second membre, à l'arrondi près.</p>
+        <p><code>solve</code> exige une matrice carrée inversible. Le pivot de Gauss transforme un système par opérations sur les lignes ; un échange de lignes change le signe du déterminant. Un résidu petit ne garantit pas toujours une solution précise si le système est mal conditionné.</p>
         <a class="text-link" href="solutions-tp3.html#tp3-2">Voir le pivot de Gauss →</a>
         <a class="text-link" href="solutions-tp3.html#tp3-9">Voir valeurs propres et système →</a>
       </div>
@@ -138,7 +143,8 @@ x = rng.uniform(-1, 1, n)
 y = rng.uniform(-1, 2, n)
 dans_coeur = x**2 + (y - np.cbrt(x**2))**2 &lt;= 1
 print("Aire estimée :", 6 * np.mean(dans_coeur))</code></pre>
-        <p>La cible est le domaine en forme de cœur, pas le disque unité. La graine rend cet exemple reproductible ; une estimation reste sujette aux fluctuations. La valeur exacte de l'aire est π.</p>
+        <p>La cible est le domaine en forme de cœur, pas le disque unité. À x fixé, sa section verticale a cependant la même longueur que celle du disque unité : elle est simplement décalée vers le haut. Son aire exacte est donc π.</p>
+        <p>La graine rend cet exemple reproductible. La proportion observée reste une estimation : augmenter le nombre de points réduit généralement sa variabilité, sans garantir que chaque nouvelle estimation soit plus proche de π.</p>
         <a class="text-link" href="solutions-exercices-cc.html#exercice-1">Voir la cible, son graphique et sa justification →</a>
       </div>
     </section>
@@ -155,6 +161,7 @@ V0 = np.array([0.0, 1.0])
 for n in range(6):
     Vn = np.linalg.matrix_power(M, n) @ V0
     print(n, Vn[0])</code></pre>
+        <p>La première ligne de M sélectionne vₙ₊₁ ; la seconde calcule leur moyenne. Ainsi <code>Vₙ = MⁿV₀</code> et le premier coefficient est vₙ. Pour les valeurs initiales choisies, les premiers termes sont 0, 1, 0,5 puis 0,75.</p>
         <p><code>matrix_power(M, n)</code> calcule une puissance entière ; ce n'est pas nécessairement une diagonalisation. Les valeurs propres aident à étudier le comportement de la suite.</p>
         <a class="text-link" href="solutions-exercices-cc.html#exercice-5">Voir les suites récurrentes →</a>
       </div>
@@ -197,6 +204,7 @@ def trapezes(f, a, b, n):
     return (b - a) / n * (0.5*y[0] + np.sum(y[1:-1]) + 0.5*y[-1])
 
 print(trapezes(lambda x: x**2, 0, 1, 100))  # proche de 1/3</code></pre>
+        <p>La largeur de chaque sous-intervalle est h = (b−a)/n. Chaque valeur intérieure intervient dans deux trapèzes ; les extrémités, dans un seul. C'est pourquoi elles reçoivent le poids 1/2 dans la somme.</p>
         <p>La fonction passée ici doit accepter un tableau NumPy. Augmenter n améliore généralement l'approximation pour une fonction régulière, sans supprimer toutes les erreurs numériques.</p>
         <a class="text-link" href="solutions-exercices-cc.html#exercice-3">Voir l'interpolation et l'intégration →</a>
       </div>

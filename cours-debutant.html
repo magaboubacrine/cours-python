@@ -123,6 +123,7 @@ moyenne = sum(temperatures) / len(temperatures)</code></pre>
 
 print(pgcd(84, 30))  # 6
 print(pgcd(12, 0))   # 12</code></pre>
+        <p>Par exemple, 84 = 2 × 30 + 24 : les diviseurs communs de 84 et 30 sont aussi ceux de 30 et 24. Puis 30 = 1 × 24 + 6 et 24 = 4 × 6 : le dernier reste non nul est 6. Le reste diminue, donc la boucle s'arrête.</p>
         <p>On prend les valeurs absolues pour accepter les entiers négatifs. Ici <code>pgcd(0, 0)</code> vaut 0 par convention.</p>
         <a class="text-link" href="solutions-tp2.html#exercice-4">Voir le corrigé sur l'algorithme d'Euclide →</a>
       </div>
@@ -144,7 +145,7 @@ def est_premier(n):
     return True
 
 print([n for n in range(2, 20) if est_premier(n)])</code></pre>
-        <p>Si n = a × b, l'un des deux facteurs est inférieur ou égal à √n. La borne <code>isqrt(n) + 1</code> inclut donc la racine entière.</p>
+        <p>Si n = a × b, l'un des deux facteurs est inférieur ou égal à √n. Par exemple, pour 49, il faut tester 7 : s'arrêter avant la racine donnerait une réponse incorrecte. La borne <code>isqrt(n) + 1</code> inclut cette racine entière.</p>
         <a class="text-link" href="solutions-tp2.html#exercice-8">Voir le corrigé sur les nombres premiers →</a>
       </div>
     </section>

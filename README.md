@@ -22,6 +22,16 @@ python -m http.server 8000
 
 Puis visitez `http://localhost:8000`.
 
+## Vérifier les exemples
+
+Avec NumPy et Matplotlib installés dans un environnement Python, exécutez :
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Les tests exécutent les programmes des cours, des entraînements et des corrigés, ainsi que des vérifications ciblées de leurs résultats.
+
 ## Publier avec GitHub Pages
 
 Le dépôt inclut un workflow GitHub Actions (`.github/workflows/pages.yml`) qui publie automatiquement le site à chaque mise à jour de `main`.
