@@ -8,7 +8,7 @@ Petit site pédagogique statique, sans dépendance ni étape de compilation.
 - `cours-debutant.html` : premiers concepts Python
 - `cours-intermediaire.html` : simulation, approximation numérique et modélisation
 - `exercices.html` : quiz avec retour immédiat et corrections dépliables
-- `corrige-cc2.html` : énoncés reformulés et solutions détaillées des quatre exercices du CC2
+- `solutions-exercices-cc.html` : solutions de quelques exercices de CC (énoncés reformulés)
 
 ## Prévisualiser
 
