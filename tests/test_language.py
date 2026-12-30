@@ -72,11 +72,12 @@ class LanguageMarkupTests(unittest.TestCase):
         self.assertIn("Mohamed Alfaki ABOUBACRINE ASSADEK", app)
         for url in (
             "https://github.com/magaboubacrine",
+            "https://magaboubacrine.github.io/",
             "https://cv.hal.science/magaboubacrine",
             "https://orcid.org/0000-0002-3281-1954",
-            "https://arxiv.org/search/",
-            "https://www.linkedin.com/search/results/people/",
-            "https://www.idref.fr/Sru/Sru",
+            "https://arxiv.org/a/aboubacrineassadek_m_1.html",
+            "https://www.linkedin.com/in/mohamed-alfaki-aboubacrine-assadek-ba402614b",
+            "https://www.idref.fr/291702821",
         ):
             self.assertIn(url, app)
 
@@ -87,18 +88,18 @@ class LanguageMarkupTests(unittest.TestCase):
                 parser.feed((ROOT / page).read_text(encoding="utf-8"))
                 self.assertEqual(len(parser.buttons), 1)
                 self.assertIn("hidden", parser.buttons[0])
-                self.assertIn("app.js?v=language-4", parser.scripts)
+                self.assertIn("app.js?v=language-5", parser.scripts)
                 if page in ("cours-debutant.html", "cours-intermediaire.html"):
-                    self.assertLess(parser.scripts.index("course-translations.js?v=language-4"),
-                                    parser.scripts.index("app.js?v=language-4"))
+                    self.assertLess(parser.scripts.index("course-translations.js?v=language-5"),
+                                    parser.scripts.index("app.js?v=language-5"))
                 for script in {
                     "exercices.html": ("practice-translations.js",),
                     "solutions-exercices-cc.html": ("solutions-translations.js", "assessment-translations.js"),
                     "solutions-tp2.html": ("solutions-translations.js",),
                     "solutions-tp3.html": ("solutions-translations.js",),
                 }.get(page, ()):
-                    self.assertLess(parser.scripts.index(f"{script}?v=language-4"),
-                                    parser.scripts.index("app.js?v=language-4"))
+                    self.assertLess(parser.scripts.index(f"{script}?v=language-5"),
+                                    parser.scripts.index("app.js?v=language-5"))
                 self.assertIn("styles.css?v=language-2", parser.styles)
 
     def test_lesson_and_practice_text_has_english_translations(self):
