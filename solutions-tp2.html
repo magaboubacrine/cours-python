@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07182d">
+  <meta name="description" content="Corrigés des neuf exercices du TP2 de Python : équations, sommes, listes, PGCD, nombres premiers et partitions.">
+  <title>Solutions des exercices du TP2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html"><span class="wordmark-mark">Py</span><span class="wordmark-name">Python, à votre rythme</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Ouvrir le menu</span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="cours-debutant.html">Débutant</a>
+        <a href="cours-intermediaire.html">Intermédiaire</a>
+        <a href="solutions-tp2.html" aria-current="page">Solutions TP2</a>
+        <a href="solutions-exercices-cc.html">Solutions CC</a>
+        <a href="exercices.html" class="nav-contact">Exercices <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content solution-page" id="contenu">
+    <a class="back-link" href="exercices.html">← Exercices interactifs</a>
+    <header class="page-intro">
+      <p class="eyebrow eyebrow-dark">L2 · TP2</p>
+      <h1>Solutions des exercices du TP2</h1>
+      <p>Neuf exercices pour travailler les conditions, les boucles, les listes et les fonctions. Cherchez d'abord, puis dépliez la solution.</p>
+    </header>
+
+    <nav class="exercise-index" aria-label="Sommaire des exercices">
+      <a href="#exercice-1"><span>01</span> Équations du second degré</a>
+      <a href="#exercice-2"><span>02</span> Sommes et doubles sommes</a>
+      <a href="#exercice-3"><span>03</span> Créer des listes</a>
+      <a href="#exercice-4"><span>04</span> Algorithme d'Euclide</a>
+      <a href="#exercice-5"><span>05</span> Décimales exactes</a>
+      <a href="#exercice-6"><span>06</span> Parfaits et amicaux</a>
+      <a href="#exercice-7"><span>07</span> Doublons</a>
+      <a href="#exercice-8"><span>08</span> Nombres premiers</a>
+      <a href="#exercice-9"><span>09</span> Partitions</a>
+    </nav>
+
+    <section class="solution-exercise" id="exercice-1">
+      <p class="card-index">EXERCICE 01</p>
+      <h2>Équations du second degré</h2>
+      <div class="statement">
+        <h3>Objectif</h3>
+        <p>Résoudre <code>ax² + bx + c = 0</code> dans ℝ puis dans ℂ, en renvoyant la liste des solutions.</p>
+      </div>
+      <details class="solution-details">
+        <summary>Afficher la solution</summary>
+        <div class="solution-body">
+          <p>Un discriminant calculé en flottants est rarement exactement nul : on le considère nul s'il est négligeable devant <code>b²</code>. L'appel avec <code>a = 0</code> lève volontairement une erreur, qu'on intercepte pour que le script continue.</p>
+          <pre><code>from math import sqrt
+
+def solEquationD2R(a, b, c):
+    if a == 0:
+        raise ValueError("Ce n'est pas une équation du second degré !")
+    d = b**2 - 4*a*c
+
+    if b == 0:
+        if c == 0:
+            return [0]
+        if c/a &lt; 0:
+            return [-sqrt(-c/a), sqrt(-c/a)]
+        return []
+
+    if abs(d)/b**2 &lt;= 1e-15:
+        d = 0
+    if d &gt; 0:
+        return [(-b - sqrt(d))/(2*a), (-b + sqrt(d))/(2*a)]
+    if d &lt; 0:
+        return []
+    return [-b/(2*a)]
+
+def solEquationD2C(a, b, c):
+    solutions = solEquationD2R(a, b, c)
+    if solutions:
+        return solutions
+    # Aucune solution réelle : deux solutions complexes conjuguées.
+    d = b**2 - 4*a*c
+    return [(-b - 1j*sqrt(-d))/(2*a), (-b + 1j*sqrt(-d))/(2*a)]
+
+print(solEquationD2R(1, -2, 1))
+print(solEquationD2R(-1, 5, -6))
+print(solEquationD2R(1, 0, -4))
+print(solEquationD2R(1, 0, 4))
+print(solEquationD2C(1, 0, 4))
+try:
+    solEquationD2C(0, 1, 1)
+except ValueError as erreur:
+    print(erreur)
+
+# Racine double : le seuil absorbe les erreurs d'arrondi.
+for k in range(1, 10):
+    print(solEquationD2R(1, 1/10**k, 1/(4*10**(2*k))))</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <section class="solution-exercise" id="exercice-2">
+      <p class="card-index">EXERCICE 02</p>
+      <h2>Sommes et doubles sommes</h2>
+      <div class="statement">
+        <h3>Objectif</h3>
+        <p>Calculer <code>Σ 1/j²</code> pour j de 1 à n, puis la double somme <code>Σ Σ 1/(j² + k³)</code> dans les deux ordres de sommation.</p>
+      </div>
+      <details class="solution-details">
+        <summary>Afficher la solution</summary>
+        <div class="solution-body">
+          <p>Les deux ordres donnent la même somme mathématique. En machine, les résultats peuvent différer de quelques arrondis.</p>
+          <pre><code>def euler2(n):
+    s = 0
+    for j in range(1, n+1):
+        s += 1/j**2
+    return s
+
+def euler3_jk(n):
+    s = 0
+    for j in range(1, n+1):
+        t = 0
+        for k in range(1, n+1):
+            t += 1/(j**2 + k**3)
+        s += t
+    return s
+
+def euler3_kj(n):
+    s = 0
+    for k in range(1, n+1):
+        t = 0
+        for j in range(1, n+1):
+            t += 1/(j**2 + k**3)
+        s += t
+    return s
+
+print(euler2(20))
+print(euler3_jk(20), euler3_kj(20))</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <section class="solution-exercise" id="exercice-3">
+      <p class="card-index">EXERCICE 03</p>
+      <h2>Trois façons de créer une liste</h2>
+      <div class="statement">
+        <h3>Objectif</h3>
+        <p>Construire <code>[0, 1, 4, 9, …, n²]</code> avec une boucle, une liste en compréhension et <code>map</code>, puis comparer les temps.</p>
+      </div>
+      <details class="solution-details">
+        <summary>Afficher la solution</summary>
+        <div class="solution-body">
+          <p><strong>Piège :</strong> <code>map</code> est paresseux. Chronométrer <code>map(...)</code> seul ne calcule aucun carré ; il faut mesurer <code>list(map(...))</code>. La compréhension est alors en général la plus rapide, car elle évite un appel de fonction par élément. <code>map</code> n'est pas un calcul vectoriel.</p>
+          <pre><code>from timeit import timeit
+
+n = 10**6
+
+def carre(j):
+    return j**2
+
+def avec_boucle():
+    L = []
+    for j in range(n+1):
+        L.append(j**2)
+    return L
+
+def avec_comprehension():
+    return [j**2 for j in range(n+1)]
+
+def avec_map():
+    return list(map(carre, range(n+1)))
+
+assert avec_boucle() == avec_comprehension() == avec_map()
+for f in (avec_boucle, avec_comprehension, avec_map):
+    print(f.__name__, timeit(f, number=5) / 5, "s")</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <section class="solution-exercise" id="exercice-4">
+      <p class="card-index">EXERCICE 04</p>
+      <h2>Algorithme d'Euclide</h2>
+      <div class="statement">
+        <h3>Objectif</h3>
+        <p>Calculer <code>PGCD(a, b)</code> en affichant les valeurs à chaque tour de boucle.</p>
+      </div>
+      <details class="solution-details">
+        <summary>Afficher la solution</summary>
+        <div class="solution-body">
+          <p>On remplace <code>(a, b)</code> par <code>(b, a % b)</code> jusqu'à obtenir <code>b = 0</code> : le PGCD est alors a.</p>
+          <pre><code>def pgcd(a, b):
+    cpt = 0
+    print(f"Boucle {cpt} : a = {a} et b = {b}")
+    while b != 0:
+        cpt += 1
+        a, b = b, a % b
+        print(f"Boucle {cpt} : a = {a} et b = {b}")
+    return a
+
+print(pgcd(50, 10))
+print(pgcd(10001, 76))
+print(pgcd(1444323442333, 133345676))</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <section class="solution-exercise" id="exercice-5">
+      <p class="card-index">EXERCICE 05</p>
+      <h2>Sommes avec d décimales exactes</h2>
+      <div class="statement">
+        <h3>Objectif</h3>
+        <p>Additionner <code>1/N²</code>, puis <code>1/N³</code>, jusqu'à obtenir d décimales exactes de la limite.</p>
+      </div>
+      <details class="solution-details">
+        <summary>Afficher la solution</summary>
+        <div class="solution-body">
+          <p>Pour les carrés, la limite <code>π²/6</code> est connue. Pour les cubes, on encadre le reste par <code>0 &lt; R_N &lt; 1/(2N²)</code> : si <code>S</code> et <code>S + 1/(2N²)</code> ont les mêmes d premières décimales, ce sont celles de la limite. Valable pour de petites valeurs de d (précision des flottants).</p>
+          <pre><code>from math import pi
+
+def eulerDecimalesExactes(d):
+    cible = int(pi**2/6 * 10**d)
+    S, N = 0, 0
+    while int(S * 10**d) != cible:
+        N += 1
+        S += 1/N**2
+    return S, N
+
+def eulerDecimalesExactes2(d):
+    S, N = 1, 1
+    while int(S * 10**d) != int((S + 1/(2*N**2)) * 10**d):
+        N += 1
+        S += 1/N**3
+    return S, N
+
+print(eulerDecimalesExactes(4))
+print(eulerDecimalesExactes2(4))</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <section class="solution-exercise" id="exercice-6">
+      <p class="card-index">EXERCICE 06</p>
+      <h2>Nombres parfaits et amicaux</h2>
+      <div class="statement">
+        <h3>Objectif</h3>
+        <p>Calculer les diviseurs stricts de n et leur somme, puis lister les nombres parfaits et les couples amicaux jusqu'à n.</p>
+      </div>
+      <details class="solution-details">
+        <summary>Afficher la solution</summary>
+        <div class="solution-body">
+          <p>Notons <code>s(n)</code> la somme des diviseurs stricts. n est parfait si <code>s(n) = n</code> ; <code>a &lt; b</code> sont amicaux si <code>s(a) = b</code> et <code>s(b) = a</code>. Le partenaire de a ne peut donc être que <code>s(a)</code>.</p>
+          <pre><code>def sommeDiviseurs(n):
+    L = [i for i in range(1, n//2 + 1) if n % i == 0]
+    return L, sum(L)
+
+def nbparfaits(n):
+    return [i for i in range(2, n+1) if sommeDiviseurs(i)[1] == i]
+
+def nbamicaux(n):
+    s = [0, 0] + [sommeDiviseurs(i)[1] for i in range(2, n+1)]
+    return [(a, s[a]) for a in range(2, n+1)
+            if a &lt; s[a] &lt;= n and s[s[a]] == a]
+
+print(nbparfaits(1000))
+print(nbamicaux(1000))</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <section class="solution-exercise" id="exercice-7">
+      <p class="card-index">EXERCICE 07</p>
+      <h2>Supprimer les doublons</h2>
+      <div class="statement">
+        <h3>Objectif</h3>
+        <p>Supprimer les doublons d'une liste en conservant l'ordre de première apparition.</p>
+      </div>
+      <details class="solution-details">
+        <summary>Afficher la solution</summary>
+        <div class="solution-body">
+          <pre><code>def suppr_doublons(L):
+    U = []
+    for e in L:
+        if e not in U:
+            U.append(e)
+    return U
+
+print(suppr_doublons([2, 4, 1, 1, 4, 5]))  # [2, 4, 1, 5]</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <section class="solution-exercise" id="exercice-8">
+      <p class="card-index">EXERCICE 08</p>
+      <h2>Nombres premiers et jumeaux</h2>
+      <div class="statement">
+        <h3>Objectif</h3>
+        <p>Lister les nombres premiers jusqu'à n par tests individuels puis par le crible d'Ératosthène, comparer les temps et trouver les nombres premiers jumeaux.</p>
+      </div>
+      <details class="solution-details">
+        <summary>Afficher la solution</summary>
+        <div class="solution-body">
+          <p>Il suffit de chercher un diviseur jusqu'à <code>√n</code>. Les entiers 0 et 1 ne sont pas premiers. Le crible est nettement plus efficace pour les grandes valeurs de n.</p>
+          <pre><code>from math import isqrt
+from timeit import timeit
+
+def estPremier(n):
+    if n &lt; 2:
+        return False
+    for i in range(2, isqrt(n) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+def nbpremiers(n):
+    return [i for i in range(2, n+1) if estPremier(i)]
+
+def eratosthene(n):
+    Test = [False, False] + [True] * (n-1)
+    for i in range(2, isqrt(n) + 1):
+        if Test[i]:
+            for k in range(i*i, n+1, i):
+                Test[k] = False
+    return [i for i in range(n+1) if Test[i]]
+
+def nbjumeaux(n):
+    P = nbpremiers(n)
+    return [(p, q) for p, q in zip(P, P[1:]) if q - p == 2]
+
+assert nbpremiers(1000) == eratosthene(1000)
+for n in (100, 10**6):
+    for f in (nbpremiers, eratosthene):
+        print(f.__name__, n, timeit(lambda: f(n), number=1), "s")
+print(nbjumeaux(100))</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <section class="solution-exercise" id="exercice-9">
+      <p class="card-index">EXERCICE 09</p>
+      <h2>Partitions d'un entier</h2>
+      <div class="statement">
+        <h3>Objectif</h3>
+        <p>Vérifier qu'une liste est une partition de n (entiers strictement positifs, décroissants au sens large, de somme n), puis construire les partitions de n+1 obtenues en ajoutant 1.</p>
+      </div>
+      <details class="solution-details">
+        <summary>Afficher la solution</summary>
+        <div class="solution-body">
+          <p>On ajoute 1 à l'une des parts, si la liste reste décroissante, ou on ajoute une nouvelle part égale à 1. La copie évite de modifier la partition de départ.</p>
+          <pre><code>def estPartition(n, Part):
+    if sum(Part) != n or any(p &lt;= 0 for p in Part):
+        return False
+    return all(Part[i] &gt;= Part[i+1] for i in range(len(Part) - 1))
+
+def part_n1(n, Part):
+    if not estPartition(n, Part):
+        raise ValueError(f"{Part} n'est pas une partition de {n} !")
+    L = []
+    for i in range(len(Part)):
+        NPart = Part.copy()
+        NPart[i] += 1
+        if estPartition(n+1, NPart):
+            L.append(NPart)
+    L.append(Part + [1])
+    return L
+
+try:
+    part_n1(20, [5, 6, 5, 4])  # non décroissante
+except ValueError as erreur:
+    print(erreur)
+print(part_n1(20, [10, 5, 2, 2, 1]))
+print(part_n1(20, [5, 5, 5, 5]))
+print(part_n1(300, [100, 95, 32, 30, 14, 12, 8, 6, 2, 1]))</code></pre>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark footer-wordmark" href="index.html"><span class="wordmark-mark">Py</span><span class="wordmark-name">Python, à votre rythme</span></a>
+      <p><a href="cours-intermediaire.html">Revoir le cours intermédiaire</a></p>
+      <a class="back-top" href="#">Revenir en haut ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
