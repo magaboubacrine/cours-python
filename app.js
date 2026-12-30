@@ -14,7 +14,50 @@ const courses = {
 };
 const course = window.courseTranslations && Object.hasOwn(courses, document.body.dataset.course)
   ? courses[document.body.dataset.course] : null;
-const isTranslatedPage = isHome || Boolean(course);
+const practicePages = {
+  exercises: {
+    title: "Interactive exercises — Python",
+    description: "Interactive Python exercises with answers and explanations.",
+    translations: window.practiceTranslations
+  },
+  assessment: {
+    title: "Selected assessment solutions — Python",
+    description: "Reformulated problems and detailed solutions: Monte Carlo, dice, interpolation, regression, sequences and random walks.",
+    translations: window.assessmentTranslations && window.solutionsTranslations
+      ? { ...window.solutionsTranslations, ...window.assessmentTranslations } : null
+  },
+  numbers: {
+    title: "Practice solutions: equations and numbers — Python",
+    description: "Solutions to nine Python exercises on equations, sums, lists, greatest common divisors, primes and partitions.",
+    translations: window.solutionsTranslations
+  },
+  matrices: {
+    title: "Practice solutions: matrices and graphs — Python",
+    description: "Python exercise solutions: matrices, graphs and linear algebra.",
+    translations: window.solutionsTranslations
+  }
+};
+const page = Object.hasOwn(practicePages, document.body.dataset.practice)
+  ? practicePages[document.body.dataset.practice] : null;
+const translatedPractice = page && page.translations ? page : null;
+const isTranslatedPage = isHome || Boolean(course || translatedPractice);
+let currentLanguage = "fr";
+
+function updateQuizFeedback(quiz) {
+  const feedback = quiz.querySelector(".quiz-feedback");
+  if (!feedback || !quiz.dataset.feedback) return;
+  const messages = {
+    fr: {
+      correct: "Bonne réponse ! Ouvrez l'explication pour revoir le raisonnement.",
+      incorrect: "Pas tout à fait. Réessayez ou consultez l'explication."
+    },
+    en: {
+      correct: "Correct! Open the explanation to review the reasoning.",
+      incorrect: "Not quite. Try again or read the explanation."
+    }
+  };
+  feedback.textContent = messages[currentLanguage][quiz.dataset.feedback];
+}
 
 if (languageButton && header && main) {
   const english = {
@@ -70,6 +113,7 @@ if (languageButton && header && main) {
     "Revenir en haut ↑": "Back to top ↑"
   };
   if (course) Object.assign(english, window.courseTranslations);
+  if (translatedPractice) Object.assign(english, translatedPractice.translations);
   const roots = [header, document.querySelector(".skip-link")];
   if (isTranslatedPage) roots.push(main, document.querySelector(".site-footer"));
   const textNodes = [];
@@ -88,8 +132,8 @@ if (languageButton && header && main) {
   const notice = document.createElement("p");
   notice.className = "language-notice";
   notice.lang = "en";
-  notice.textContent = course
-    ? "The code examples retain their French identifiers, comments and messages."
+  notice.textContent = course || translatedPractice
+    ? "Code examples retain their French identifiers, comments and messages. Text inside graphics may also remain in French."
     : "The English translation is in progress. This page's lessons and solutions are currently in French.";
   notice.hidden = true;
   main.before(notice);
@@ -105,8 +149,20 @@ if (languageButton && header && main) {
       [document.querySelector('meta[name="description"]'), "content", "Progressive courses and exercises for learning Python programming."]
     );
   }
-  if (course) {
-    attributes.push([document.querySelector('meta[name="description"]'), "content", course.description]);
+  if (course || translatedPractice) {
+    attributes.push([document.querySelector('meta[name="description"]'), "content", (course || translatedPractice).description]);
+  }
+  if (translatedPractice) {
+    document.querySelectorAll(".answers[aria-label]").forEach((element) => {
+      attributes.push([element, "aria-label", "Choose an answer"]);
+    });
+    document.querySelectorAll(".exercise-index[aria-label]").forEach((element) => {
+      attributes.push([element, "aria-label", "Exercise contents"]);
+    });
+    document.querySelectorAll("main img[alt]").forEach((element) => {
+      const translation = window.solutionImageTranslations?.[element.getAttribute("alt")];
+      if (translation) attributes.push([element, "alt", translation]);
+    });
   }
   const translatedAttributes = attributes.filter(([element]) => element)
     .map(([element, name, translation]) => ({ element, name, original: element.getAttribute(name), translation }));
@@ -114,12 +170,14 @@ if (languageButton && header && main) {
 
   function applyLanguage(language) {
     const useEnglish = language === "en";
+    currentLanguage = useEnglish && isTranslatedPage ? "en" : "fr";
     for (const { node, original, translation } of textNodes) {
       node.nodeValue = useEnglish ? original.replace(original.trim(), translation) : original;
     }
     for (const { element, name, original, translation } of translatedAttributes) {
       element.setAttribute(name, useEnglish ? translation : original);
     }
+    document.querySelectorAll(".quiz-card").forEach(updateQuizFeedback);
     document.documentElement.lang = useEnglish && isTranslatedPage ? "en" : "fr";
     header.lang = useEnglish ? "en" : "fr";
     const skipLink = document.querySelector(".skip-link");
@@ -129,7 +187,7 @@ if (languageButton && header && main) {
     languageButton.setAttribute("aria-label", useEnglish ? "Passer en français" : "Switch to English");
     languageButton.lang = useEnglish ? "fr" : "en";
     document.title = useEnglish && isHome ? "Python, at your own pace — Courses"
-      : useEnglish && course ? course.title : originalTitle;
+      : useEnglish && (course || translatedPractice) ? (course || translatedPractice).title : originalTitle;
   }
 
   let language = "fr";
@@ -162,9 +220,8 @@ document.querySelectorAll(".quiz-card").forEach((quiz) => {
 
       const isCorrect = answer.dataset.correct === "true";
       answer.classList.add(isCorrect ? "correct" : "incorrect");
-      feedback.textContent = isCorrect
-        ? "Bonne réponse ! Ouvrez l'explication pour revoir le raisonnement."
-        : "Pas tout à fait. Réessayez ou consultez l'explication.";
+      quiz.dataset.feedback = isCorrect ? "correct" : "incorrect";
+      updateQuizFeedback(quiz);
       feedback.className = `quiz-feedback ${isCorrect ? "success" : "try-again"}`;
     });
   });

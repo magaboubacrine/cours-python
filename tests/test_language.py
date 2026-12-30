@@ -4,6 +4,8 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import unittest
 
 
@@ -38,12 +40,15 @@ class CourseText(HTMLParser):
         self.content = False
         self.code_depth = 0
         self.fragments = []
+        self.images = []
 
     def handle_starttag(self, tag, attrs):
         if tag in ("main", "footer"):
             self.content = True
         if self.content and tag == "code":
             self.code_depth += 1
+        if self.content and tag == "img":
+            self.images.append(dict(attrs).get("alt"))
 
     def handle_endtag(self, tag):
         if self.content and tag == "code":
@@ -58,6 +63,10 @@ class CourseText(HTMLParser):
 
 
 class LanguageMarkupTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "Node.js is required for JavaScript runtime tests")
+    def test_quiz_feedback_tracks_language(self):
+        subprocess.run(["node", str(ROOT / "tests/test_language_runtime.js")], check=True)
+
     def test_language_button_and_assets_on_each_page(self):
         for page in PAGES:
             with self.subTest(page=page):
@@ -65,24 +74,52 @@ class LanguageMarkupTests(unittest.TestCase):
                 parser.feed((ROOT / page).read_text(encoding="utf-8"))
                 self.assertEqual(len(parser.buttons), 1)
                 self.assertIn("hidden", parser.buttons[0])
-                self.assertIn("app.js?v=language-2", parser.scripts)
+                self.assertIn("app.js?v=language-3", parser.scripts)
                 if page in ("cours-debutant.html", "cours-intermediaire.html"):
                     self.assertLess(parser.scripts.index("course-translations.js?v=language-2"),
-                                    parser.scripts.index("app.js?v=language-2"))
+                                    parser.scripts.index("app.js?v=language-3"))
+                for script in {
+                    "exercices.html": ("practice-translations.js",),
+                    "solutions-exercices-cc.html": ("solutions-translations.js", "assessment-translations.js"),
+                    "solutions-tp2.html": ("solutions-translations.js",),
+                    "solutions-tp3.html": ("solutions-translations.js",),
+                }.get(page, ()):
+                    self.assertLess(parser.scripts.index(f"{script}?v=language-3"),
+                                    parser.scripts.index("app.js?v=language-3"))
                 self.assertIn("styles.css?v=language-1", parser.styles)
 
-    def test_course_text_has_english_translations(self):
+    def test_lesson_and_practice_text_has_english_translations(self):
         entries = re.compile(r'^\s*("(?:\\.|[^"\\])*")\s*:\s*("(?:\\.|[^"\\])*")\s*,?\s*$', re.M)
-        translations = {}
-        for filename in ("app.js", "course-translations.js"):
+        dictionaries = {}
+        for filename in ("app.js", "course-translations.js", "practice-translations.js",
+                         "solutions-translations.js", "assessment-translations.js"):
+            translations = {}
             for key, value in entries.findall((ROOT / filename).read_text(encoding="utf-8")):
                 translations[json.loads(key)] = json.loads(value)
-        for page in ("cours-debutant.html", "cours-intermediaire.html"):
+            dictionaries[filename] = translations
+        dictionaries["solutions-translations.js"].update(
+            {f"EXERCICE {n:02d}": f"EXERCISE {n:02d}" for n in range(1, 12)}
+        )
+        files = {
+            "cours-debutant.html": ("course-translations.js",),
+            "cours-intermediaire.html": ("course-translations.js",),
+            "exercices.html": ("practice-translations.js",),
+            "solutions-exercices-cc.html": ("solutions-translations.js", "assessment-translations.js"),
+            "solutions-tp2.html": ("solutions-translations.js",),
+            "solutions-tp3.html": ("solutions-translations.js",),
+        }
+        for page, filenames in files.items():
             with self.subTest(page=page):
+                translations = dict(dictionaries["app.js"])
+                for filename in filenames:
+                    translations.update(dictionaries[filename])
                 parser = CourseText()
                 parser.feed((ROOT / page).read_text(encoding="utf-8"))
-                missing = set(parser.fragments) - translations.keys() - {"Py"}
+                unchanged = {"Py", "print", "return", "input", "i", "N", "A", "d", "(A) = 0."}
+                missing = set(parser.fragments) - translations.keys() - unchanged
                 self.assertEqual(missing, set())
+                for alt in parser.images:
+                    self.assertIn(alt, dictionaries["solutions-translations.js"])
 
 
 if __name__ == "__main__":

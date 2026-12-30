@@ -12,7 +12,7 @@ Petit site pédagogique statique, sans dépendance ni étape de compilation.
 - `solutions-tp2.html` : solutions d'exercices sur les équations et les nombres
 - `solutions-tp3.html` : solutions d'exercices sur les matrices et les graphiques
 
-Le bouton FR/EN mémorise la langue choisie dans le navigateur. L'accueil, la navigation et les deux cours sont traduits en anglais ; les exemples de code conservent leurs noms, commentaires et messages français. Les exercices et corrigés restent en français et l'indiquent en mode anglais.
+Le bouton FR/EN mémorise la langue choisie dans le navigateur. L'accueil, les cours, les exercices et les corrigés sont disponibles en anglais ; les exemples de code conservent leurs noms, commentaires et messages français. Le texte intégré aux graphiques peut rester en français.
 
 ## Prévisualiser
 
