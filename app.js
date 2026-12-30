@@ -2,6 +2,19 @@ const languageButton = document.querySelector(".language-toggle");
 const header = document.querySelector(".site-header");
 const main = document.querySelector("main");
 const isHome = Boolean(document.querySelector(".hero#accueil"));
+const courses = {
+  beginner: {
+    title: "Python fundamentals — Beginner",
+    description: "An introduction to Python: variables, conditions, loops, functions and lists."
+  },
+  intermediate: {
+    title: "Scientific computing and models — Intermediate",
+    description: "Intermediate Python: matrices, graphs, simulations, interpolation and regression."
+  }
+};
+const course = window.courseTranslations && Object.hasOwn(courses, document.body.dataset.course)
+  ? courses[document.body.dataset.course] : null;
+const isTranslatedPage = isHome || Boolean(course);
 
 if (languageButton && header && main) {
   const english = {
@@ -56,8 +69,9 @@ if (languageButton && header && main) {
     "Cours de programmation Python": "Python programming courses",
     "Revenir en haut ↑": "Back to top ↑"
   };
+  if (course) Object.assign(english, window.courseTranslations);
   const roots = [header, document.querySelector(".skip-link")];
-  if (isHome) roots.push(main, document.querySelector(".site-footer"));
+  if (isTranslatedPage) roots.push(main, document.querySelector(".site-footer"));
   const textNodes = [];
   for (const root of roots.filter(Boolean)) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -74,7 +88,9 @@ if (languageButton && header && main) {
   const notice = document.createElement("p");
   notice.className = "language-notice";
   notice.lang = "en";
-  notice.textContent = "The English translation is in progress. This page's lessons and solutions are currently in French.";
+  notice.textContent = course
+    ? "The code examples retain their French identifiers, comments and messages."
+    : "The English translation is in progress. This page's lessons and solutions are currently in French.";
   notice.hidden = true;
   main.before(notice);
 
@@ -89,6 +105,9 @@ if (languageButton && header && main) {
       [document.querySelector('meta[name="description"]'), "content", "Progressive courses and exercises for learning Python programming."]
     );
   }
+  if (course) {
+    attributes.push([document.querySelector('meta[name="description"]'), "content", course.description]);
+  }
   const translatedAttributes = attributes.filter(([element]) => element)
     .map(([element, name, translation]) => ({ element, name, original: element.getAttribute(name), translation }));
   const originalTitle = document.title;
@@ -101,7 +120,7 @@ if (languageButton && header && main) {
     for (const { element, name, original, translation } of translatedAttributes) {
       element.setAttribute(name, useEnglish ? translation : original);
     }
-    document.documentElement.lang = useEnglish && isHome ? "en" : "fr";
+    document.documentElement.lang = useEnglish && isTranslatedPage ? "en" : "fr";
     header.lang = useEnglish ? "en" : "fr";
     const skipLink = document.querySelector(".skip-link");
     if (skipLink) skipLink.lang = useEnglish ? "en" : "fr";
@@ -109,7 +128,8 @@ if (languageButton && header && main) {
     languageButton.textContent = useEnglish ? "FR" : "EN";
     languageButton.setAttribute("aria-label", useEnglish ? "Passer en français" : "Switch to English");
     languageButton.lang = useEnglish ? "fr" : "en";
-    document.title = useEnglish && isHome ? "Python, at your own pace — Courses" : originalTitle;
+    document.title = useEnglish && isHome ? "Python, at your own pace — Courses"
+      : useEnglish && course ? course.title : originalTitle;
   }
 
   let language = "fr";
