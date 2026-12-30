@@ -189,6 +189,17 @@ summary { width: fit-content; color: #176f86; font-size: 13px; font-weight: 700;
 .footer-inner { display: flex; min-height: 82px; align-items: center; justify-content: space-between; gap: 18px; }
 .footer-wordmark .wordmark-mark { width: 28px; height: 28px; font-size: 10px; }
 .footer-wordmark .wordmark-name { font-size: 11px; }
+.footer-author { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
+.author-name { color: var(--white); font-size: 11px; font-weight: 800; letter-spacing: .01em; }
+.profile-links { display: flex; align-items: center; justify-content: center; gap: 7px; }
+.profile-link { display: inline-grid; width: 28px; height: 28px; place-items: center; border: 1px solid rgba(142, 188, 255, .24); border-radius: 50%; color: #dce8f5; text-decoration: none; transition: border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease; }
+.profile-link:hover { border-color: var(--cyan); background: rgba(65, 194, 230, .12); color: var(--cyan); transform: translateY(-2px); }
+.profile-link svg { width: 14px; height: 14px; fill: currentColor; }
+.profile-link.profile-orcid { color: #a7dc70; }
+.profile-link.profile-arxiv { color: #f1aaa0; }
+.profile-link.profile-hal { color: #9ec8ff; }
+.profile-link.profile-idref { color: #e5c56f; }
+.profile-link.profile-text { font-family: "DM Mono", monospace; font-size: 6.5px; font-weight: 800; letter-spacing: -.04em; }
 .footer-inner p, .back-top { margin: 0; font-size: 9px; }
 .back-top { color: #b2c0d0; text-decoration: none; }
 .back-top:hover { color: var(--cyan); }
@@ -249,6 +260,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .answers { grid-template-columns: 1fr; }
   .next-step { align-items: flex-start; flex-direction: column; }
   .footer-inner { min-height: auto; flex-wrap: wrap; justify-content: space-between; padding: 20px 0; }
+  .footer-author { order: 2; width: 100%; margin: 8px 0 2px; }
+  .footer-inner > .wordmark { order: 1; }
+  .footer-inner > .back-top { order: 1; }
   .footer-inner > p { order: 3; width: 100%; }
 }
 

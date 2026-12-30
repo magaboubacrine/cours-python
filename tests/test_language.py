@@ -67,6 +67,19 @@ class LanguageMarkupTests(unittest.TestCase):
     def test_quiz_feedback_tracks_language(self):
         subprocess.run(["node", str(ROOT / "tests/test_language_runtime.js")], check=True)
 
+    def test_author_profiles_are_present_in_app(self):
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn("Mohamed Alfaki ABOUBACRINE ASSADEK", app)
+        for url in (
+            "https://github.com/magaboubacrine",
+            "https://cv.hal.science/magaboubacrine",
+            "https://orcid.org/0000-0002-3281-1954",
+            "https://arxiv.org/search/",
+            "https://www.linkedin.com/search/results/people/",
+            "https://www.idref.fr/Sru/Sru",
+        ):
+            self.assertIn(url, app)
+
     def test_language_button_and_assets_on_each_page(self):
         for page in PAGES:
             with self.subTest(page=page):
@@ -74,19 +87,19 @@ class LanguageMarkupTests(unittest.TestCase):
                 parser.feed((ROOT / page).read_text(encoding="utf-8"))
                 self.assertEqual(len(parser.buttons), 1)
                 self.assertIn("hidden", parser.buttons[0])
-                self.assertIn("app.js?v=language-3", parser.scripts)
+                self.assertIn("app.js?v=language-4", parser.scripts)
                 if page in ("cours-debutant.html", "cours-intermediaire.html"):
-                    self.assertLess(parser.scripts.index("course-translations.js?v=language-2"),
-                                    parser.scripts.index("app.js?v=language-3"))
+                    self.assertLess(parser.scripts.index("course-translations.js?v=language-4"),
+                                    parser.scripts.index("app.js?v=language-4"))
                 for script in {
                     "exercices.html": ("practice-translations.js",),
                     "solutions-exercices-cc.html": ("solutions-translations.js", "assessment-translations.js"),
                     "solutions-tp2.html": ("solutions-translations.js",),
                     "solutions-tp3.html": ("solutions-translations.js",),
                 }.get(page, ()):
-                    self.assertLess(parser.scripts.index(f"{script}?v=language-3"),
-                                    parser.scripts.index("app.js?v=language-3"))
-                self.assertIn("styles.css?v=language-1", parser.styles)
+                    self.assertLess(parser.scripts.index(f"{script}?v=language-4"),
+                                    parser.scripts.index("app.js?v=language-4"))
+                self.assertIn("styles.css?v=language-2", parser.styles)
 
     def test_lesson_and_practice_text_has_english_translations(self):
         entries = re.compile(r'^\s*("(?:\\.|[^"\\])*")\s*:\s*("(?:\\.|[^"\\])*")\s*,?\s*$', re.M)

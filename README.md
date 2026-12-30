@@ -14,6 +14,8 @@ Petit site pédagogique statique, sans dépendance ni étape de compilation.
 
 Le bouton FR/EN mémorise la langue choisie dans le navigateur. L'accueil, les cours, les exercices et les corrigés sont disponibles en anglais ; les exemples de code conservent leurs noms, commentaires et messages français. Le texte intégré aux graphiques peut rester en français.
 
+Le pied de chaque page affiche le nom de l'auteur et ses profils GitHub, LinkedIn, HAL, arXiv, ORCID et IdRef.
+
 ## Prévisualiser
 
 Ouvrez `index.html` dans un navigateur, ou lancez un serveur local depuis ce dossier :
