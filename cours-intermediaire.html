@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Parcours Python intermédiaire : simulations, probabilités, interpolation, intégration et régression.">
+  <title>Calcul scientifique et modèles — Intermédiaire</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">Py</span> Python, à votre rythme</a>
+    <nav aria-label="Navigation principale">
+      <a href="cours-debutant.html">Débutant</a>
+      <a href="cours-intermediaire.html" aria-current="page">Intermédiaire</a>
+      <a href="exercices.html">Exercices</a>
+    </nav>
+  </header>
+  <main class="content">
+    <a class="back-link" href="index.html">← Tous les parcours</a>
+    <header class="page-intro">
+      <p class="eyebrow eyebrow-blue">Parcours 02 · Intermédiaire</p>
+      <h1>Calcul scientifique et modèles</h1>
+      <p>Un parcours autour des thèmes du cours de L2 : simuler une expérience, approcher une quantité et ajuster un modèle aux données.</p>
+    </header>
+
+    <aside class="callout">
+      <strong>Prérequis conseillés</strong>
+      <p>Être à l'aise avec les fonctions, les listes, les boucles et les graphiques. Les exemples utilisent NumPy et Matplotlib : installez-les dans votre environnement Python si nécessaire.</p>
+    </aside>
+
+    <section class="lesson">
+      <span class="lesson-number">01</span>
+      <div>
+        <h2>Simuler pour estimer</h2>
+        <p>Une simulation répétée peut aider à estimer une probabilité ou une aire. On génère des observations, on compte celles qui vérifient un critère, puis on calcule une proportion.</p>
+        <pre><code>import numpy as np
+
+tirages = np.random.randint(1, 7, size=1000)
+proportion_de_six = np.mean(tirages == 6)
+print(proportion_de_six)</code></pre>
+        <p>La proportion varie d'une expérience à l'autre. En général, elle se stabilise quand le nombre de simulations augmente, sans garantir un résultat identique à chaque exécution.</p>
+      </div>
+    </section>
+
+    <section class="lesson">
+      <span class="lesson-number">02</span>
+      <div>
+        <h2>Approximer avec des polynômes</h2>
+        <p>On peut construire un polynôme qui passe par des points échantillonnés d'une fonction. Les coefficients se calculent en résolvant un système linéaire, par exemple avec les outils de NumPy.</p>
+        <pre><code>import numpy as np
+
+x = np.array([0.0, 1.0, 2.0])
+y = np.array([1.0, 2.0, 5.0])
+coefficients = np.polynomial.polynomial.polyfit(x, y, deg=2)</code></pre>
+        <p>Les polynômes peuvent ensuite servir à approximer une fonction sur un intervalle et à estimer son intégrale. Vérifiez la qualité de l'approximation en comparant le modèle à la fonction sur un graphique.</p>
+      </div>
+    </section>
+
+    <section class="lesson">
+      <span class="lesson-number">03</span>
+      <div>
+        <h2>Modéliser des données</h2>
+        <p>Pour un nuage de points, un modèle polynomial cherche des coefficients qui rendent les prédictions proches des observations. La méthode des moindres carrés minimise la somme des erreurs au carré.</p>
+        <pre><code>degre = 2
+coefficients = np.polynomial.polynomial.polyfit(x, y, degre)
+predictions = np.polynomial.polynomial.polyval(x, coefficients)</code></pre>
+        <p>Tracez les données et la courbe ajustée ensemble. Un degré élevé n'est pas toujours préférable : il peut suivre le bruit plutôt que la tendance générale.</p>
+      </div>
+    </section>
+
+    <section class="project-box">
+      <p class="eyebrow eyebrow-blue">Mini-projet</p>
+      <h2>Du tirage au modèle</h2>
+      <ol>
+        <li>Simulez une expérience aléatoire et calculez une proportion d'événements favorables.</li>
+        <li>Répétez l'expérience pour plusieurs tailles d'échantillon et comparez les estimations.</li>
+        <li>Générez un petit jeu de données, ajustez un polynôme et affichez observations et prédictions.</li>
+        <li>Expliquez une limite de chaque méthode : variabilité du hasard ou risque de surajustement.</li>
+      </ol>
+      <a class="text-link" href="exercices.html">Faire les exercices associés <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="index.html">Accueil</a> · <a href="cours-debutant.html">Revoir les fondamentaux</a></footer>
+</body>
+</html>

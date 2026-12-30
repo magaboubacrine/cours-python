@@ -1,2 +1,28 @@
-# cours-python
-Cours et exercices interactifs de programmation Python en français.
+# Python, à votre rythme
+
+Petit site pédagogique statique, sans dépendance ni étape de compilation.
+
+## Pages
+
+- `index.html` : accueil et parcours
+- `cours-debutant.html` : premiers concepts Python
+- `cours-intermediaire.html` : simulation, approximation numérique et modélisation
+- `exercices.html` : quiz avec retour immédiat et corrections dépliables
+
+## Prévisualiser
+
+Ouvrez `index.html` dans un navigateur, ou lancez un serveur local depuis ce dossier :
+
+```bash
+python -m http.server 8000
+```
+
+Puis visitez `http://localhost:8000`.
+
+## Publier avec GitHub Pages
+
+Le dépôt inclut un workflow GitHub Actions (`.github/workflows/pages.yml`) qui publie automatiquement le site à chaque mise à jour de `main`.
+
+Dans les paramètres du dépôt, ouvrez **Settings → Pages** et choisissez **GitHub Actions** comme source si ce n'est pas déjà fait. Le premier déploiement démarre ensuite depuis l'onglet **Actions**. L'adresse du site apparaît dans **Settings → Pages** une fois le déploiement terminé.
+
+Le site utilise uniquement des fichiers statiques, sans dépendance ni étape de compilation.

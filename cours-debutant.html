@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cours d'initiation à Python : variables, conditions, boucles, fonctions et listes.">
+  <title>Les fondamentaux de Python — Débutant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">Py</span> Python, à votre rythme</a>
+    <nav aria-label="Navigation principale">
+      <a href="cours-debutant.html" aria-current="page">Débutant</a>
+      <a href="cours-intermediaire.html">Intermédiaire</a>
+      <a href="exercices.html">Exercices</a>
+    </nav>
+  </header>
+  <main class="content">
+    <a class="back-link" href="index.html">← Tous les parcours</a>
+    <header class="page-intro">
+      <p class="eyebrow eyebrow-blue">Parcours 01 · Débutant</p>
+      <h1>Les fondamentaux de Python</h1>
+      <p>Les briques essentielles pour lire, écrire et tester vos premiers programmes. Exécutez les exemples au fur et à mesure dans votre environnement Python.</p>
+    </header>
+
+    <aside class="callout">
+      <strong>Avant de commencer</strong>
+      <p>Installez Python ou ouvrez un notebook. Pour chaque exemple, prévoyez d'abord le résultat, puis exécutez le code et comparez.</p>
+    </aside>
+
+    <section class="lesson" id="variables">
+      <span class="lesson-number">01</span>
+      <div>
+        <h2>Valeurs et variables</h2>
+        <p>Une variable associe un nom à une valeur. Python détermine le type à partir de la valeur affectée.</p>
+        <pre><code>nom = "Sam"
+annee = 2026
+temperature = 18.5
+est_inscrit = True
+
+print(f"{nom} : {temperature} °C")</code></pre>
+        <p>Les types usuels incluent <code>int</code> (entier), <code>float</code> (nombre décimal), <code>str</code> (texte) et <code>bool</code> (vrai/faux). Utilisez <code>type(valeur)</code> pour vérifier un type.</p>
+      </div>
+    </section>
+
+    <section class="lesson" id="conditions">
+      <span class="lesson-number">02</span>
+      <div>
+        <h2>Prendre une décision</h2>
+        <p>Une condition exécute un bloc uniquement lorsque son expression est vraie. Les blocs sont délimités par l'indentation.</p>
+        <pre><code>score = 14
+
+if score >= 10:
+    print("Réussi")
+else:
+    print("À retravailler")</code></pre>
+        <p>Les comparaisons courantes sont <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> et <code>&gt;=</code>. Combinez-les avec <code>and</code> ou <code>or</code>.</p>
+      </div>
+    </section>
+
+    <section class="lesson" id="boucles">
+      <span class="lesson-number">03</span>
+      <div>
+        <h2>Répéter avec des boucles</h2>
+        <p><code>for</code> parcourt une séquence. La borne finale de <code>range</code> n'est pas incluse.</p>
+        <pre><code>total = 0
+for nombre in range(1, 5):
+    total += nombre
+
+print(total)  # 10</code></pre>
+        <p>La boucle <code>while</code> répète son bloc tant que sa condition est vraie. Assurez-vous que la condition pourra devenir fausse.</p>
+      </div>
+    </section>
+
+    <section class="lesson" id="fonctions">
+      <span class="lesson-number">04</span>
+      <div>
+        <h2>Créer une fonction</h2>
+        <p>Une fonction nomme une opération réutilisable. <code>return</code> renvoie un résultat à l'appelant.</p>
+        <pre><code>def moyenne(a, b):
+    return (a + b) / 2
+
+resultat = moyenne(12, 16)
+print(resultat)  # 14.0</code></pre>
+        <p>Choisissez des noms explicites, gardez chaque fonction centrée sur une tâche et testez-la avec plusieurs valeurs.</p>
+      </div>
+    </section>
+
+    <section class="lesson" id="listes">
+      <span class="lesson-number">05</span>
+      <div>
+        <h2>Stocker plusieurs valeurs</h2>
+        <p>Une liste conserve plusieurs valeurs dans un ordre défini. Son premier indice est <code>0</code>.</p>
+        <pre><code>temperatures = [17, 19, 16, 21]
+print(temperatures[0])  # 17
+temperatures.append(20)
+
+moyenne = sum(temperatures) / len(temperatures)</code></pre>
+        <p>Parcourez une liste avec <code>for element in liste</code>. Les fonctions <code>len</code>, <code>sum</code>, <code>min</code> et <code>max</code> sont utiles pour commencer.</p>
+      </div>
+    </section>
+
+    <section class="callout next-step">
+      <div>
+        <strong>À vous de jouer</strong>
+        <p>Vérifiez vos acquis puis essayez les exercices d'application.</p>
+      </div>
+      <a class="button" href="exercices.html">Ouvrir les exercices <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="index.html">Accueil</a> · <a href="cours-intermediaire.html">Continuer vers le parcours intermédiaire →</a></footer>
+</body>
+</html>
