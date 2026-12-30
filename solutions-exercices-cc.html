@@ -77,48 +77,48 @@
           <h3>3–5. Tracé, tirs et estimation</h3>
           <p>Une flèche atteint la cible si et seulement si <code>x² + (y − ∛(x²))² ≤ 1</code>. Si H flèches sur n tirs uniformes dans R touchent la cible, alors <code>aire(D) ≈ 6 × H/n</code>.</p>
           <p><strong>Vérification théorique :</strong> à x fixé, la section verticale de D a pour longueur <code>2√(1−x²)</code>, comme celle du disque unité (elle est seulement décalée de ∛(x²)). L'aire exacte de D est donc π.</p>
-          <pre><code>import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle
+          <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+<span class="tok-keyword">import</span> matplotlib<span class="tok-operator">.</span>pyplot <span class="tok-keyword">as</span> plt
+<span class="tok-keyword">from</span> matplotlib<span class="tok-operator">.</span>patches <span class="tok-keyword">import</span> Rectangle
 
-def tracercible():
-    fig, ax = plt.subplots(figsize=(6, 7))
-    ax.add_patch(Rectangle(
-        (-1, -1), 2, 3,
-        fill=False, edgecolor="black", linewidth=1.5,
-        label="Rectangle de simulation"
-    ))
-    t = np.linspace(0, 2 * np.pi, 2001)
-    x = np.cos(t)
-    y = np.sin(t) + np.cbrt(np.cos(t)**2)
-    ax.plot(x, y, color="blue", label="Courbe C (cœur)")
-    ax.set(xlim=(-1.2, 1.2), ylim=(-1.2, 2.6),
-           xlabel="x", ylabel="y", title="Cible en forme de cœur")
-    ax.set_aspect("equal", adjustable="box")
-    ax.grid(True)
-    ax.legend()
-    return fig, ax
+<span class="tok-keyword">def</span> <span class="tok-function">tracercible</span><span class="tok-operator">(</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    fig<span class="tok-operator">,</span> ax <span class="tok-operator">=</span> plt<span class="tok-operator">.</span>subplots<span class="tok-operator">(</span>figsize<span class="tok-operator">=</span><span class="tok-operator">(</span><span class="tok-number">6</span><span class="tok-operator">,</span> <span class="tok-number">7</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>add_patch<span class="tok-operator">(</span>Rectangle<span class="tok-operator">(</span>
+        <span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">,</span>
+        fill<span class="tok-operator">=</span><span class="tok-keyword">False</span><span class="tok-operator">,</span> edgecolor<span class="tok-operator">=</span><span class="tok-string">"black"</span><span class="tok-operator">,</span> linewidth<span class="tok-operator">=</span><span class="tok-number">1.5</span><span class="tok-operator">,</span>
+        label<span class="tok-operator">=</span><span class="tok-string">"Rectangle de simulation"</span>
+    <span class="tok-operator">)</span><span class="tok-operator">)</span>
+    t <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">2</span> <span class="tok-operator">*</span> np<span class="tok-operator">.</span>pi<span class="tok-operator">,</span> <span class="tok-number">2001</span><span class="tok-operator">)</span>
+    x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>cos<span class="tok-operator">(</span>t<span class="tok-operator">)</span>
+    y <span class="tok-operator">=</span> np<span class="tok-operator">.</span>sin<span class="tok-operator">(</span>t<span class="tok-operator">)</span> <span class="tok-operator">+</span> np<span class="tok-operator">.</span>cbrt<span class="tok-operator">(</span>np<span class="tok-operator">.</span>cos<span class="tok-operator">(</span>t<span class="tok-operator">)</span><span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>x<span class="tok-operator">,</span> y<span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"blue"</span><span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"Courbe C (cœur)"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span><span class="tok-builtin">set</span><span class="tok-operator">(</span>xlim<span class="tok-operator">=</span><span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1.2</span><span class="tok-operator">,</span> <span class="tok-number">1.2</span><span class="tok-operator">)</span><span class="tok-operator">,</span> ylim<span class="tok-operator">=</span><span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1.2</span><span class="tok-operator">,</span> <span class="tok-number">2.6</span><span class="tok-operator">)</span><span class="tok-operator">,</span>
+           xlabel<span class="tok-operator">=</span><span class="tok-string">"x"</span><span class="tok-operator">,</span> ylabel<span class="tok-operator">=</span><span class="tok-string">"y"</span><span class="tok-operator">,</span> title<span class="tok-operator">=</span><span class="tok-string">"Cible en forme de cœur"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>set_aspect<span class="tok-operator">(</span><span class="tok-string">"equal"</span><span class="tok-operator">,</span> adjustable<span class="tok-operator">=</span><span class="tok-string">"box"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>grid<span class="tok-operator">(</span><span class="tok-keyword">True</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>legend<span class="tok-operator">(</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> fig<span class="tok-operator">,</span> ax
 
-def simulerfleches(n, rng=None):
-    if n &lt;= 0:
-        raise ValueError("n doit être strictement positif")
-    rng = np.random.default_rng() if rng is None else rng
-    x = rng.uniform(-1, 1, n)
-    y = rng.uniform(-1, 2, n)
-    touche = x**2 + (y - np.cbrt(x**2))**2 &lt;= 1
+<span class="tok-keyword">def</span> <span class="tok-function">simulerfleches</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> rng<span class="tok-operator">=</span><span class="tok-keyword">None</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">if</span> n <span class="tok-operator">&lt;=</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"n doit être strictement positif"</span><span class="tok-operator">)</span>
+    rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-operator">)</span> <span class="tok-keyword">if</span> rng <span class="tok-keyword">is</span> <span class="tok-keyword">None</span> <span class="tok-keyword">else</span> rng
+    x <span class="tok-operator">=</span> rng<span class="tok-operator">.</span>uniform<span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> n<span class="tok-operator">)</span>
+    y <span class="tok-operator">=</span> rng<span class="tok-operator">.</span>uniform<span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> n<span class="tok-operator">)</span>
+    touche <span class="tok-operator">=</span> x<span class="tok-operator">**</span><span class="tok-number">2</span> <span class="tok-operator">+</span> <span class="tok-operator">(</span>y <span class="tok-operator">-</span> np<span class="tok-operator">.</span>cbrt<span class="tok-operator">(</span>x<span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">**</span><span class="tok-number">2</span> <span class="tok-operator">&lt;=</span> <span class="tok-number">1</span>
 
-    fig, ax = tracercible()
-    ax.scatter(x[touche], y[touche], s=1, color="crimson",
-               label="Flèches dans la cible")
-    ax.legend(loc="upper center", ncol=2, fontsize=8)
-    aire_estimee = 6 * np.count_nonzero(touche) / n
-    print(f"{np.count_nonzero(touche)} touches sur {n}")
-    print(f"Aire estimée : {aire_estimee:.5f} (aire exacte : π)")
-    return aire_estimee, fig, ax
+    fig<span class="tok-operator">,</span> ax <span class="tok-operator">=</span> <span class="tok-function">tracercible</span><span class="tok-operator">(</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>scatter<span class="tok-operator">(</span>x<span class="tok-operator">[</span>touche<span class="tok-operator">]</span><span class="tok-operator">,</span> y<span class="tok-operator">[</span>touche<span class="tok-operator">]</span><span class="tok-operator">,</span> s<span class="tok-operator">=</span><span class="tok-number">1</span><span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"crimson"</span><span class="tok-operator">,</span>
+               label<span class="tok-operator">=</span><span class="tok-string">"Flèches dans la cible"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>legend<span class="tok-operator">(</span>loc<span class="tok-operator">=</span><span class="tok-string">"upper center"</span><span class="tok-operator">,</span> ncol<span class="tok-operator">=</span><span class="tok-number">2</span><span class="tok-operator">,</span> fontsize<span class="tok-operator">=</span><span class="tok-number">8</span><span class="tok-operator">)</span>
+    aire_estimee <span class="tok-operator">=</span> <span class="tok-number">6</span> <span class="tok-operator">*</span> np<span class="tok-operator">.</span>count_nonzero<span class="tok-operator">(</span>touche<span class="tok-operator">)</span> <span class="tok-operator">/</span> n
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span>f"<span class="tok-operator">{</span>np<span class="tok-operator">.</span>count_nonzero<span class="tok-operator">(</span>touche<span class="tok-operator">)</span><span class="tok-operator">}</span> touches sur <span class="tok-operator">{</span>n<span class="tok-operator">}</span>"<span class="tok-operator">)</span>
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span>f"Aire estimée : <span class="tok-operator">{</span>aire_estimee<span class="tok-operator">:</span>.5f<span class="tok-operator">}</span> (aire exacte : π)"<span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> aire_estimee<span class="tok-operator">,</span> fig<span class="tok-operator">,</span> ax
 
-# Exemple reproductible :
-aire, fig, ax = simulerfleches(100_000, np.random.default_rng(2025))
-plt.show()</code></pre>
+<span class="tok-comment"># Exemple reproductible :</span>
+aire<span class="tok-operator">,</span> fig<span class="tok-operator">,</span> ax <span class="tok-operator">=</span> <span class="tok-function">simulerfleches</span><span class="tok-operator">(</span><span class="tok-number">100_000</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-number">2025</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>show<span class="tok-operator">(</span><span class="tok-operator">)</span></code></pre>
           <p>Une estimation Monte-Carlo peut varier d'une exécution à l'autre. Fixer la graine rend les tirages reproductibles ; une valeur proche de <code>3.14</code> est attendue pour un grand nombre de tirs.</p>
         </div>
       </details>
@@ -136,48 +136,48 @@ plt.show()</code></pre>
         <div class="solution-body">
           <h3>Principe</h3>
           <p>La fonction du premier lancer renvoie la face cible d et son nombre n d'apparitions. Chaque lancer suivant ne peut qu'augmenter le nombre de dés conservés. Deux lancers supplémentaires au maximum sont donc nécessaires après le premier.</p>
-          <pre><code>import numpy as np
+          <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-def premierlancer(k, rng=None):
-    if k &lt; 5:
-        raise ValueError("k doit être supérieur ou égal à 5")
-    rng = np.random.default_rng() if rng is None else rng
-    des = rng.integers(1, 7, size=k)
-    effectifs = np.bincount(des, minlength=7)[1:]
-    maximum = int(effectifs.max())
-    # argmax renvoie le premier maximum : en cas d'égalité,
-    # la plus petite face est retenue.
-    de = int(np.argmax(effectifs) + 1)
-    return [de, maximum]
+<span class="tok-keyword">def</span> <span class="tok-function">premierlancer</span><span class="tok-operator">(</span>k<span class="tok-operator">,</span> rng<span class="tok-operator">=</span><span class="tok-keyword">None</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">if</span> k <span class="tok-operator">&lt;</span> <span class="tok-number">5</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"k doit être supérieur ou égal à 5"</span><span class="tok-operator">)</span>
+    rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-operator">)</span> <span class="tok-keyword">if</span> rng <span class="tok-keyword">is</span> <span class="tok-keyword">None</span> <span class="tok-keyword">else</span> rng
+    des <span class="tok-operator">=</span> rng<span class="tok-operator">.</span>integers<span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">7</span><span class="tok-operator">,</span> size<span class="tok-operator">=</span>k<span class="tok-operator">)</span>
+    effectifs <span class="tok-operator">=</span> np<span class="tok-operator">.</span>bincount<span class="tok-operator">(</span>des<span class="tok-operator">,</span> minlength<span class="tok-operator">=</span><span class="tok-number">7</span><span class="tok-operator">)</span><span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">:</span><span class="tok-operator">]</span>
+    maximum <span class="tok-operator">=</span> <span class="tok-builtin">int</span><span class="tok-operator">(</span>effectifs<span class="tok-operator">.</span><span class="tok-builtin">max</span><span class="tok-operator">(</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+    <span class="tok-comment"># argmax renvoie le premier maximum : en cas d'égalité,</span>
+    <span class="tok-comment"># la plus petite face est retenue.</span>
+    de <span class="tok-operator">=</span> <span class="tok-builtin">int</span><span class="tok-operator">(</span>np<span class="tok-operator">.</span>argmax<span class="tok-operator">(</span>effectifs<span class="tok-operator">)</span> <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> <span class="tok-operator">[</span>de<span class="tok-operator">,</span> maximum<span class="tok-operator">]</span>
 
-def lancersuivant(k, d, n, rng=None):
-    if k &lt; 5 or not 1 &lt;= d &lt;= 6 or not 0 &lt;= n &lt;= k:
-        raise ValueError("Il faut k >= 5, 1 <= d <= 6 et 0 <= n <= k")
-    rng = np.random.default_rng() if rng is None else rng
-    des = rng.integers(1, 7, size=k - n)
-    return int(np.count_nonzero(des == d))
+<span class="tok-keyword">def</span> <span class="tok-function">lancersuivant</span><span class="tok-operator">(</span>k<span class="tok-operator">,</span> d<span class="tok-operator">,</span> n<span class="tok-operator">,</span> rng<span class="tok-operator">=</span><span class="tok-keyword">None</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">if</span> k <span class="tok-operator">&lt;</span> <span class="tok-number">5</span> <span class="tok-keyword">or</span> <span class="tok-keyword">not</span> <span class="tok-number">1</span> <span class="tok-operator">&lt;=</span> d <span class="tok-operator">&lt;=</span> <span class="tok-number">6</span> <span class="tok-keyword">or</span> <span class="tok-keyword">not</span> <span class="tok-number">0</span> <span class="tok-operator">&lt;=</span> n <span class="tok-operator">&lt;=</span> k<span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"Il faut k &gt;= 5, 1 &lt;= d &lt;= 6 et 0 &lt;= n &lt;= k"</span><span class="tok-operator">)</span>
+    rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-operator">)</span> <span class="tok-keyword">if</span> rng <span class="tok-keyword">is</span> <span class="tok-keyword">None</span> <span class="tok-keyword">else</span> rng
+    des <span class="tok-operator">=</span> rng<span class="tok-operator">.</span>integers<span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">7</span><span class="tok-operator">,</span> size<span class="tok-operator">=</span>k <span class="tok-operator">-</span> n<span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> <span class="tok-builtin">int</span><span class="tok-operator">(</span>np<span class="tok-operator">.</span>count_nonzero<span class="tok-operator">(</span>des <span class="tok-operator">==</span> d<span class="tok-operator">)</span><span class="tok-operator">)</span>
 
-def defi(k, rng=None):
-    if k &lt; 5:
-        raise ValueError("k doit être supérieur ou égal à 5")
-    rng = np.random.default_rng() if rng is None else rng
-    de, conserves = premierlancer(k, rng)
-    for _ in range(2):
-        if conserves == k:
-            return True
-        conserves += lancersuivant(k, de, conserves, rng)
-    return conserves == k
+<span class="tok-keyword">def</span> <span class="tok-function">defi</span><span class="tok-operator">(</span>k<span class="tok-operator">,</span> rng<span class="tok-operator">=</span><span class="tok-keyword">None</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">if</span> k <span class="tok-operator">&lt;</span> <span class="tok-number">5</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"k doit être supérieur ou égal à 5"</span><span class="tok-operator">)</span>
+    rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-operator">)</span> <span class="tok-keyword">if</span> rng <span class="tok-keyword">is</span> <span class="tok-keyword">None</span> <span class="tok-keyword">else</span> rng
+    de<span class="tok-operator">,</span> conserves <span class="tok-operator">=</span> <span class="tok-function">premierlancer</span><span class="tok-operator">(</span>k<span class="tok-operator">,</span> rng<span class="tok-operator">)</span>
+    <span class="tok-keyword">for</span> _ <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">2</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">if</span> conserves <span class="tok-operator">==</span> k<span class="tok-operator">:</span>
+            <span class="tok-keyword">return</span> <span class="tok-keyword">True</span>
+        conserves <span class="tok-operator">+=</span> <span class="tok-function">lancersuivant</span><span class="tok-operator">(</span>k<span class="tok-operator">,</span> de<span class="tok-operator">,</span> conserves<span class="tok-operator">,</span> rng<span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> conserves <span class="tok-operator">==</span> k
 
-def probadefi(k, N, rng=None):
-    if N &lt;= 0:
-        raise ValueError("N doit être strictement positif")
-    rng = np.random.default_rng() if rng is None else rng
-    reussites = sum(defi(k, rng) for _ in range(N))
-    return reussites / N
+<span class="tok-keyword">def</span> <span class="tok-function">probadefi</span><span class="tok-operator">(</span>k<span class="tok-operator">,</span> N<span class="tok-operator">,</span> rng<span class="tok-operator">=</span><span class="tok-keyword">None</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">if</span> N <span class="tok-operator">&lt;=</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"N doit être strictement positif"</span><span class="tok-operator">)</span>
+    rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-operator">)</span> <span class="tok-keyword">if</span> rng <span class="tok-keyword">is</span> <span class="tok-keyword">None</span> <span class="tok-keyword">else</span> rng
+    reussites <span class="tok-operator">=</span> <span class="tok-builtin">sum</span><span class="tok-operator">(</span><span class="tok-function">defi</span><span class="tok-operator">(</span>k<span class="tok-operator">,</span> rng<span class="tok-operator">)</span> <span class="tok-keyword">for</span> _ <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span>N<span class="tok-operator">)</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> reussites <span class="tok-operator">/</span> N
 
-# Estimation reproductible pour k=5 avec 10 000 parties :
-rng = np.random.default_rng(2025)
-print(probadefi(5, 10_000, rng))</code></pre>
+<span class="tok-comment"># Estimation reproductible pour k=5 avec 10 000 parties :</span>
+rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-number">2025</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">probadefi</span><span class="tok-operator">(</span><span class="tok-number">5</span><span class="tok-operator">,</span> <span class="tok-number">10_000</span><span class="tok-operator">,</span> rng<span class="tok-operator">)</span><span class="tok-operator">)</span></code></pre>
           <p>La sortie dépend de la graine et reste une estimation, non la probabilité exacte. Une réalisation typique pour k=5 et N=10 000 est de l'ordre de <code>0,04</code> (quelques centaines de réussites). Pour une proportion observée <code>p̂</code>, l'erreur-type Monte-Carlo est approximativement <code>√(p̂(1−p̂)/N)</code>, soit ici environ 0,002. La graine NumPy peut produire une autre valeur dans cette plage.</p>
         </div>
       </details>
@@ -202,83 +202,83 @@ print(probadefi(5, 10_000, rng))</code></pre>
 
           <h3>2–5. Construction, primitive et tracé</h3>
           <p>La fonction <code>P</code> renvoie les coefficients dans l'ordre décroissant, comme demandé. Pour n=0, la seule donnée est <code>P(s)=f(s)</code>. L'intégration utilise une primitive polynomiale, sans approximation numérique supplémentaire.</p>
-          <pre><code>import numpy as np
-import matplotlib.pyplot as plt
+          <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+<span class="tok-keyword">import</span> matplotlib<span class="tok-operator">.</span>pyplot <span class="tok-keyword">as</span> plt
 
-def P(n, f, s, t):
-    if not isinstance(n, int) or n &lt; 0:
-        raise ValueError("n doit être un entier naturel")
-    if not s &lt; t:
-        raise ValueError("Il faut s &lt; t")
-    if n == 0:
-        # Avec un seul point d'interpolation, y0 = s.
-        return np.array([f(s)], dtype=float)
+<span class="tok-keyword">def</span> <span class="tok-function">P</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> <span class="tok-function">f</span><span class="tok-operator">,</span> s<span class="tok-operator">,</span> t<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">if</span> <span class="tok-keyword">not</span> <span class="tok-builtin">isinstance</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> <span class="tok-builtin">int</span><span class="tok-operator">)</span> <span class="tok-keyword">or</span> n <span class="tok-operator">&lt;</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"n doit être un entier naturel"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> <span class="tok-keyword">not</span> s <span class="tok-operator">&lt;</span> t<span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"Il faut s &lt; t"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> n <span class="tok-operator">==</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-comment"># Avec un seul point d'interpolation, y0 = s.</span>
+        <span class="tok-keyword">return</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-function">f</span><span class="tok-operator">(</span>s<span class="tok-operator">)</span><span class="tok-operator">]</span><span class="tok-operator">,</span> dtype<span class="tok-operator">=</span><span class="tok-builtin">float</span><span class="tok-operator">)</span>
 
-    noeuds = np.linspace(s, t, n + 1)
-    valeurs = np.array([f(x) for x in noeuds], dtype=float)
-    vandermonde = np.vander(noeuds, N=n + 1, increasing=False)
-    return np.linalg.solve(vandermonde, valeurs)
+    noeuds <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span>s<span class="tok-operator">,</span> t<span class="tok-operator">,</span> n <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">)</span>
+    valeurs <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-function">f</span><span class="tok-operator">(</span>x<span class="tok-operator">)</span> <span class="tok-keyword">for</span> x <span class="tok-keyword">in</span> noeuds<span class="tok-operator">]</span><span class="tok-operator">,</span> dtype<span class="tok-operator">=</span><span class="tok-builtin">float</span><span class="tok-operator">)</span>
+    vandermonde <span class="tok-operator">=</span> np<span class="tok-operator">.</span>vander<span class="tok-operator">(</span>noeuds<span class="tok-operator">,</span> N<span class="tok-operator">=</span>n <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">,</span> increasing<span class="tok-operator">=</span><span class="tok-keyword">False</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>solve<span class="tok-operator">(</span>vandermonde<span class="tok-operator">,</span> valeurs<span class="tok-operator">)</span>
 
-def IP(n, f, s, t):
-    coefficients = P(n, f, s, t)
-    primitive = np.polyint(coefficients)
-    return float(np.polyval(primitive, t) - np.polyval(primitive, s))
+<span class="tok-keyword">def</span> <span class="tok-function">IP</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> <span class="tok-function">f</span><span class="tok-operator">,</span> s<span class="tok-operator">,</span> t<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    coefficients <span class="tok-operator">=</span> <span class="tok-function">P</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> <span class="tok-function">f</span><span class="tok-operator">,</span> s<span class="tok-operator">,</span> t<span class="tok-operator">)</span>
+    primitive <span class="tok-operator">=</span> np<span class="tok-operator">.</span>polyint<span class="tok-operator">(</span>coefficients<span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> <span class="tok-builtin">float</span><span class="tok-operator">(</span>np<span class="tok-operator">.</span>polyval<span class="tok-operator">(</span>primitive<span class="tok-operator">,</span> t<span class="tok-operator">)</span> <span class="tok-operator">-</span> np<span class="tok-operator">.</span>polyval<span class="tok-operator">(</span>primitive<span class="tok-operator">,</span> s<span class="tok-operator">)</span><span class="tok-operator">)</span>
 
-def IF(f, a, b, n, k):
-    if not isinstance(n, int) or n &lt;= 0:
-        raise ValueError("n doit être un entier strictement positif")
-    if not a &lt; b:
-        raise ValueError("Il faut a &lt; b")
-    degres = tuple(k)
-    if len(degres) != n or any(
-        not isinstance(degre, (int, np.integer)) or degre &lt; 0
-        for degre in degres
-    ):
-        raise ValueError("k doit contenir n degrés entiers positifs ou nuls")
+<span class="tok-keyword">def</span> <span class="tok-function">IF</span><span class="tok-operator">(</span><span class="tok-function">f</span><span class="tok-operator">,</span> a<span class="tok-operator">,</span> b<span class="tok-operator">,</span> n<span class="tok-operator">,</span> k<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">if</span> <span class="tok-keyword">not</span> <span class="tok-builtin">isinstance</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> <span class="tok-builtin">int</span><span class="tok-operator">)</span> <span class="tok-keyword">or</span> n <span class="tok-operator">&lt;=</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"n doit être un entier strictement positif"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> <span class="tok-keyword">not</span> a <span class="tok-operator">&lt;</span> b<span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"Il faut a &lt; b"</span><span class="tok-operator">)</span>
+    degres <span class="tok-operator">=</span> <span class="tok-builtin">tuple</span><span class="tok-operator">(</span>k<span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>degres<span class="tok-operator">)</span> <span class="tok-operator">!=</span> n <span class="tok-keyword">or</span> <span class="tok-builtin">any</span><span class="tok-operator">(</span>
+        <span class="tok-keyword">not</span> <span class="tok-builtin">isinstance</span><span class="tok-operator">(</span>degre<span class="tok-operator">,</span> <span class="tok-operator">(</span><span class="tok-builtin">int</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>integer<span class="tok-operator">)</span><span class="tok-operator">)</span> <span class="tok-keyword">or</span> degre <span class="tok-operator">&lt;</span> <span class="tok-number">0</span>
+        <span class="tok-keyword">for</span> degre <span class="tok-keyword">in</span> degres
+    <span class="tok-operator">)</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"k doit contenir n degrés entiers positifs ou nuls"</span><span class="tok-operator">)</span>
 
-    bornes = np.linspace(a, b, n + 1)
-    return sum(
-        IP(int(degre), f, bornes[i], bornes[i + 1])
-        for i, degre in enumerate(degres)
-    )
+    bornes <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span>a<span class="tok-operator">,</span> b<span class="tok-operator">,</span> n <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> <span class="tok-builtin">sum</span><span class="tok-operator">(</span>
+        <span class="tok-function">IP</span><span class="tok-operator">(</span><span class="tok-builtin">int</span><span class="tok-operator">(</span>degre<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-function">f</span><span class="tok-operator">,</span> bornes<span class="tok-operator">[</span>i<span class="tok-operator">]</span><span class="tok-operator">,</span> bornes<span class="tok-operator">[</span>i <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+        <span class="tok-keyword">for</span> i<span class="tok-operator">,</span> degre <span class="tok-keyword">in</span> <span class="tok-builtin">enumerate</span><span class="tok-operator">(</span>degres<span class="tok-operator">)</span>
+    <span class="tok-operator">)</span>
 
-def tracerIF(f, a, b, n, k):
-    degres = tuple(k)
-    if not isinstance(n, int) or n &lt;= 0 or not a &lt; b:
-        raise ValueError("Il faut n entier strictement positif et a &lt; b")
-    if len(degres) != n or any(
-        not isinstance(degre, (int, np.integer)) or degre &lt; 0
-        for degre in degres
-    ):
-        raise ValueError("k doit contenir n degrés entiers positifs ou nuls")
-    bornes = np.linspace(a, b, n + 1)
-    fig, ax = plt.subplots()
-    x_total = np.linspace(a, b, 1000)
-    ax.plot(x_total, [f(x) for x in x_total],
-            color="black", linewidth=2, label="f")
-    for i, degre in enumerate(degres):
-        gauche, droite = bornes[i], bornes[i + 1]
-        coefficients = P(int(degre), f, gauche, droite)
-        x_local = np.linspace(gauche, droite, 100)
-        ax.plot(x_local, np.polyval(coefficients, x_local),
-                linestyle="--", linewidth=3,
-                label=f"P{i + 1}, degré {degre}")
-    for borne in bornes:
-        ax.axvline(borne, color="gray", linewidth=0.5, alpha=0.4)
-    ax.set(xlim=(a, b), xlabel="x", ylabel="y",
-           title="Fonction et interpolations par morceaux")
-    ax.legend(ncol=2, fontsize=8)
-    return fig, ax
+<span class="tok-keyword">def</span> <span class="tok-function">tracerIF</span><span class="tok-operator">(</span><span class="tok-function">f</span><span class="tok-operator">,</span> a<span class="tok-operator">,</span> b<span class="tok-operator">,</span> n<span class="tok-operator">,</span> k<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    degres <span class="tok-operator">=</span> <span class="tok-builtin">tuple</span><span class="tok-operator">(</span>k<span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> <span class="tok-keyword">not</span> <span class="tok-builtin">isinstance</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> <span class="tok-builtin">int</span><span class="tok-operator">)</span> <span class="tok-keyword">or</span> n <span class="tok-operator">&lt;=</span> <span class="tok-number">0</span> <span class="tok-keyword">or</span> <span class="tok-keyword">not</span> a <span class="tok-operator">&lt;</span> b<span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"Il faut n entier strictement positif et a &lt; b"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>degres<span class="tok-operator">)</span> <span class="tok-operator">!=</span> n <span class="tok-keyword">or</span> <span class="tok-builtin">any</span><span class="tok-operator">(</span>
+        <span class="tok-keyword">not</span> <span class="tok-builtin">isinstance</span><span class="tok-operator">(</span>degre<span class="tok-operator">,</span> <span class="tok-operator">(</span><span class="tok-builtin">int</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>integer<span class="tok-operator">)</span><span class="tok-operator">)</span> <span class="tok-keyword">or</span> degre <span class="tok-operator">&lt;</span> <span class="tok-number">0</span>
+        <span class="tok-keyword">for</span> degre <span class="tok-keyword">in</span> degres
+    <span class="tok-operator">)</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"k doit contenir n degrés entiers positifs ou nuls"</span><span class="tok-operator">)</span>
+    bornes <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span>a<span class="tok-operator">,</span> b<span class="tok-operator">,</span> n <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">)</span>
+    fig<span class="tok-operator">,</span> ax <span class="tok-operator">=</span> plt<span class="tok-operator">.</span>subplots<span class="tok-operator">(</span><span class="tok-operator">)</span>
+    x_total <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span>a<span class="tok-operator">,</span> b<span class="tok-operator">,</span> <span class="tok-number">1000</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>x_total<span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-function">f</span><span class="tok-operator">(</span>x<span class="tok-operator">)</span> <span class="tok-keyword">for</span> x <span class="tok-keyword">in</span> x_total<span class="tok-operator">]</span><span class="tok-operator">,</span>
+            color<span class="tok-operator">=</span><span class="tok-string">"black"</span><span class="tok-operator">,</span> linewidth<span class="tok-operator">=</span><span class="tok-number">2</span><span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"f"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">for</span> i<span class="tok-operator">,</span> degre <span class="tok-keyword">in</span> <span class="tok-builtin">enumerate</span><span class="tok-operator">(</span>degres<span class="tok-operator">)</span><span class="tok-operator">:</span>
+        gauche<span class="tok-operator">,</span> droite <span class="tok-operator">=</span> bornes<span class="tok-operator">[</span>i<span class="tok-operator">]</span><span class="tok-operator">,</span> bornes<span class="tok-operator">[</span>i <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">]</span>
+        coefficients <span class="tok-operator">=</span> <span class="tok-function">P</span><span class="tok-operator">(</span><span class="tok-builtin">int</span><span class="tok-operator">(</span>degre<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-function">f</span><span class="tok-operator">,</span> gauche<span class="tok-operator">,</span> droite<span class="tok-operator">)</span>
+        x_local <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span>gauche<span class="tok-operator">,</span> droite<span class="tok-operator">,</span> <span class="tok-number">100</span><span class="tok-operator">)</span>
+        ax<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>x_local<span class="tok-operator">,</span> np<span class="tok-operator">.</span>polyval<span class="tok-operator">(</span>coefficients<span class="tok-operator">,</span> x_local<span class="tok-operator">)</span><span class="tok-operator">,</span>
+                linestyle<span class="tok-operator">=</span><span class="tok-string">"--"</span><span class="tok-operator">,</span> linewidth<span class="tok-operator">=</span><span class="tok-number">3</span><span class="tok-operator">,</span>
+                label<span class="tok-operator">=</span>f"P<span class="tok-operator">{</span>i <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">}</span>, degré <span class="tok-operator">{</span>degre<span class="tok-operator">}</span>"<span class="tok-operator">)</span>
+    <span class="tok-keyword">for</span> borne <span class="tok-keyword">in</span> bornes<span class="tok-operator">:</span>
+        ax<span class="tok-operator">.</span>axvline<span class="tok-operator">(</span>borne<span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"gray"</span><span class="tok-operator">,</span> linewidth<span class="tok-operator">=</span><span class="tok-number">0.5</span><span class="tok-operator">,</span> alpha<span class="tok-operator">=</span><span class="tok-number">0.4</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span><span class="tok-builtin">set</span><span class="tok-operator">(</span>xlim<span class="tok-operator">=</span><span class="tok-operator">(</span>a<span class="tok-operator">,</span> b<span class="tok-operator">)</span><span class="tok-operator">,</span> xlabel<span class="tok-operator">=</span><span class="tok-string">"x"</span><span class="tok-operator">,</span> ylabel<span class="tok-operator">=</span><span class="tok-string">"y"</span><span class="tok-operator">,</span>
+           title<span class="tok-operator">=</span><span class="tok-string">"Fonction et interpolations par morceaux"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>legend<span class="tok-operator">(</span>ncol<span class="tok-operator">=</span><span class="tok-number">2</span><span class="tok-operator">,</span> fontsize<span class="tok-operator">=</span><span class="tok-number">8</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> fig<span class="tok-operator">,</span> ax
 
-# Intégrande et test (10 sous-intervalles, degré 2 sur chacun).
-def f(x):
-    return x * np.tan(x) / np.sqrt(1 + x**2)
+<span class="tok-comment"># Intégrande et test (10 sous-intervalles, degré 2 sur chacun).</span>
+<span class="tok-keyword">def</span> <span class="tok-function">f</span><span class="tok-operator">(</span>x<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">return</span> x <span class="tok-operator">*</span> np<span class="tok-operator">.</span>tan<span class="tok-operator">(</span>x<span class="tok-operator">)</span> <span class="tok-operator">/</span> np<span class="tok-operator">.</span>sqrt<span class="tok-operator">(</span><span class="tok-number">1</span> <span class="tok-operator">+</span> x<span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">)</span>
 
-n = 10
-k = (2,) * n
-print(IF(f, 0, 1, n, k))  # proche de 0.33871
-fig, ax = tracerIF(f, 0, 1, n, k)
-plt.show()</code></pre>
+n <span class="tok-operator">=</span> <span class="tok-number">10</span>
+k <span class="tok-operator">=</span> <span class="tok-operator">(</span><span class="tok-number">2</span><span class="tok-operator">,</span><span class="tok-operator">)</span> <span class="tok-operator">*</span> n
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">IF</span><span class="tok-operator">(</span><span class="tok-function">f</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> n<span class="tok-operator">,</span> k<span class="tok-operator">)</span><span class="tok-operator">)</span>  <span class="tok-comment"># proche de 0.33871</span>
+fig<span class="tok-operator">,</span> ax <span class="tok-operator">=</span> <span class="tok-function">tracerIF</span><span class="tok-operator">(</span><span class="tok-function">f</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> n<span class="tok-operator">,</span> k<span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>show<span class="tok-operator">(</span><span class="tok-operator">)</span></code></pre>
           <p>Avec des degrés deux sur chaque sous-intervalle, la méthode est une règle de Simpson locale. Pour une subdivision suffisamment fine, on obtient une valeur proche de l'indication <code>0.33871</code>. Pour n=0, P est la constante égale à f(s). Pour les autres degrés, les nœuds incluent les extrémités.</p>
         </div>
       </details>
@@ -304,61 +304,61 @@ plt.show()</code></pre>
 
           <h3>2–3. Simulation et ajustement</h3>
           <p>On utilise les coefficients du polynôme dans l'ordre croissant <code>(a₀, a₁, …, a_d)</code>, comme dans l'énoncé. Pour éviter de former explicitement <code>(AᵀA)⁻¹</code>, qui amplifie les erreurs numériques, <code>np.linalg.lstsq</code> calcule directement la solution des moindres carrés. En rang plein, elle coïncide avec <code>(AᵀA)⁻¹Aᵀy</code>.</p>
-          <pre><code>import numpy as np
-import matplotlib.pyplot as plt
+          <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+<span class="tok-keyword">import</span> matplotlib<span class="tok-operator">.</span>pyplot <span class="tok-keyword">as</span> plt
 
-def simulernuage(a, n, sigma=1.0, rng=None):
-    coefficients = np.asarray(a, dtype=float)
-    if coefficients.ndim != 1 or coefficients.size == 0:
-        raise ValueError("a doit être un vecteur non vide de coefficients")
-    if n &lt;= 0 or sigma &lt;= 0:
-        raise ValueError("n et sigma doivent être strictement positifs")
-    rng = np.random.default_rng() if rng is None else rng
-    # Ici 2 est l'écart-type, selon la convention de numpy.random.normal.
-    x = rng.normal(loc=np.arange(1, n + 1), scale=2.0)
-    bruit = rng.normal(loc=0.0, scale=sigma, size=n)
-    y = np.polynomial.polynomial.polyval(x, coefficients) + bruit
-    return x, y
+<span class="tok-keyword">def</span> <span class="tok-function">simulernuage</span><span class="tok-operator">(</span>a<span class="tok-operator">,</span> n<span class="tok-operator">,</span> sigma<span class="tok-operator">=</span><span class="tok-number">1.0</span><span class="tok-operator">,</span> rng<span class="tok-operator">=</span><span class="tok-keyword">None</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    coefficients <span class="tok-operator">=</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>a<span class="tok-operator">,</span> dtype<span class="tok-operator">=</span><span class="tok-builtin">float</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> coefficients<span class="tok-operator">.</span>ndim <span class="tok-operator">!=</span> <span class="tok-number">1</span> <span class="tok-keyword">or</span> coefficients<span class="tok-operator">.</span>size <span class="tok-operator">==</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"a doit être un vecteur non vide de coefficients"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> n <span class="tok-operator">&lt;=</span> <span class="tok-number">0</span> <span class="tok-keyword">or</span> sigma <span class="tok-operator">&lt;=</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"n et sigma doivent être strictement positifs"</span><span class="tok-operator">)</span>
+    rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-operator">)</span> <span class="tok-keyword">if</span> rng <span class="tok-keyword">is</span> <span class="tok-keyword">None</span> <span class="tok-keyword">else</span> rng
+    <span class="tok-comment"># Ici 2 est l'écart-type, selon la convention de numpy.random.normal.</span>
+    x <span class="tok-operator">=</span> rng<span class="tok-operator">.</span>normal<span class="tok-operator">(</span>loc<span class="tok-operator">=</span>np<span class="tok-operator">.</span>arange<span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">,</span> n <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">)</span><span class="tok-operator">,</span> scale<span class="tok-operator">=</span><span class="tok-number">2.0</span><span class="tok-operator">)</span>
+    bruit <span class="tok-operator">=</span> rng<span class="tok-operator">.</span>normal<span class="tok-operator">(</span>loc<span class="tok-operator">=</span><span class="tok-number">0.0</span><span class="tok-operator">,</span> scale<span class="tok-operator">=</span>sigma<span class="tok-operator">,</span> size<span class="tok-operator">=</span>n<span class="tok-operator">)</span>
+    y <span class="tok-operator">=</span> np<span class="tok-operator">.</span>polynomial<span class="tok-operator">.</span>polynomial<span class="tok-operator">.</span>polyval<span class="tok-operator">(</span>x<span class="tok-operator">,</span> coefficients<span class="tok-operator">)</span> <span class="tok-operator">+</span> bruit
+    <span class="tok-keyword">return</span> x<span class="tok-operator">,</span> y
 
-def nuage(a, n, sigma=1.0, rng=None):
-    coefficients = np.asarray(a, dtype=float)
-    if coefficients.ndim != 1 or coefficients.size == 0:
-        raise ValueError("a doit être un vecteur non vide de coefficients")
-    degre = coefficients.size - 1
-    if n &lt; degre + 1:
-        raise ValueError("Il faut n >= degré + 1 pour un ajustement unique")
-    rng = np.random.default_rng() if rng is None else rng
+<span class="tok-keyword">def</span> <span class="tok-function">nuage</span><span class="tok-operator">(</span>a<span class="tok-operator">,</span> n<span class="tok-operator">,</span> sigma<span class="tok-operator">=</span><span class="tok-number">1.0</span><span class="tok-operator">,</span> rng<span class="tok-operator">=</span><span class="tok-keyword">None</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    coefficients <span class="tok-operator">=</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>a<span class="tok-operator">,</span> dtype<span class="tok-operator">=</span><span class="tok-builtin">float</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> coefficients<span class="tok-operator">.</span>ndim <span class="tok-operator">!=</span> <span class="tok-number">1</span> <span class="tok-keyword">or</span> coefficients<span class="tok-operator">.</span>size <span class="tok-operator">==</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"a doit être un vecteur non vide de coefficients"</span><span class="tok-operator">)</span>
+    degre <span class="tok-operator">=</span> coefficients<span class="tok-operator">.</span>size <span class="tok-operator">-</span> <span class="tok-number">1</span>
+    <span class="tok-keyword">if</span> n <span class="tok-operator">&lt;</span> degre <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"Il faut n &gt;= degré + 1 pour un ajustement unique"</span><span class="tok-operator">)</span>
+    rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-operator">)</span> <span class="tok-keyword">if</span> rng <span class="tok-keyword">is</span> <span class="tok-keyword">None</span> <span class="tok-keyword">else</span> rng
 
-    # En arithmétique flottante, des tirages distincts sont obtenus
-    # presque sûrement ; on vérifie néanmoins la condition de rang.
-    while True:
-        x, y = simulernuage(coefficients, n, sigma, rng)
-        if np.unique(x).size &gt;= degre + 1:
-            break
+    <span class="tok-comment"># En arithmétique flottante, des tirages distincts sont obtenus</span>
+    <span class="tok-comment"># presque sûrement ; on vérifie néanmoins la condition de rang.</span>
+    <span class="tok-keyword">while</span> <span class="tok-keyword">True</span><span class="tok-operator">:</span>
+        x<span class="tok-operator">,</span> y <span class="tok-operator">=</span> <span class="tok-function">simulernuage</span><span class="tok-operator">(</span>coefficients<span class="tok-operator">,</span> n<span class="tok-operator">,</span> sigma<span class="tok-operator">,</span> rng<span class="tok-operator">)</span>
+        <span class="tok-keyword">if</span> np<span class="tok-operator">.</span>unique<span class="tok-operator">(</span>x<span class="tok-operator">)</span><span class="tok-operator">.</span>size <span class="tok-operator">&gt;=</span> degre <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">:</span>
+            <span class="tok-keyword">break</span>
 
-    # Colonnes : 1, x, x², ..., x^d.
-    A = np.vander(x, N=degre + 1, increasing=True)
-    ajustement, _, rang, _ = np.linalg.lstsq(A, y, rcond=None)
-    if rang != degre + 1:
-        raise np.linalg.LinAlgError("La matrice de régression n'est pas de rang plein")
+    <span class="tok-comment"># Colonnes : 1, x, x², ..., x^d.</span>
+    A <span class="tok-operator">=</span> np<span class="tok-operator">.</span>vander<span class="tok-operator">(</span>x<span class="tok-operator">,</span> N<span class="tok-operator">=</span>degre <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">,</span> increasing<span class="tok-operator">=</span><span class="tok-keyword">True</span><span class="tok-operator">)</span>
+    ajustement<span class="tok-operator">,</span> _<span class="tok-operator">,</span> rang<span class="tok-operator">,</span> _ <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>lstsq<span class="tok-operator">(</span>A<span class="tok-operator">,</span> y<span class="tok-operator">,</span> rcond<span class="tok-operator">=</span><span class="tok-keyword">None</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> rang <span class="tok-operator">!=</span> degre <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>LinAlgError<span class="tok-operator">(</span><span class="tok-string">"La matrice de régression n'est pas de rang plein"</span><span class="tok-operator">)</span>
 
-    ordre = np.argsort(x)
-    x_trie = x[ordre]
-    y_ajuste = np.polynomial.polynomial.polyval(x_trie, ajustement)
-    fig, ax = plt.subplots()
-    ax.scatter(x, y, label="Observations", color="tab:blue")
-    ax.plot(x_trie, y_ajuste, label=f"Ajustement de degré {degre}",
-            color="tab:orange")
-    ax.set(xlabel="x", ylabel="y", title="Régression polynomiale")
-    ax.grid(True)
-    ax.legend()
-    return fig, ax, ajustement
+    ordre <span class="tok-operator">=</span> np<span class="tok-operator">.</span>argsort<span class="tok-operator">(</span>x<span class="tok-operator">)</span>
+    x_trie <span class="tok-operator">=</span> x<span class="tok-operator">[</span>ordre<span class="tok-operator">]</span>
+    y_ajuste <span class="tok-operator">=</span> np<span class="tok-operator">.</span>polynomial<span class="tok-operator">.</span>polynomial<span class="tok-operator">.</span>polyval<span class="tok-operator">(</span>x_trie<span class="tok-operator">,</span> ajustement<span class="tok-operator">)</span>
+    fig<span class="tok-operator">,</span> ax <span class="tok-operator">=</span> plt<span class="tok-operator">.</span>subplots<span class="tok-operator">(</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>scatter<span class="tok-operator">(</span>x<span class="tok-operator">,</span> y<span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"Observations"</span><span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"tab:blue"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>x_trie<span class="tok-operator">,</span> y_ajuste<span class="tok-operator">,</span> label<span class="tok-operator">=</span>f"Ajustement de degré <span class="tok-operator">{</span>degre<span class="tok-operator">}</span>"<span class="tok-operator">,</span>
+            color<span class="tok-operator">=</span><span class="tok-string">"tab:orange"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span><span class="tok-builtin">set</span><span class="tok-operator">(</span>xlabel<span class="tok-operator">=</span><span class="tok-string">"x"</span><span class="tok-operator">,</span> ylabel<span class="tok-operator">=</span><span class="tok-string">"y"</span><span class="tok-operator">,</span> title<span class="tok-operator">=</span><span class="tok-string">"Régression polynomiale"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>grid<span class="tok-operator">(</span><span class="tok-keyword">True</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>legend<span class="tok-operator">(</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> fig<span class="tok-operator">,</span> ax<span class="tok-operator">,</span> ajustement
 
-# Exemple : P(x) = 1 - 2x + 0.5x²
-rng = np.random.default_rng(2025)
-fig, ax, coefficients_estimes = nuage([1, -2, 0.5], 30, sigma=1.0, rng=rng)
-print("Coefficients ajustés :", coefficients_estimes)
-plt.show()</code></pre>
+<span class="tok-comment"># Exemple : P(x) = 1 - 2x + 0.5x²</span>
+rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-number">2025</span><span class="tok-operator">)</span>
+fig<span class="tok-operator">,</span> ax<span class="tok-operator">,</span> coefficients_estimes <span class="tok-operator">=</span> <span class="tok-function">nuage</span><span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">0.5</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-number">30</span><span class="tok-operator">,</span> sigma<span class="tok-operator">=</span><span class="tok-number">1.0</span><span class="tok-operator">,</span> rng<span class="tok-operator">=</span>rng<span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Coefficients ajustés :"</span><span class="tok-operator">,</span> coefficients_estimes<span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>show<span class="tok-operator">(</span><span class="tok-operator">)</span></code></pre>
 
           <h3>4. Que se passe-t-il si n &lt; d+1 ?</h3>
           <p>Il y a davantage de coefficients à déterminer que d'équations d'observation. La matrice A ne peut pas être de rang colonne plein et <code>AᵀA</code> est singulière : la formule avec son inverse ne s'applique pas et les coefficients ne sont pas uniques. Pour des abscisses distinctes, des polynômes de degré au plus d peuvent toutefois interpoler les n observations exactement ; il existe alors généralement plusieurs solutions de résidu nul. Une routine de moindres carrés peut fournir une solution de norme minimale, mais ce n'est pas l'unique polynôme déterminé par les données.</p>
@@ -404,64 +404,64 @@ plt.show()</code></pre>
           <h3>6. Cas p = 3</h3>
           <p>Le polynôme caractéristique vérifie <code>3r³ − r² − r − 1 = (r−1)(3r² + 2r + 1)</code>. Les valeurs propres sont 1, <code>z = (−1 + i√2)/3</code> et son conjugué. En résolvant les équations pour n = 0, 1, 2, on trouve <code>α = 4/3</code>, <code>β = −2/3 + 7i/(6√2)</code> et <code>γ = β̄</code>. Comme <code>|z| = 1/√3 &lt; 1</code>, les termes en zⁿ et z̄ⁿ tendent vers 0, donc <code>vₙ → 4/3</code>. Pour <code>U0 = (1, e, e²)</code>, <code>uₙ = exp(vₙ) → e^{4/3}</code>.</p>
 
-          <pre><code>import numpy as np
-import matplotlib.pyplot as plt
+          <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+<span class="tok-keyword">import</span> matplotlib<span class="tok-operator">.</span>pyplot <span class="tok-keyword">as</span> plt
 
-def suiteV(V0, a, n):
-    p = len(V0)
-    if p == 0 or len(a) != p:
-        raise ValueError("V0 et a doivent avoir la même longueur non nulle")
-    if not isinstance(n, (int, np.integer)) or n &lt; 0:
-        raise ValueError("n doit être un entier naturel")
-    if n &lt; p:
-        return V0[n]
-    M = np.eye(p, k=1)
-    M[p - 1, :] = a
-    Vn = np.linalg.matrix_power(M, n) @ V0
-    return Vn[0]
+<span class="tok-keyword">def</span> <span class="tok-function">suiteV</span><span class="tok-operator">(</span>V0<span class="tok-operator">,</span> a<span class="tok-operator">,</span> n<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    p <span class="tok-operator">=</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>V0<span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> p <span class="tok-operator">==</span> <span class="tok-number">0</span> <span class="tok-keyword">or</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>a<span class="tok-operator">)</span> <span class="tok-operator">!=</span> p<span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"V0 et a doivent avoir la même longueur non nulle"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> <span class="tok-keyword">not</span> <span class="tok-builtin">isinstance</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> <span class="tok-operator">(</span><span class="tok-builtin">int</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>integer<span class="tok-operator">)</span><span class="tok-operator">)</span> <span class="tok-keyword">or</span> n <span class="tok-operator">&lt;</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"n doit être un entier naturel"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> n <span class="tok-operator">&lt;</span> p<span class="tok-operator">:</span>
+        <span class="tok-keyword">return</span> V0<span class="tok-operator">[</span>n<span class="tok-operator">]</span>
+    M <span class="tok-operator">=</span> np<span class="tok-operator">.</span>eye<span class="tok-operator">(</span>p<span class="tok-operator">,</span> k<span class="tok-operator">=</span><span class="tok-number">1</span><span class="tok-operator">)</span>
+    M<span class="tok-operator">[</span>p <span class="tok-operator">-</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-operator">:</span><span class="tok-operator">]</span> <span class="tok-operator">=</span> a
+    Vn <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>matrix_power<span class="tok-operator">(</span>M<span class="tok-operator">,</span> n<span class="tok-operator">)</span> <span class="tok-operator">@</span> V0
+    <span class="tok-keyword">return</span> Vn<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span>
 
-def suiteU(U0, n):
-    p = len(U0)
-    valeurs = np.asarray(U0, dtype=float)
-    if p == 0 or np.any(valeurs &lt;= 0) or not np.all(np.isfinite(valeurs)):
-        raise ValueError("Les termes initiaux doivent être strictement positifs et finis")
-    return np.exp(suiteV(np.log(valeurs), [1 / p] * p, n))
+<span class="tok-keyword">def</span> <span class="tok-function">suiteU</span><span class="tok-operator">(</span>U0<span class="tok-operator">,</span> n<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    p <span class="tok-operator">=</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>U0<span class="tok-operator">)</span>
+    valeurs <span class="tok-operator">=</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>U0<span class="tok-operator">,</span> dtype<span class="tok-operator">=</span><span class="tok-builtin">float</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> p <span class="tok-operator">==</span> <span class="tok-number">0</span> <span class="tok-keyword">or</span> np<span class="tok-operator">.</span><span class="tok-builtin">any</span><span class="tok-operator">(</span>valeurs <span class="tok-operator">&lt;=</span> <span class="tok-number">0</span><span class="tok-operator">)</span> <span class="tok-keyword">or</span> <span class="tok-keyword">not</span> np<span class="tok-operator">.</span><span class="tok-builtin">all</span><span class="tok-operator">(</span>np<span class="tok-operator">.</span>isfinite<span class="tok-operator">(</span>valeurs<span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"Les termes initiaux doivent être strictement positifs et finis"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> np<span class="tok-operator">.</span>exp<span class="tok-operator">(</span><span class="tok-function">suiteV</span><span class="tok-operator">(</span>np<span class="tok-operator">.</span>log<span class="tok-operator">(</span>valeurs<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">1</span> <span class="tok-operator">/</span> p<span class="tok-operator">]</span> <span class="tok-operator">*</span> p<span class="tok-operator">,</span> n<span class="tok-operator">)</span><span class="tok-operator">)</span>
 
-def tracer(ax, suite, titre, limite=None):
-    n = np.arange(1000)
-    ax.plot(n, [suite(k) for k in n], ".", color="blue")
-    if limite is not None:
-        ax.axhline(limite, color="red")
-    ax.set(xlabel="n", title=titre)
+<span class="tok-keyword">def</span> <span class="tok-function">tracer</span><span class="tok-operator">(</span>ax<span class="tok-operator">,</span> suite<span class="tok-operator">,</span> titre<span class="tok-operator">,</span> limite<span class="tok-operator">=</span><span class="tok-keyword">None</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    n <span class="tok-operator">=</span> np<span class="tok-operator">.</span>arange<span class="tok-operator">(</span><span class="tok-number">1000</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>n<span class="tok-operator">,</span> <span class="tok-operator">[</span>suite<span class="tok-operator">(</span>k<span class="tok-operator">)</span> <span class="tok-keyword">for</span> k <span class="tok-keyword">in</span> n<span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-string">"."</span><span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"blue"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> limite <span class="tok-keyword">is</span> <span class="tok-keyword">not</span> <span class="tok-keyword">None</span><span class="tok-operator">:</span>
+        ax<span class="tok-operator">.</span>axhline<span class="tok-operator">(</span>limite<span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"red"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span><span class="tok-builtin">set</span><span class="tok-operator">(</span>xlabel<span class="tok-operator">=</span><span class="tok-string">"n"</span><span class="tok-operator">,</span> title<span class="tok-operator">=</span>titre<span class="tok-operator">)</span>
 
-# Questions 4 et 5
-fig1, axes = plt.subplots(1, 3, figsize=(12, 3.6))
-tracer(axes[0], lambda n: suiteV([1, 1], [1, 1], n), "Fibonacci (divergente)")
-axes[0].set_yscale("log")
-tracer(axes[1], lambda n: suiteV([0, 1], [1/2, 1/2], n), "v_n, limite 2/3", 2/3)
-tracer(axes[2], lambda n: suiteU([1, np.e], n), "u_n, limite exp(2/3)", np.exp(2/3))
-fig1.tight_layout()
+<span class="tok-comment"># Questions 4 et 5</span>
+fig1<span class="tok-operator">,</span> axes <span class="tok-operator">=</span> plt<span class="tok-operator">.</span>subplots<span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">,</span> figsize<span class="tok-operator">=</span><span class="tok-operator">(</span><span class="tok-number">12</span><span class="tok-operator">,</span> <span class="tok-number">3.6</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+<span class="tok-function">tracer</span><span class="tok-operator">(</span>axes<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-keyword">lambda</span> n<span class="tok-operator">:</span> <span class="tok-function">suiteV</span><span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span> n<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-string">"Fibonacci (divergente)"</span><span class="tok-operator">)</span>
+axes<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">.</span>set_yscale<span class="tok-operator">(</span><span class="tok-string">"log"</span><span class="tok-operator">)</span>
+<span class="tok-function">tracer</span><span class="tok-operator">(</span>axes<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-keyword">lambda</span> n<span class="tok-operator">:</span> <span class="tok-function">suiteV</span><span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">,</span> n<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-string">"v_n, limite 2/3"</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">)</span>
+<span class="tok-function">tracer</span><span class="tok-operator">(</span>axes<span class="tok-operator">[</span><span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-keyword">lambda</span> n<span class="tok-operator">:</span> <span class="tok-function">suiteU</span><span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>e<span class="tok-operator">]</span><span class="tok-operator">,</span> n<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-string">"u_n, limite exp(2/3)"</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>exp<span class="tok-operator">(</span><span class="tok-number">2</span><span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+fig1<span class="tok-operator">.</span>tight_layout<span class="tok-operator">(</span><span class="tok-operator">)</span>
 
-# Question 6 : calcul de alpha, beta, gamma
-M = np.eye(3, k=1)
-M[2, :] = [1/3, 1/3, 1/3]
-valeurs_propres = np.linalg.eigvals(M)
-# On choisit la valeur propre non réelle sans supposer l'ordre renvoyé.
-z = valeurs_propres[np.argmax(valeurs_propres.imag)]
-S = np.array([[1, 1, 1],
-              [1, z, np.conj(z)],
-              [1, z**2, np.conj(z)**2]])
-alpha, beta, gamma = np.linalg.solve(S, [0, 1, 2])
-print("z =", z, "| |z| =", abs(z))
-print("alpha =", alpha, "beta =", beta, "gamma =", gamma)
+<span class="tok-comment"># Question 6 : calcul de alpha, beta, gamma</span>
+M <span class="tok-operator">=</span> np<span class="tok-operator">.</span>eye<span class="tok-operator">(</span><span class="tok-number">3</span><span class="tok-operator">,</span> k<span class="tok-operator">=</span><span class="tok-number">1</span><span class="tok-operator">)</span>
+M<span class="tok-operator">[</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-operator">:</span><span class="tok-operator">]</span> <span class="tok-operator">=</span> <span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">]</span>
+valeurs_propres <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>eigvals<span class="tok-operator">(</span>M<span class="tok-operator">)</span>
+<span class="tok-comment"># On choisit la valeur propre non réelle sans supposer l'ordre renvoyé.</span>
+z <span class="tok-operator">=</span> valeurs_propres<span class="tok-operator">[</span>np<span class="tok-operator">.</span>argmax<span class="tok-operator">(</span>valeurs_propres<span class="tok-operator">.</span>imag<span class="tok-operator">)</span><span class="tok-operator">]</span>
+S <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span>
+              <span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> z<span class="tok-operator">,</span> np<span class="tok-operator">.</span>conj<span class="tok-operator">(</span>z<span class="tok-operator">)</span><span class="tok-operator">]</span><span class="tok-operator">,</span>
+              <span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> z<span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>conj<span class="tok-operator">(</span>z<span class="tok-operator">)</span><span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+alpha<span class="tok-operator">,</span> beta<span class="tok-operator">,</span> gamma <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>solve<span class="tok-operator">(</span>S<span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"z ="</span><span class="tok-operator">,</span> z<span class="tok-operator">,</span> <span class="tok-string">"| |z| ="</span><span class="tok-operator">,</span> <span class="tok-builtin">abs</span><span class="tok-operator">(</span>z<span class="tok-operator">)</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"alpha ="</span><span class="tok-operator">,</span> alpha<span class="tok-operator">,</span> <span class="tok-string">"beta ="</span><span class="tok-operator">,</span> beta<span class="tok-operator">,</span> <span class="tok-string">"gamma ="</span><span class="tok-operator">,</span> gamma<span class="tok-operator">)</span>
 
-fig2, axes = plt.subplots(1, 2, figsize=(10, 3.6))
-tracer(axes[0], lambda n: suiteV([0, 1, 2], [1/3, 1/3, 1/3], n),
-       "v_n, limite 4/3", 4/3)
-tracer(axes[1], lambda n: suiteU([1, np.e, np.e**2], n),
-       "u_n, limite exp(4/3)", np.exp(4/3))
-fig2.tight_layout()
-plt.show()</code></pre>
+fig2<span class="tok-operator">,</span> axes <span class="tok-operator">=</span> plt<span class="tok-operator">.</span>subplots<span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> figsize<span class="tok-operator">=</span><span class="tok-operator">(</span><span class="tok-number">10</span><span class="tok-operator">,</span> <span class="tok-number">3.6</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+<span class="tok-function">tracer</span><span class="tok-operator">(</span>axes<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-keyword">lambda</span> n<span class="tok-operator">:</span> <span class="tok-function">suiteV</span><span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">]</span><span class="tok-operator">,</span> n<span class="tok-operator">)</span><span class="tok-operator">,</span>
+       <span class="tok-string">"v_n, limite 4/3"</span><span class="tok-operator">,</span> <span class="tok-number">4</span><span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">)</span>
+<span class="tok-function">tracer</span><span class="tok-operator">(</span>axes<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-keyword">lambda</span> n<span class="tok-operator">:</span> <span class="tok-function">suiteU</span><span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>e<span class="tok-operator">,</span> np<span class="tok-operator">.</span>e<span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">,</span> n<span class="tok-operator">)</span><span class="tok-operator">,</span>
+       <span class="tok-string">"u_n, limite exp(4/3)"</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>exp<span class="tok-operator">(</span><span class="tok-number">4</span><span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+fig2<span class="tok-operator">.</span>tight_layout<span class="tok-operator">(</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>show<span class="tok-operator">(</span><span class="tok-operator">)</span></code></pre>
         </div>
       </details>
     </section>
@@ -498,58 +498,58 @@ plt.show()</code></pre>
           <h3>3. Marche plane</h3>
           <p>Avec drift, la position moyenne se déplace le long du vecteur <code>(dx, dy)</code>. Sans drift et avec p = 0,5, elle reste à l'origine <em>en moyenne</em> ; une trajectoire particulière peut néanmoins s'en éloigner beaucoup.</p>
 
-          <pre><code>import numpy as np
-import matplotlib.pyplot as plt
+          <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+<span class="tok-keyword">import</span> matplotlib<span class="tok-operator">.</span>pyplot <span class="tok-keyword">as</span> plt
 
-rng = np.random.default_rng(2026)
+rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-number">2026</span><span class="tok-operator">)</span>
 
-def marche_drift(n, p, d):
-    if not isinstance(n, (int, np.integer)) or n &lt; 0:
-        raise ValueError("n doit être un entier naturel")
-    if not 0 &lt;= p &lt;= 1:
-        raise ValueError("p doit être comprise entre 0 et 1")
-    S = np.where(rng.random(n) &lt; p, 1, -1)
-    return np.concatenate(([0.0], np.cumsum(S + d)))
+<span class="tok-keyword">def</span> <span class="tok-function">marche_drift</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> p<span class="tok-operator">,</span> d<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">if</span> <span class="tok-keyword">not</span> <span class="tok-builtin">isinstance</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> <span class="tok-operator">(</span><span class="tok-builtin">int</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>integer<span class="tok-operator">)</span><span class="tok-operator">)</span> <span class="tok-keyword">or</span> n <span class="tok-operator">&lt;</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"n doit être un entier naturel"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> <span class="tok-keyword">not</span> <span class="tok-number">0</span> <span class="tok-operator">&lt;=</span> p <span class="tok-operator">&lt;=</span> <span class="tok-number">1</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"p doit être comprise entre 0 et 1"</span><span class="tok-operator">)</span>
+    S <span class="tok-operator">=</span> np<span class="tok-operator">.</span>where<span class="tok-operator">(</span>rng<span class="tok-operator">.</span>random<span class="tok-operator">(</span>n<span class="tok-operator">)</span> <span class="tok-operator">&lt;</span> p<span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> np<span class="tok-operator">.</span>concatenate<span class="tok-operator">(</span><span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">0.0</span><span class="tok-operator">]</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>cumsum<span class="tok-operator">(</span>S <span class="tok-operator">+</span> d<span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
 
-def marche_drift_N(n, p, d, N):
-    return np.array([marche_drift(n, p, d)[-1] for _ in range(N)])
+<span class="tok-keyword">def</span> <span class="tok-function">marche_drift_N</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> p<span class="tok-operator">,</span> d<span class="tok-operator">,</span> N<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">return</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-function">marche_drift</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> p<span class="tok-operator">,</span> d<span class="tok-operator">)</span><span class="tok-operator">[</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">]</span> <span class="tok-keyword">for</span> _ <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span>N<span class="tok-operator">)</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
 
-def marche_2D_drift(n, p, dx, dy):
-    return marche_drift(n, p, dx), marche_drift(n, p, dy)
+<span class="tok-keyword">def</span> <span class="tok-function">marche_2D_drift</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> p<span class="tok-operator">,</span> dx<span class="tok-operator">,</span> dy<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">return</span> <span class="tok-function">marche_drift</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> p<span class="tok-operator">,</span> dx<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-function">marche_drift</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> p<span class="tok-operator">,</span> dy<span class="tok-operator">)</span>
 
-n, p, d, N = 1000, 0.5, 0.01, 1000
+n<span class="tok-operator">,</span> p<span class="tok-operator">,</span> d<span class="tok-operator">,</span> N <span class="tok-operator">=</span> <span class="tok-number">1000</span><span class="tok-operator">,</span> <span class="tok-number">0.5</span><span class="tok-operator">,</span> <span class="tok-number">0.01</span><span class="tok-operator">,</span> <span class="tok-number">1000</span>
 
-# Questions 1 a-d
-X = marche_drift(n, p, d)
-Xf = marche_drift_N(n, p, d, N)
-fig1, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
-ax1.plot(X)
-ax1.set(xlabel="Temps", ylabel="Position", title="Marche aléatoire avec drift")
-# Les positions finales sont espacées de 2 : chaque classe en contient deux.
-ax2.hist(Xf, bins=np.arange(Xf.min() - 1, Xf.max() + 5, 4), edgecolor="white")
-ax2.set(xlabel="X_n", ylabel="Effectif", title="Positions finales")
-fig1.tight_layout()
+<span class="tok-comment"># Questions 1 a-d</span>
+X <span class="tok-operator">=</span> <span class="tok-function">marche_drift</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> p<span class="tok-operator">,</span> d<span class="tok-operator">)</span>
+Xf <span class="tok-operator">=</span> <span class="tok-function">marche_drift_N</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> p<span class="tok-operator">,</span> d<span class="tok-operator">,</span> N<span class="tok-operator">)</span>
+fig1<span class="tok-operator">,</span> <span class="tok-operator">(</span>ax1<span class="tok-operator">,</span> ax2<span class="tok-operator">)</span> <span class="tok-operator">=</span> plt<span class="tok-operator">.</span>subplots<span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> figsize<span class="tok-operator">=</span><span class="tok-operator">(</span><span class="tok-number">11</span><span class="tok-operator">,</span> <span class="tok-number">4</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+ax1<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>X<span class="tok-operator">)</span>
+ax1<span class="tok-operator">.</span><span class="tok-builtin">set</span><span class="tok-operator">(</span>xlabel<span class="tok-operator">=</span><span class="tok-string">"Temps"</span><span class="tok-operator">,</span> ylabel<span class="tok-operator">=</span><span class="tok-string">"Position"</span><span class="tok-operator">,</span> title<span class="tok-operator">=</span><span class="tok-string">"Marche aléatoire avec drift"</span><span class="tok-operator">)</span>
+<span class="tok-comment"># Les positions finales sont espacées de 2 : chaque classe en contient deux.</span>
+ax2<span class="tok-operator">.</span>hist<span class="tok-operator">(</span>Xf<span class="tok-operator">,</span> bins<span class="tok-operator">=</span>np<span class="tok-operator">.</span>arange<span class="tok-operator">(</span>Xf<span class="tok-operator">.</span><span class="tok-builtin">min</span><span class="tok-operator">(</span><span class="tok-operator">)</span> <span class="tok-operator">-</span> <span class="tok-number">1</span><span class="tok-operator">,</span> Xf<span class="tok-operator">.</span><span class="tok-builtin">max</span><span class="tok-operator">(</span><span class="tok-operator">)</span> <span class="tok-operator">+</span> <span class="tok-number">5</span><span class="tok-operator">,</span> <span class="tok-number">4</span><span class="tok-operator">)</span><span class="tok-operator">,</span> edgecolor<span class="tok-operator">=</span><span class="tok-string">"white"</span><span class="tok-operator">)</span>
+ax2<span class="tok-operator">.</span><span class="tok-builtin">set</span><span class="tok-operator">(</span>xlabel<span class="tok-operator">=</span><span class="tok-string">"X_n"</span><span class="tok-operator">,</span> ylabel<span class="tok-operator">=</span><span class="tok-string">"Effectif"</span><span class="tok-operator">,</span> title<span class="tok-operator">=</span><span class="tok-string">"Positions finales"</span><span class="tok-operator">)</span>
+fig1<span class="tok-operator">.</span>tight_layout<span class="tok-operator">(</span><span class="tok-operator">)</span>
 
-# Question 2
-print("Moyenne empirique :", Xf.mean(), "| théorique :", n * (2*p - 1 + d))
-print("Variance empirique :", Xf.var(), "| théorique :", 4 * n * p * (1 - p))
+<span class="tok-comment"># Question 2</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Moyenne empirique :"</span><span class="tok-operator">,</span> Xf<span class="tok-operator">.</span>mean<span class="tok-operator">(</span><span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-string">"| théorique :"</span><span class="tok-operator">,</span> n <span class="tok-operator">*</span> <span class="tok-operator">(</span><span class="tok-number">2</span><span class="tok-operator">*</span>p <span class="tok-operator">-</span> <span class="tok-number">1</span> <span class="tok-operator">+</span> d<span class="tok-operator">)</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Variance empirique :"</span><span class="tok-operator">,</span> Xf<span class="tok-operator">.</span>var<span class="tok-operator">(</span><span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-string">"| théorique :"</span><span class="tok-operator">,</span> <span class="tok-number">4</span> <span class="tok-operator">*</span> n <span class="tok-operator">*</span> p <span class="tok-operator">*</span> <span class="tok-operator">(</span><span class="tok-number">1</span> <span class="tok-operator">-</span> p<span class="tok-operator">)</span><span class="tok-operator">)</span>
 
-# Question 3
-dx, dy = 0.01, 0.01
-X, Y = marche_2D_drift(n, p, dx, dy)
-# Mêmes pas aléatoires, dont on retire le drift.
-temps = np.arange(n + 1)
-X0, Y0 = X - dx * temps, Y - dy * temps
+<span class="tok-comment"># Question 3</span>
+dx<span class="tok-operator">,</span> dy <span class="tok-operator">=</span> <span class="tok-number">0.01</span><span class="tok-operator">,</span> <span class="tok-number">0.01</span>
+X<span class="tok-operator">,</span> Y <span class="tok-operator">=</span> <span class="tok-function">marche_2D_drift</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> p<span class="tok-operator">,</span> dx<span class="tok-operator">,</span> dy<span class="tok-operator">)</span>
+<span class="tok-comment"># Mêmes pas aléatoires, dont on retire le drift.</span>
+temps <span class="tok-operator">=</span> np<span class="tok-operator">.</span>arange<span class="tok-operator">(</span>n <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">)</span>
+X0<span class="tok-operator">,</span> Y0 <span class="tok-operator">=</span> X <span class="tok-operator">-</span> dx <span class="tok-operator">*</span> temps<span class="tok-operator">,</span> Y <span class="tok-operator">-</span> dy <span class="tok-operator">*</span> temps
 
-fig2, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
-ax1.plot(X, Y)
-ax1.set(xlabel="X_n", ylabel="Y_n", title="Marche 2D avec drift")
-ax2.plot(X, Y, label="Avec drift")
-ax2.plot(X0, Y0, label="Sans drift")
-ax2.set(xlabel="X_n", ylabel="Y_n", title="Comparaison")
-ax2.legend()
-fig2.tight_layout()
-plt.show()</code></pre>
+fig2<span class="tok-operator">,</span> <span class="tok-operator">(</span>ax1<span class="tok-operator">,</span> ax2<span class="tok-operator">)</span> <span class="tok-operator">=</span> plt<span class="tok-operator">.</span>subplots<span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> figsize<span class="tok-operator">=</span><span class="tok-operator">(</span><span class="tok-number">11</span><span class="tok-operator">,</span> <span class="tok-number">4.5</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+ax1<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>X<span class="tok-operator">,</span> Y<span class="tok-operator">)</span>
+ax1<span class="tok-operator">.</span><span class="tok-builtin">set</span><span class="tok-operator">(</span>xlabel<span class="tok-operator">=</span><span class="tok-string">"X_n"</span><span class="tok-operator">,</span> ylabel<span class="tok-operator">=</span><span class="tok-string">"Y_n"</span><span class="tok-operator">,</span> title<span class="tok-operator">=</span><span class="tok-string">"Marche 2D avec drift"</span><span class="tok-operator">)</span>
+ax2<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>X<span class="tok-operator">,</span> Y<span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"Avec drift"</span><span class="tok-operator">)</span>
+ax2<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>X0<span class="tok-operator">,</span> Y0<span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"Sans drift"</span><span class="tok-operator">)</span>
+ax2<span class="tok-operator">.</span><span class="tok-builtin">set</span><span class="tok-operator">(</span>xlabel<span class="tok-operator">=</span><span class="tok-string">"X_n"</span><span class="tok-operator">,</span> ylabel<span class="tok-operator">=</span><span class="tok-string">"Y_n"</span><span class="tok-operator">,</span> title<span class="tok-operator">=</span><span class="tok-string">"Comparaison"</span><span class="tok-operator">)</span>
+ax2<span class="tok-operator">.</span>legend<span class="tok-operator">(</span><span class="tok-operator">)</span>
+fig2<span class="tok-operator">.</span>tight_layout<span class="tok-operator">(</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>show<span class="tok-operator">(</span><span class="tok-operator">)</span></code></pre>
         </div>
       </details>
     </section>

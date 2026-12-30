@@ -43,12 +43,12 @@
       <div>
         <h2>Valeurs et variables</h2>
         <p>Une variable associe un nom à une valeur. Python détermine le type à partir de la valeur affectée.</p>
-        <pre><code>nom = "Sam"
-annee = 2026
-temperature = 18.5
-est_inscrit = True
+        <pre><code>nom <span class="tok-operator">=</span> <span class="tok-string">"Sam"</span>
+annee <span class="tok-operator">=</span> <span class="tok-number">2026</span>
+temperature <span class="tok-operator">=</span> <span class="tok-number">18.5</span>
+est_inscrit <span class="tok-operator">=</span> <span class="tok-keyword">True</span>
 
-print(f"{nom} : {temperature} °C")</code></pre>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span>f"<span class="tok-operator">{</span>nom<span class="tok-operator">}</span> : <span class="tok-operator">{</span>temperature<span class="tok-operator">}</span> °C"<span class="tok-operator">)</span></code></pre>
         <p>Les types usuels incluent <code>int</code> (entier), <code>float</code> (nombre décimal), <code>str</code> (texte) et <code>bool</code> (vrai/faux). Utilisez <code>type(valeur)</code> pour vérifier un type.</p>
       </div>
     </section>
@@ -58,12 +58,12 @@ print(f"{nom} : {temperature} °C")</code></pre>
       <div>
         <h2>Prendre une décision</h2>
         <p>Une condition exécute un bloc uniquement lorsque son expression est vraie. Les blocs sont délimités par l'indentation.</p>
-        <pre><code>score = 14
+        <pre><code>score <span class="tok-operator">=</span> <span class="tok-number">14</span>
 
-if score >= 10:
-    print("Réussi")
-else:
-    print("À retravailler")</code></pre>
+<span class="tok-keyword">if</span> score <span class="tok-operator">&gt;=</span> <span class="tok-number">10</span><span class="tok-operator">:</span>
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Réussi"</span><span class="tok-operator">)</span>
+<span class="tok-keyword">else</span><span class="tok-operator">:</span>
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"À retravailler"</span><span class="tok-operator">)</span></code></pre>
         <p>Les comparaisons courantes sont <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> et <code>&gt;=</code>. Combinez-les avec <code>and</code> ou <code>or</code>.</p>
       </div>
     </section>
@@ -73,11 +73,11 @@ else:
       <div>
         <h2>Répéter avec des boucles</h2>
         <p><code>for</code> parcourt une séquence. La borne finale de <code>range</code> n'est pas incluse.</p>
-        <pre><code>total = 0
-for nombre in range(1, 5):
-    total += nombre
+        <pre><code>total <span class="tok-operator">=</span> <span class="tok-number">0</span>
+<span class="tok-keyword">for</span> nombre <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">5</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    total <span class="tok-operator">+=</span> nombre
 
-print(total)  # 10</code></pre>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span>total<span class="tok-operator">)</span>  <span class="tok-comment"># 10</span></code></pre>
         <p>La boucle <code>while</code> répète son bloc tant que sa condition est vraie. Assurez-vous que la condition pourra devenir fausse.</p>
       </div>
     </section>
@@ -87,11 +87,11 @@ print(total)  # 10</code></pre>
       <div>
         <h2>Créer une fonction</h2>
         <p>Une fonction nomme une opération réutilisable. <code>return</code> renvoie un résultat à l'appelant.</p>
-        <pre><code>def moyenne(a, b):
-    return (a + b) / 2
+        <pre><code><span class="tok-keyword">def</span> <span class="tok-function">moyenne</span><span class="tok-operator">(</span>a<span class="tok-operator">,</span> b<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">return</span> <span class="tok-operator">(</span>a <span class="tok-operator">+</span> b<span class="tok-operator">)</span> <span class="tok-operator">/</span> <span class="tok-number">2</span>
 
-resultat = moyenne(12, 16)
-print(resultat)  # 14.0</code></pre>
+resultat <span class="tok-operator">=</span> <span class="tok-function">moyenne</span><span class="tok-operator">(</span><span class="tok-number">12</span><span class="tok-operator">,</span> <span class="tok-number">16</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span>resultat<span class="tok-operator">)</span>  <span class="tok-comment"># 14.0</span></code></pre>
         <p>Choisissez des noms explicites, gardez chaque fonction centrée sur une tâche et testez-la avec plusieurs valeurs.</p>
       </div>
     </section>
@@ -101,11 +101,11 @@ print(resultat)  # 14.0</code></pre>
       <div>
         <h2>Stocker plusieurs valeurs</h2>
         <p>Une liste conserve plusieurs valeurs dans un ordre défini. Son premier indice est <code>0</code>.</p>
-        <pre><code>temperatures = [17, 19, 16, 21]
-print(temperatures[0])  # 17
-temperatures.append(20)
+        <pre><code>temperatures <span class="tok-operator">=</span> <span class="tok-operator">[</span><span class="tok-number">17</span><span class="tok-operator">,</span> <span class="tok-number">19</span><span class="tok-operator">,</span> <span class="tok-number">16</span><span class="tok-operator">,</span> <span class="tok-number">21</span><span class="tok-operator">]</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span>temperatures<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">)</span>  <span class="tok-comment"># 17</span>
+temperatures<span class="tok-operator">.</span>append<span class="tok-operator">(</span><span class="tok-number">20</span><span class="tok-operator">)</span>
 
-moyenne = sum(temperatures) / len(temperatures)</code></pre>
+moyenne <span class="tok-operator">=</span> <span class="tok-builtin">sum</span><span class="tok-operator">(</span>temperatures<span class="tok-operator">)</span> <span class="tok-operator">/</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>temperatures<span class="tok-operator">)</span></code></pre>
         <p>Parcourez une liste avec <code>for element in liste</code>. Les fonctions <code>len</code>, <code>sum</code>, <code>min</code> et <code>max</code> sont utiles pour commencer.</p>
       </div>
     </section>
@@ -115,14 +115,14 @@ moyenne = sum(temperatures) / len(temperatures)</code></pre>
       <div>
         <h2>Reste et algorithme d'Euclide</h2>
         <p>Le reste de la division entière s'écrit <code>a % b</code>. Il permet de tester la divisibilité et de calculer le plus grand diviseur commun : tant que b n'est pas nul, on remplace (a, b) par (b, a % b).</p>
-        <pre><code>def pgcd(a, b):
-    a, b = abs(a), abs(b)
-    while b != 0:
-        a, b = b, a % b
-    return a
+        <pre><code><span class="tok-keyword">def</span> <span class="tok-function">pgcd</span><span class="tok-operator">(</span>a<span class="tok-operator">,</span> b<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    a<span class="tok-operator">,</span> b <span class="tok-operator">=</span> <span class="tok-builtin">abs</span><span class="tok-operator">(</span>a<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-builtin">abs</span><span class="tok-operator">(</span>b<span class="tok-operator">)</span>
+    <span class="tok-keyword">while</span> b <span class="tok-operator">!=</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        a<span class="tok-operator">,</span> b <span class="tok-operator">=</span> b<span class="tok-operator">,</span> a <span class="tok-operator">%</span> b
+    <span class="tok-keyword">return</span> a
 
-print(pgcd(84, 30))  # 6
-print(pgcd(12, 0))   # 12</code></pre>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">pgcd</span><span class="tok-operator">(</span><span class="tok-number">84</span><span class="tok-operator">,</span> <span class="tok-number">30</span><span class="tok-operator">)</span><span class="tok-operator">)</span>  <span class="tok-comment"># 6</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">pgcd</span><span class="tok-operator">(</span><span class="tok-number">12</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">)</span><span class="tok-operator">)</span>   <span class="tok-comment"># 12</span></code></pre>
         <p>Par exemple, 84 = 2 × 30 + 24 : les diviseurs communs de 84 et 30 sont aussi ceux de 30 et 24. Puis 30 = 1 × 24 + 6 et 24 = 4 × 6 : le dernier reste non nul est 6. Le reste diminue, donc la boucle s'arrête.</p>
         <p>On prend les valeurs absolues pour accepter les entiers négatifs. Ici <code>pgcd(0, 0)</code> vaut 0 par convention.</p>
         <a class="text-link" href="solutions-tp2.html#exercice-4">Voir le corrigé sur l'algorithme d'Euclide →</a>
@@ -134,17 +134,17 @@ print(pgcd(12, 0))   # 12</code></pre>
       <div>
         <h2>Diviseurs et nombres premiers</h2>
         <p>Un entier supérieur ou égal à 2 est premier s'il n'a pas d'autre diviseur positif que 1 et lui-même. Pour chercher un diviseur, il suffit d'aller jusqu'à sa racine carrée.</p>
-        <pre><code>from math import isqrt
+        <pre><code><span class="tok-keyword">from</span> math <span class="tok-keyword">import</span> isqrt
 
-def est_premier(n):
-    if n &lt; 2:
-        return False
-    for d in range(2, isqrt(n) + 1):
-        if n % d == 0:
-            return False
-    return True
+<span class="tok-keyword">def</span> <span class="tok-function">est_premier</span><span class="tok-operator">(</span>n<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">if</span> n <span class="tok-operator">&lt;</span> <span class="tok-number">2</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">return</span> <span class="tok-keyword">False</span>
+    <span class="tok-keyword">for</span> d <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">2</span><span class="tok-operator">,</span> isqrt<span class="tok-operator">(</span>n<span class="tok-operator">)</span> <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">if</span> n <span class="tok-operator">%</span> d <span class="tok-operator">==</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+            <span class="tok-keyword">return</span> <span class="tok-keyword">False</span>
+    <span class="tok-keyword">return</span> <span class="tok-keyword">True</span>
 
-print([n for n in range(2, 20) if est_premier(n)])</code></pre>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-operator">[</span>n <span class="tok-keyword">for</span> n <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">20</span><span class="tok-operator">)</span> <span class="tok-keyword">if</span> <span class="tok-function">est_premier</span><span class="tok-operator">(</span>n<span class="tok-operator">)</span><span class="tok-operator">]</span><span class="tok-operator">)</span></code></pre>
         <p>Si n = a × b, l'un des deux facteurs est inférieur ou égal à √n. Par exemple, pour 49, il faut tester 7 : s'arrêter avant la racine donnerait une réponse incorrecte. La borne <code>isqrt(n) + 1</code> inclut cette racine entière.</p>
         <a class="text-link" href="solutions-tp2.html#exercice-8">Voir le corrigé sur les nombres premiers →</a>
       </div>
@@ -155,11 +155,11 @@ print([n for n in range(2, 20) if est_premier(n)])</code></pre>
       <div>
         <h2>Sommes et boucles imbriquées</h2>
         <p>Une variable accumule les termes d'une somme. Pour une double somme, une boucle intérieure est exécutée pour chaque valeur de la boucle extérieure.</p>
-        <pre><code>total = 0
-for i in range(1, 4):
-    for j in range(1, i + 1):
-        total += i * j
-print(total)  # 25 : 1 + (2 + 4) + (3 + 6 + 9)</code></pre>
+        <pre><code>total <span class="tok-operator">=</span> <span class="tok-number">0</span>
+<span class="tok-keyword">for</span> i <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">4</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">for</span> j <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">,</span> i <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+        total <span class="tok-operator">+=</span> i <span class="tok-operator">*</span> j
+<span class="tok-builtin">print</span><span class="tok-operator">(</span>total<span class="tok-operator">)</span>  <span class="tok-comment"># 25 : 1 + (2 + 4) + (3 + 6 + 9)</span></code></pre>
         <p>Écrivez les premiers termes à la main pour vérifier les bornes, puis comparez votre résultat à celui du programme.</p>
         <a class="text-link" href="solutions-tp2.html#exercice-2">Voir le corrigé sur les sommes →</a>
       </div>

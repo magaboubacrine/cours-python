@@ -78,8 +78,7 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
 .code-window-bar span:nth-child(2) { background: #8ebcff; }
 .code-window-bar span:nth-child(3) { background: #83e0ba; }
 .code-window-bar small { margin-left: auto; color: #8298ae; font: 400 8px var(--mono); }
-.code-window pre { margin: 19px 0 12px; overflow-x: auto; color: #cbd9e7; font: 400 12px/1.9 var(--mono); }
-.code-purple { color: #c6a0ef; } .code-cyan { color: #66d5e8; } .code-blue { color: #8ebcff; } .code-gold { color: #f3cb78; }
+.code-window pre { margin: 19px 0 12px; overflow-x: auto; color: #202124; font: 400 12px/1.9 var(--mono); }
 .code-output { margin-top: 7px; padding: 10px 12px; border-left: 2px solid #66d5e8; background: rgba(142, 188, 255, .05); color: #83e0ba; font: 400 10px var(--mono); }
 .code-output span { margin-right: 8px; color: #8298ae; }
 .orbit-label { position: absolute; z-index: 2; color: rgba(157, 208, 230, .82); font: 400 9px var(--mono); }
@@ -128,7 +127,16 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
 .lesson h2, .project-box h2, .practice-box h2 { margin: 0 0 8px; font-size: 23px; letter-spacing: -.025em; }
 .lesson p, .project-box li, .practice-box p { color: #68798f; }
 .lesson p:last-child { margin-bottom: 0; }
-pre { overflow-x: auto; margin: 17px 0; padding: 18px; border-radius: 5px; background: #0b2039; color: #edf1ff; font: 400 13px/1.7 var(--mono); }
+pre { overflow-x: auto; margin: 17px 0; padding: 18px; border: 1px solid #d9dce1; border-radius: 5px; background: #fff; color: #202124; font: 400 13px/1.7 var(--mono); }
+pre code { color: inherit; }
+.tok-keyword, .tok-function, .tok-builtin { color: #0000c0; }
+.tok-keyword, .tok-function { font-weight: 600; }
+.tok-string { color: #008000; }
+.tok-comment { color: #808080; font-style: italic; }
+.tok-number { color: #800080; }
+.tok-operator { color: #555; }
+.tok-decorator { color: #8b6508; }
+.tok-error { color: #c00000; text-decoration: underline wavy; }
 code { font-family: var(--mono); }
 :not(pre) > code { padding: 2px 5px; border-radius: 4px; background: #edf2f7; color: #176f86; font-size: .92em; }
 .next-step { display: flex; align-items: center; justify-content: space-between; gap: 18px; }

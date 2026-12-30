@@ -43,11 +43,11 @@
       <div>
         <h2>Simuler pour estimer</h2>
         <p>Une simulation répétée peut aider à estimer une probabilité ou une aire. On génère des observations, on compte celles qui vérifient un critère, puis on calcule une proportion.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-tirages = np.random.randint(1, 7, size=1000)
-proportion_de_six = np.mean(tirages == 6)
-print(proportion_de_six)</code></pre>
+tirages <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>randint<span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">7</span><span class="tok-operator">,</span> size<span class="tok-operator">=</span><span class="tok-number">1000</span><span class="tok-operator">)</span>
+proportion_de_six <span class="tok-operator">=</span> np<span class="tok-operator">.</span>mean<span class="tok-operator">(</span>tirages <span class="tok-operator">==</span> <span class="tok-number">6</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span>proportion_de_six<span class="tok-operator">)</span></code></pre>
         <p>La proportion varie d'une expérience à l'autre. En général, elle se stabilise quand le nombre de simulations augmente, sans garantir un résultat identique à chaque exécution.</p>
       </div>
     </section>
@@ -57,11 +57,11 @@ print(proportion_de_six)</code></pre>
       <div>
         <h2>Approximer avec des polynômes</h2>
         <p>On peut construire un polynôme qui passe par des points échantillonnés d'une fonction. Les coefficients se calculent en résolvant un système linéaire, par exemple avec les outils de NumPy.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-x = np.array([0.0, 1.0, 2.0])
-y = np.array([1.0, 2.0, 5.0])
-coefficients = np.polynomial.polynomial.polyfit(x, y, deg=2)</code></pre>
+x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">0.0</span><span class="tok-operator">,</span> <span class="tok-number">1.0</span><span class="tok-operator">,</span> <span class="tok-number">2.0</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+y <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">1.0</span><span class="tok-operator">,</span> <span class="tok-number">2.0</span><span class="tok-operator">,</span> <span class="tok-number">5.0</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+coefficients <span class="tok-operator">=</span> np<span class="tok-operator">.</span>polynomial<span class="tok-operator">.</span>polynomial<span class="tok-operator">.</span>polyfit<span class="tok-operator">(</span>x<span class="tok-operator">,</span> y<span class="tok-operator">,</span> deg<span class="tok-operator">=</span><span class="tok-number">2</span><span class="tok-operator">)</span></code></pre>
         <p>Les coefficients sont dans l'ordre croissant : ici ils sont proches de <code>[1, 0, 1]</code>, pour le polynôme 1 + x². Avec trois abscisses distinctes, un unique polynôme de degré au plus 2 passe par les trois points. L'interpolation ne garantit pas une bonne approximation entre les points ou en dehors de leur intervalle.</p>
         <p>On peut intégrer le polynôme pour approcher une intégrale. Les degrés élevés et les nœuds mal choisis peuvent amplifier les erreurs numériques : comparez le modèle à la fonction sur un graphique.</p>
         <a class="text-link" href="solutions-exercices-cc.html#exercice-3">Voir l'interpolation par morceaux →</a>
@@ -73,14 +73,14 @@ coefficients = np.polynomial.polynomial.polyfit(x, y, deg=2)</code></pre>
       <div>
         <h2>Modéliser des données</h2>
         <p>Pour un nuage de points, un modèle polynomial cherche des coefficients qui rendent les prédictions proches des observations. La méthode des moindres carrés minimise la somme des erreurs au carré.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-x = np.array([0.0, 1.0, 2.0, 3.0])
-y = np.array([1.0, 2.1, 4.9, 10.2])
-degre = 2
-coefficients = np.polynomial.polynomial.polyfit(x, y, degre)
-predictions = np.polynomial.polynomial.polyval(x, coefficients)
-print("Prédictions :", predictions)</code></pre>
+x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">0.0</span><span class="tok-operator">,</span> <span class="tok-number">1.0</span><span class="tok-operator">,</span> <span class="tok-number">2.0</span><span class="tok-operator">,</span> <span class="tok-number">3.0</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+y <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">1.0</span><span class="tok-operator">,</span> <span class="tok-number">2.1</span><span class="tok-operator">,</span> <span class="tok-number">4.9</span><span class="tok-operator">,</span> <span class="tok-number">10.2</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+degre <span class="tok-operator">=</span> <span class="tok-number">2</span>
+coefficients <span class="tok-operator">=</span> np<span class="tok-operator">.</span>polynomial<span class="tok-operator">.</span>polynomial<span class="tok-operator">.</span>polyfit<span class="tok-operator">(</span>x<span class="tok-operator">,</span> y<span class="tok-operator">,</span> degre<span class="tok-operator">)</span>
+predictions <span class="tok-operator">=</span> np<span class="tok-operator">.</span>polynomial<span class="tok-operator">.</span>polynomial<span class="tok-operator">.</span>polyval<span class="tok-operator">(</span>x<span class="tok-operator">,</span> coefficients<span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Prédictions :"</span><span class="tok-operator">,</span> predictions<span class="tok-operator">)</span></code></pre>
         <p>Contrairement à l'interpolation, l'ajustement n'impose pas de passer par chaque observation. Le résidu est la différence entre une valeur observée et sa prédiction ; les moindres carrés minimisent la somme des carrés de ces résidus.</p>
         <p>Tracez les données et la courbe ajustée ensemble. Un degré élevé n'est pas toujours préférable : il peut suivre le bruit plutôt que la tendance générale. Réservez des données pour évaluer la prédiction hors de l'échantillon d'ajustement.</p>
         <a class="text-link" href="solutions-exercices-cc.html#exercice-4">Voir la régression détaillée →</a>
@@ -92,14 +92,14 @@ print("Prédictions :", predictions)</code></pre>
       <div>
         <h2>Matrices et systèmes linéaires</h2>
         <p>Avec NumPy, <code>@</code> désigne le produit matriciel ; <code>*</code> multiplie les éléments deux à deux. Pour résoudre Ax = b, utilisez <code>solve</code> plutôt que de calculer explicitement l'inverse.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-A = np.array([[2.0, 1.0], [1.0, 3.0]])
-b = np.array([5.0, 5.0])
-x = np.linalg.solve(A, b)
-print("Solution :", x)              # [2. 1.]
-print("Vérification :", A @ x)       # [5. 5.]
-print("Déterminant :", np.linalg.det(A))  # 5</code></pre>
+A <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-number">2.0</span><span class="tok-operator">,</span> <span class="tok-number">1.0</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">1.0</span><span class="tok-operator">,</span> <span class="tok-number">3.0</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+b <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">5.0</span><span class="tok-operator">,</span> <span class="tok-number">5.0</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>solve<span class="tok-operator">(</span>A<span class="tok-operator">,</span> b<span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Solution :"</span><span class="tok-operator">,</span> x<span class="tok-operator">)</span>              <span class="tok-comment"># [2. 1.]</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Vérification :"</span><span class="tok-operator">,</span> A <span class="tok-operator">@</span> x<span class="tok-operator">)</span>       <span class="tok-comment"># [5. 5.]</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Déterminant :"</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>det<span class="tok-operator">(</span>A<span class="tok-operator">)</span><span class="tok-operator">)</span>  <span class="tok-comment"># 5</span></code></pre>
         <p>Dans cet exemple, multiplier la première équation par 3 puis lui soustraire la seconde donne 5x = 10 : x = 2 et y = 1. Le produit <code>A @ x</code> reconstitue le second membre, à l'arrondi près.</p>
         <p><code>solve</code> exige une matrice carrée inversible. Le pivot de Gauss transforme un système par opérations sur les lignes ; un échange de lignes change le signe du déterminant. Un résidu petit ne garantit pas toujours une solution précise si le système est mal conditionné.</p>
         <a class="text-link" href="solutions-tp3.html#tp3-2">Voir le pivot de Gauss →</a>
@@ -112,18 +112,18 @@ print("Déterminant :", np.linalg.det(A))  # 5</code></pre>
       <div>
         <h2>Tracer des courbes et des images</h2>
         <p><code>linspace</code> répartit les valeurs d'un intervalle ; les opérations NumPy s'appliquent à tous les éléments du tableau. Pour une courbe paramétrée, on calcule x et y à partir d'un même paramètre.</p>
-        <pre><code>import numpy as np
-import matplotlib.pyplot as plt
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+<span class="tok-keyword">import</span> matplotlib<span class="tok-operator">.</span>pyplot <span class="tok-keyword">as</span> plt
 
-t = np.linspace(0, 2*np.pi, 1001)
-x = np.sqrt(2)*np.cos(t)/(1 + np.sin(t)**2)
-y = x*np.sin(t)
-fig, ax = plt.subplots()
-ax.plot(x, y)
-ax.set(xlabel="x", ylabel="y", title="Lemniscate")
-ax.set_aspect("equal")
-ax.grid(True)
-plt.show()</code></pre>
+t <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">*</span>np<span class="tok-operator">.</span>pi<span class="tok-operator">,</span> <span class="tok-number">1001</span><span class="tok-operator">)</span>
+x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>sqrt<span class="tok-operator">(</span><span class="tok-number">2</span><span class="tok-operator">)</span><span class="tok-operator">*</span>np<span class="tok-operator">.</span>cos<span class="tok-operator">(</span>t<span class="tok-operator">)</span><span class="tok-operator">/</span><span class="tok-operator">(</span><span class="tok-number">1</span> <span class="tok-operator">+</span> np<span class="tok-operator">.</span>sin<span class="tok-operator">(</span>t<span class="tok-operator">)</span><span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">)</span>
+y <span class="tok-operator">=</span> x<span class="tok-operator">*</span>np<span class="tok-operator">.</span>sin<span class="tok-operator">(</span>t<span class="tok-operator">)</span>
+fig<span class="tok-operator">,</span> ax <span class="tok-operator">=</span> plt<span class="tok-operator">.</span>subplots<span class="tok-operator">(</span><span class="tok-operator">)</span>
+ax<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>x<span class="tok-operator">,</span> y<span class="tok-operator">)</span>
+ax<span class="tok-operator">.</span><span class="tok-builtin">set</span><span class="tok-operator">(</span>xlabel<span class="tok-operator">=</span><span class="tok-string">"x"</span><span class="tok-operator">,</span> ylabel<span class="tok-operator">=</span><span class="tok-string">"y"</span><span class="tok-operator">,</span> title<span class="tok-operator">=</span><span class="tok-string">"Lemniscate"</span><span class="tok-operator">)</span>
+ax<span class="tok-operator">.</span>set_aspect<span class="tok-operator">(</span><span class="tok-string">"equal"</span><span class="tok-operator">)</span>
+ax<span class="tok-operator">.</span>grid<span class="tok-operator">(</span><span class="tok-keyword">True</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>show<span class="tok-operator">(</span><span class="tok-operator">)</span></code></pre>
         <p>Une image RVB est un tableau de hauteur × largeur × 3. Si ses composantes sont entre 0 et 1, son négatif est <code>1 - image</code> ; pour des entiers sur 8 bits, on utilise 255.</p>
         <a class="text-link" href="solutions-tp3.html#tp3-5">Voir les lemniscates →</a>
         <a class="text-link" href="solutions-tp3.html#tp3-7">Voir les transformations d'image →</a>
@@ -135,14 +135,14 @@ plt.show()</code></pre>
       <div>
         <h2>Monte-Carlo : une cible en forme de cœur</h2>
         <p>On tire uniformément des points dans le rectangle [−1, 1] × [−1, 2], d'aire 6. La proportion des points dans le cœur, multipliée par 6, estime son aire.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-rng = np.random.default_rng(2026)
-n = 100_000
-x = rng.uniform(-1, 1, n)
-y = rng.uniform(-1, 2, n)
-dans_coeur = x**2 + (y - np.cbrt(x**2))**2 &lt;= 1
-print("Aire estimée :", 6 * np.mean(dans_coeur))</code></pre>
+rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-number">2026</span><span class="tok-operator">)</span>
+n <span class="tok-operator">=</span> <span class="tok-number">100_000</span>
+x <span class="tok-operator">=</span> rng<span class="tok-operator">.</span>uniform<span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> n<span class="tok-operator">)</span>
+y <span class="tok-operator">=</span> rng<span class="tok-operator">.</span>uniform<span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> n<span class="tok-operator">)</span>
+dans_coeur <span class="tok-operator">=</span> x<span class="tok-operator">**</span><span class="tok-number">2</span> <span class="tok-operator">+</span> <span class="tok-operator">(</span>y <span class="tok-operator">-</span> np<span class="tok-operator">.</span>cbrt<span class="tok-operator">(</span>x<span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">**</span><span class="tok-number">2</span> <span class="tok-operator">&lt;=</span> <span class="tok-number">1</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Aire estimée :"</span><span class="tok-operator">,</span> <span class="tok-number">6</span> <span class="tok-operator">*</span> np<span class="tok-operator">.</span>mean<span class="tok-operator">(</span>dans_coeur<span class="tok-operator">)</span><span class="tok-operator">)</span></code></pre>
         <p>La cible est le domaine en forme de cœur, pas le disque unité. À x fixé, sa section verticale a cependant la même longueur que celle du disque unité : elle est simplement décalée vers le haut. Son aire exacte est donc π.</p>
         <p>La graine rend cet exemple reproductible. La proportion observée reste une estimation : augmenter le nombre de points réduit généralement sa variabilité, sans garantir que chaque nouvelle estimation soit plus proche de π.</p>
         <a class="text-link" href="solutions-exercices-cc.html#exercice-1">Voir la cible, son graphique et sa justification →</a>
@@ -154,13 +154,13 @@ print("Aire estimée :", 6 * np.mean(dans_coeur))</code></pre>
       <div>
         <h2>Suites et puissances matricielles</h2>
         <p>Pour la récurrence <code>vₙ₊₂ = (vₙ + vₙ₊₁)/2</code>, le vecteur <code>(vₙ, vₙ₊₁)</code> passe au suivant par multiplication matricielle.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-M = np.array([[0.0, 1.0], [0.5, 0.5]])
-V0 = np.array([0.0, 1.0])
-for n in range(6):
-    Vn = np.linalg.matrix_power(M, n) @ V0
-    print(n, Vn[0])</code></pre>
+M <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-number">0.0</span><span class="tok-operator">,</span> <span class="tok-number">1.0</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">0.5</span><span class="tok-operator">,</span> <span class="tok-number">0.5</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+V0 <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">0.0</span><span class="tok-operator">,</span> <span class="tok-number">1.0</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+<span class="tok-keyword">for</span> n <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">6</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    Vn <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>matrix_power<span class="tok-operator">(</span>M<span class="tok-operator">,</span> n<span class="tok-operator">)</span> <span class="tok-operator">@</span> V0
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> Vn<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">)</span></code></pre>
         <p>La première ligne de M sélectionne vₙ₊₁ ; la seconde calcule leur moyenne. Ainsi <code>Vₙ = MⁿV₀</code> et le premier coefficient est vₙ. Pour les valeurs initiales choisies, les premiers termes sont 0, 1, 0,5 puis 0,75.</p>
         <p><code>matrix_power(M, n)</code> calcule une puissance entière ; ce n'est pas nécessairement une diagonalisation. Les valeurs propres aident à étudier le comportement de la suite.</p>
         <a class="text-link" href="solutions-exercices-cc.html#exercice-5">Voir les suites récurrentes →</a>
@@ -172,18 +172,18 @@ for n in range(6):
       <div>
         <h2>Marche aléatoire avec drift</h2>
         <p>À chaque étape, une particule avance de +1 avec probabilité p ou recule de −1 sinon, puis reçoit un déplacement constant d. La somme cumulée fournit toute la trajectoire.</p>
-        <pre><code>import numpy as np
-import matplotlib.pyplot as plt
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+<span class="tok-keyword">import</span> matplotlib<span class="tok-operator">.</span>pyplot <span class="tok-keyword">as</span> plt
 
-rng = np.random.default_rng(2026)
-n, p, d = 1000, 0.5, 0.01
-pas = np.where(rng.random(n) &lt; p, 1, -1) + d
-positions = np.r_[0, np.cumsum(pas)]
-plt.plot(positions)
-plt.xlabel("Étape")
-plt.ylabel("Position")
-plt.grid(True)
-plt.show()</code></pre>
+rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-number">2026</span><span class="tok-operator">)</span>
+n<span class="tok-operator">,</span> p<span class="tok-operator">,</span> d <span class="tok-operator">=</span> <span class="tok-number">1000</span><span class="tok-operator">,</span> <span class="tok-number">0.5</span><span class="tok-operator">,</span> <span class="tok-number">0.01</span>
+pas <span class="tok-operator">=</span> np<span class="tok-operator">.</span>where<span class="tok-operator">(</span>rng<span class="tok-operator">.</span>random<span class="tok-operator">(</span>n<span class="tok-operator">)</span> <span class="tok-operator">&lt;</span> p<span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">)</span> <span class="tok-operator">+</span> d
+positions <span class="tok-operator">=</span> np<span class="tok-operator">.</span>r_<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>cumsum<span class="tok-operator">(</span>pas<span class="tok-operator">)</span><span class="tok-operator">]</span>
+plt<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>positions<span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>xlabel<span class="tok-operator">(</span><span class="tok-string">"Étape"</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>ylabel<span class="tok-operator">(</span><span class="tok-string">"Position"</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>grid<span class="tok-operator">(</span><span class="tok-keyword">True</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>show<span class="tok-operator">(</span><span class="tok-operator">)</span></code></pre>
         <p>Après n étapes indépendantes, la moyenne théorique est <code>n(2p − 1 + d)</code> et la variance <code>4np(1 − p)</code>. Une trajectoire individuelle peut s'écarter sensiblement de la moyenne.</p>
         <a class="text-link" href="solutions-exercices-cc.html#exercice-6">Voir la marche et ses graphiques →</a>
       </div>
@@ -194,16 +194,16 @@ plt.show()</code></pre>
       <div>
         <h2>Approcher une intégrale</h2>
         <p>La méthode des trapèzes remplace la courbe par des segments entre des points régulièrement espacés. On additionne les aires algébriques des trapèzes.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-def trapezes(f, a, b, n):
-    if n &lt;= 0:
-        raise ValueError("n doit être strictement positif")
-    x = np.linspace(a, b, n + 1)
-    y = f(x)
-    return (b - a) / n * (0.5*y[0] + np.sum(y[1:-1]) + 0.5*y[-1])
+<span class="tok-keyword">def</span> <span class="tok-function">trapezes</span><span class="tok-operator">(</span>f<span class="tok-operator">,</span> a<span class="tok-operator">,</span> b<span class="tok-operator">,</span> n<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">if</span> n <span class="tok-operator">&lt;=</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"n doit être strictement positif"</span><span class="tok-operator">)</span>
+    x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span>a<span class="tok-operator">,</span> b<span class="tok-operator">,</span> n <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">)</span>
+    y <span class="tok-operator">=</span> f<span class="tok-operator">(</span>x<span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> <span class="tok-operator">(</span>b <span class="tok-operator">-</span> a<span class="tok-operator">)</span> <span class="tok-operator">/</span> n <span class="tok-operator">*</span> <span class="tok-operator">(</span><span class="tok-number">0.5</span><span class="tok-operator">*</span>y<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span> <span class="tok-operator">+</span> np<span class="tok-operator">.</span><span class="tok-builtin">sum</span><span class="tok-operator">(</span>y<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">:</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">)</span> <span class="tok-operator">+</span> <span class="tok-number">0.5</span><span class="tok-operator">*</span>y<span class="tok-operator">[</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
 
-print(trapezes(lambda x: x**2, 0, 1, 100))  # proche de 1/3</code></pre>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">trapezes</span><span class="tok-operator">(</span><span class="tok-keyword">lambda</span> x<span class="tok-operator">:</span> x<span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">100</span><span class="tok-operator">)</span><span class="tok-operator">)</span>  <span class="tok-comment"># proche de 1/3</span></code></pre>
         <p>La largeur de chaque sous-intervalle est h = (b−a)/n. Chaque valeur intérieure intervient dans deux trapèzes ; les extrémités, dans un seul. C'est pourquoi elles reçoivent le poids 1/2 dans la somme.</p>
         <p>La fonction passée ici doit accepter un tableau NumPy. Augmenter n améliore généralement l'approximation pour une fonction régulière, sans supprimer toutes les erreurs numériques.</p>
         <a class="text-link" href="solutions-exercices-cc.html#exercice-3">Voir l'interpolation et l'intégration →</a>

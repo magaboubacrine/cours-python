@@ -58,46 +58,46 @@
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Échelonner une matrice par opérations sur les lignes et calculer le déterminant d'une matrice carrée.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Le pivot partiel choisit le plus grand coefficient disponible dans la colonne. Un échange de lignes change le signe du déterminant ; les autres opérations ci-dessous le préservent. Le seuil relatif permet de traiter les pivots numériquement négligeables : le résultat reste approximatif.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-def pivot_de_gauss(A, eps=1e-12):
-    E = np.array(A, dtype=float, copy=True)
-    if E.ndim != 2 or not E.size:
-        raise ValueError("A doit être une matrice non vide")
-    m, n = E.shape
-    seuil = eps * np.max(np.abs(E))
-    pivots, echanges, ligne = [], 0, 0
-    for colonne in range(n):
-        if ligne == m:
-            break
-        i = ligne + np.argmax(np.abs(E[ligne:, colonne]))
-        if abs(E[i, colonne]) &lt;= seuil:
-            continue
-        if i != ligne:
-            E[[ligne, i]] = E[[i, ligne]]
-            echanges += 1
-        pivots.append((ligne, colonne))
-        for j in range(ligne + 1, m):
-            facteur = E[j, colonne] / E[ligne, colonne]
-            E[j] -= facteur * E[ligne]
-            E[j, colonne] = 0.0
-        ligne += 1
-    return E, pivots, echanges
+<span class="tok-keyword">def</span> <span class="tok-function">pivot_de_gauss</span><span class="tok-operator">(</span>A<span class="tok-operator">,</span> eps<span class="tok-operator">=</span><span class="tok-number">1e-12</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    E <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span>A<span class="tok-operator">,</span> dtype<span class="tok-operator">=</span><span class="tok-builtin">float</span><span class="tok-operator">,</span> copy<span class="tok-operator">=</span><span class="tok-keyword">True</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> E<span class="tok-operator">.</span>ndim <span class="tok-operator">!=</span> <span class="tok-number">2</span> <span class="tok-keyword">or</span> <span class="tok-keyword">not</span> E<span class="tok-operator">.</span>size<span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"A doit être une matrice non vide"</span><span class="tok-operator">)</span>
+    m<span class="tok-operator">,</span> n <span class="tok-operator">=</span> E<span class="tok-operator">.</span>shape
+    seuil <span class="tok-operator">=</span> eps <span class="tok-operator">*</span> np<span class="tok-operator">.</span><span class="tok-builtin">max</span><span class="tok-operator">(</span>np<span class="tok-operator">.</span><span class="tok-builtin">abs</span><span class="tok-operator">(</span>E<span class="tok-operator">)</span><span class="tok-operator">)</span>
+    pivots<span class="tok-operator">,</span> echanges<span class="tok-operator">,</span> ligne <span class="tok-operator">=</span> <span class="tok-operator">[</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">0</span>
+    <span class="tok-keyword">for</span> colonne <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span>n<span class="tok-operator">)</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">if</span> ligne <span class="tok-operator">==</span> m<span class="tok-operator">:</span>
+            <span class="tok-keyword">break</span>
+        i <span class="tok-operator">=</span> ligne <span class="tok-operator">+</span> np<span class="tok-operator">.</span>argmax<span class="tok-operator">(</span>np<span class="tok-operator">.</span><span class="tok-builtin">abs</span><span class="tok-operator">(</span>E<span class="tok-operator">[</span>ligne<span class="tok-operator">:</span><span class="tok-operator">,</span> colonne<span class="tok-operator">]</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+        <span class="tok-keyword">if</span> <span class="tok-builtin">abs</span><span class="tok-operator">(</span>E<span class="tok-operator">[</span>i<span class="tok-operator">,</span> colonne<span class="tok-operator">]</span><span class="tok-operator">)</span> <span class="tok-operator">&lt;=</span> seuil<span class="tok-operator">:</span>
+            <span class="tok-keyword">continue</span>
+        <span class="tok-keyword">if</span> i <span class="tok-operator">!=</span> ligne<span class="tok-operator">:</span>
+            E<span class="tok-operator">[</span><span class="tok-operator">[</span>ligne<span class="tok-operator">,</span> i<span class="tok-operator">]</span><span class="tok-operator">]</span> <span class="tok-operator">=</span> E<span class="tok-operator">[</span><span class="tok-operator">[</span>i<span class="tok-operator">,</span> ligne<span class="tok-operator">]</span><span class="tok-operator">]</span>
+            echanges <span class="tok-operator">+=</span> <span class="tok-number">1</span>
+        pivots<span class="tok-operator">.</span>append<span class="tok-operator">(</span><span class="tok-operator">(</span>ligne<span class="tok-operator">,</span> colonne<span class="tok-operator">)</span><span class="tok-operator">)</span>
+        <span class="tok-keyword">for</span> j <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span>ligne <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">,</span> m<span class="tok-operator">)</span><span class="tok-operator">:</span>
+            facteur <span class="tok-operator">=</span> E<span class="tok-operator">[</span>j<span class="tok-operator">,</span> colonne<span class="tok-operator">]</span> <span class="tok-operator">/</span> E<span class="tok-operator">[</span>ligne<span class="tok-operator">,</span> colonne<span class="tok-operator">]</span>
+            E<span class="tok-operator">[</span>j<span class="tok-operator">]</span> <span class="tok-operator">-=</span> facteur <span class="tok-operator">*</span> E<span class="tok-operator">[</span>ligne<span class="tok-operator">]</span>
+            E<span class="tok-operator">[</span>j<span class="tok-operator">,</span> colonne<span class="tok-operator">]</span> <span class="tok-operator">=</span> <span class="tok-number">0.0</span>
+        ligne <span class="tok-operator">+=</span> <span class="tok-number">1</span>
+    <span class="tok-keyword">return</span> E<span class="tok-operator">,</span> pivots<span class="tok-operator">,</span> echanges
 
-def determinant(A):
-    A = np.asarray(A)
-    if A.ndim != 2 or A.shape[0] != A.shape[1] or not A.size:
-        raise ValueError("A doit être une matrice carrée non vide")
-    E, pivots, echanges = pivot_de_gauss(A)
-    if len(pivots) != len(A):
-        return 0.0
-    return (-1)**echanges * np.prod(np.diag(E))
+<span class="tok-keyword">def</span> <span class="tok-function">determinant</span><span class="tok-operator">(</span>A<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    A <span class="tok-operator">=</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>A<span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> A<span class="tok-operator">.</span>ndim <span class="tok-operator">!=</span> <span class="tok-number">2</span> <span class="tok-keyword">or</span> A<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span> <span class="tok-operator">!=</span> A<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span> <span class="tok-keyword">or</span> <span class="tok-keyword">not</span> A<span class="tok-operator">.</span>size<span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"A doit être une matrice carrée non vide"</span><span class="tok-operator">)</span>
+    E<span class="tok-operator">,</span> pivots<span class="tok-operator">,</span> echanges <span class="tok-operator">=</span> <span class="tok-function">pivot_de_gauss</span><span class="tok-operator">(</span>A<span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>pivots<span class="tok-operator">)</span> <span class="tok-operator">!=</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>A<span class="tok-operator">)</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">return</span> <span class="tok-number">0.0</span>
+    <span class="tok-keyword">return</span> <span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">)</span><span class="tok-operator">**</span>echanges <span class="tok-operator">*</span> np<span class="tok-operator">.</span>prod<span class="tok-operator">(</span>np<span class="tok-operator">.</span>diag<span class="tok-operator">(</span>E<span class="tok-operator">)</span><span class="tok-operator">)</span>
 
-A = np.array([[1, 2, 3, -4], [5, -7, 9, 11],
-              [0, 0, 0, 2], [0, -1, 0, 3]])
-E, pivots, echanges = pivot_de_gauss(A)
-print("Forme échelonnée :\n", E, "\nPivots :", pivots)
-print("Déterminant :", determinant(A), "| NumPy :", np.linalg.det(A))</code></pre>
+A <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">4</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">5</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">7</span><span class="tok-operator">,</span> <span class="tok-number">9</span><span class="tok-operator">,</span> <span class="tok-number">11</span><span class="tok-operator">]</span><span class="tok-operator">,</span>
+              <span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+E<span class="tok-operator">,</span> pivots<span class="tok-operator">,</span> echanges <span class="tok-operator">=</span> <span class="tok-function">pivot_de_gauss</span><span class="tok-operator">(</span>A<span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Forme échelonnée :\n"</span><span class="tok-operator">,</span> E<span class="tok-operator">,</span> <span class="tok-string">"\nPivots :"</span><span class="tok-operator">,</span> pivots<span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Déterminant :"</span><span class="tok-operator">,</span> <span class="tok-function">determinant</span><span class="tok-operator">(</span>A<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-string">"| NumPy :"</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>det<span class="tok-operator">(</span>A<span class="tok-operator">)</span><span class="tok-operator">)</span></code></pre>
       </div></details>
     </section>
 
@@ -106,48 +106,48 @@ print("Déterminant :", determinant(A), "| NumPy :", np.linalg.det(A))</code></p
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Construire une matrice circulante de deux manières et une matrice de Vandermonde, puis comparer son déterminant à la formule produit.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>La matrice circulante décale chaque ligne d'un rang vers la droite. Pour <code>V[i,j] = x[i]**j</code>, <code>det(V) = ∏(x[j] − x[i])</code> sur les couples i &lt; j.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-def circulante_produit(L):
-    L = np.asarray(L)
-    n = len(L)
-    if n == 0:
-        raise ValueError("La liste doit être non vide")
-    J = np.eye(n, k=1)
-    J[-1, 0] = 1
-    C = np.zeros((n, n))
-    puissance = np.eye(n)
-    for valeur in L:
-        C += valeur * puissance
-        puissance = puissance @ J
-    return C
+<span class="tok-keyword">def</span> <span class="tok-function">circulante_produit</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    L <span class="tok-operator">=</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>L<span class="tok-operator">)</span>
+    n <span class="tok-operator">=</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> n <span class="tok-operator">==</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"La liste doit être non vide"</span><span class="tok-operator">)</span>
+    J <span class="tok-operator">=</span> np<span class="tok-operator">.</span>eye<span class="tok-operator">(</span>n<span class="tok-operator">,</span> k<span class="tok-operator">=</span><span class="tok-number">1</span><span class="tok-operator">)</span>
+    J<span class="tok-operator">[</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span> <span class="tok-operator">=</span> <span class="tok-number">1</span>
+    C <span class="tok-operator">=</span> np<span class="tok-operator">.</span>zeros<span class="tok-operator">(</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> n<span class="tok-operator">)</span><span class="tok-operator">)</span>
+    puissance <span class="tok-operator">=</span> np<span class="tok-operator">.</span>eye<span class="tok-operator">(</span>n<span class="tok-operator">)</span>
+    <span class="tok-keyword">for</span> valeur <span class="tok-keyword">in</span> L<span class="tok-operator">:</span>
+        C <span class="tok-operator">+=</span> valeur <span class="tok-operator">*</span> puissance
+        puissance <span class="tok-operator">=</span> puissance <span class="tok-operator">@</span> J
+    <span class="tok-keyword">return</span> C
 
-def circulante_decalage(L):
-    ligne = list(L)
-    if not ligne:
-        raise ValueError("La liste doit être non vide")
-    lignes = []
-    for _ in ligne:
-        lignes.append(ligne.copy())
-        ligne = ligne[-1:] + ligne[:-1]
-    return np.array(lignes)
+<span class="tok-keyword">def</span> <span class="tok-function">circulante_decalage</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    ligne <span class="tok-operator">=</span> <span class="tok-builtin">list</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> <span class="tok-keyword">not</span> ligne<span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"La liste doit être non vide"</span><span class="tok-operator">)</span>
+    lignes <span class="tok-operator">=</span> <span class="tok-operator">[</span><span class="tok-operator">]</span>
+    <span class="tok-keyword">for</span> _ <span class="tok-keyword">in</span> ligne<span class="tok-operator">:</span>
+        lignes<span class="tok-operator">.</span>append<span class="tok-operator">(</span>ligne<span class="tok-operator">.</span>copy<span class="tok-operator">(</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+        ligne <span class="tok-operator">=</span> ligne<span class="tok-operator">[</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">:</span><span class="tok-operator">]</span> <span class="tok-operator">+</span> ligne<span class="tok-operator">[</span><span class="tok-operator">:</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">]</span>
+    <span class="tok-keyword">return</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span>lignes<span class="tok-operator">)</span>
 
-def vandermonde(L):
-    x = np.asarray(L)
-    return np.vander(x, N=len(x), increasing=True)
+<span class="tok-keyword">def</span> <span class="tok-function">vandermonde</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>L<span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> np<span class="tok-operator">.</span>vander<span class="tok-operator">(</span>x<span class="tok-operator">,</span> N<span class="tok-operator">=</span><span class="tok-builtin">len</span><span class="tok-operator">(</span>x<span class="tok-operator">)</span><span class="tok-operator">,</span> increasing<span class="tok-operator">=</span><span class="tok-keyword">True</span><span class="tok-operator">)</span>
 
-def determinant_vandermonde(L):
-    produit = 1
-    for i in range(len(L)):
-        for j in range(i + 1, len(L)):
-            produit *= L[j] - L[i]
-    return produit
+<span class="tok-keyword">def</span> <span class="tok-function">determinant_vandermonde</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    produit <span class="tok-operator">=</span> <span class="tok-number">1</span>
+    <span class="tok-keyword">for</span> i <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-builtin">len</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">for</span> j <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span>i <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+            produit <span class="tok-operator">*=</span> L<span class="tok-operator">[</span>j<span class="tok-operator">]</span> <span class="tok-operator">-</span> L<span class="tok-operator">[</span>i<span class="tok-operator">]</span>
+    <span class="tok-keyword">return</span> produit
 
-L = [-1, 1, 2, 4]
-print(circulante_produit(L))
-assert np.allclose(circulante_produit(L), circulante_decalage(L))
-print(vandermonde(L))
-print(determinant_vandermonde(L), np.linalg.det(vandermonde(L)))</code></pre>
+L <span class="tok-operator">=</span> <span class="tok-operator">[</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">4</span><span class="tok-operator">]</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">circulante_produit</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span><span class="tok-operator">)</span>
+<span class="tok-keyword">assert</span> np<span class="tok-operator">.</span>allclose<span class="tok-operator">(</span><span class="tok-function">circulante_produit</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-function">circulante_decalage</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">vandermonde</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">determinant_vandermonde</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>det<span class="tok-operator">(</span><span class="tok-function">vandermonde</span><span class="tok-operator">(</span>L<span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">)</span></code></pre>
       </div></details>
     </section>
 
@@ -156,35 +156,35 @@ print(determinant_vandermonde(L), np.linalg.det(vandermonde(L)))</code></pre>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Tracer x², cos(x), sin(x), sin(x)+sin(2x) et une somme de N sinus.</p></div>
       <figure class="plot"><img src="images/tp3-fonctions.png" alt="Quatre graphiques : parabole, cosinus, comparaison de deux sinus et somme de dix sinus."><figcaption>Fonctions et sommes de sinus de l'exercice 3.</figcaption></figure>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
-        <pre><code>import numpy as np
-import matplotlib.pyplot as plt
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+<span class="tok-keyword">import</span> matplotlib<span class="tok-operator">.</span>pyplot <span class="tok-keyword">as</span> plt
 
-def plot_sinus(ax, N, A):
-    x = np.linspace(-A, A, 1001)
-    y = np.zeros_like(x)
-    for j in range(1, N + 1):
-        y += np.sin(j*x)
-    ax.plot(x, y)
-    ax.set_title(f"Somme de {N} sinus")
+<span class="tok-keyword">def</span> <span class="tok-function">plot_sinus</span><span class="tok-operator">(</span>ax<span class="tok-operator">,</span> N<span class="tok-operator">,</span> A<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span><span class="tok-operator">-</span>A<span class="tok-operator">,</span> A<span class="tok-operator">,</span> <span class="tok-number">1001</span><span class="tok-operator">)</span>
+    y <span class="tok-operator">=</span> np<span class="tok-operator">.</span>zeros_like<span class="tok-operator">(</span>x<span class="tok-operator">)</span>
+    <span class="tok-keyword">for</span> j <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">,</span> N <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+        y <span class="tok-operator">+=</span> np<span class="tok-operator">.</span>sin<span class="tok-operator">(</span>j<span class="tok-operator">*</span>x<span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>x<span class="tok-operator">,</span> y<span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>set_title<span class="tok-operator">(</span>f"Somme de <span class="tok-operator">{</span>N<span class="tok-operator">}</span> sinus"<span class="tok-operator">)</span>
 
-fig, axes = plt.subplots(2, 2, figsize=(10, 7))
-x = np.linspace(-2, 2, 1001)
-axes[0, 0].plot(x, x**2, color="red", linestyle="dashdot")
-axes[0, 0].set_title("Fonction carrée")
-x = np.linspace(0, 2*np.pi, 1001)
-axes[0, 1].plot(x, np.cos(x), color="green")
-axes[0, 1].set_title("cos(x)")
-x = np.linspace(-5, 5, 1001)
-axes[1, 0].plot(x, np.sin(x), label="sin(x)")
-axes[1, 0].plot(x, np.sin(x) + np.sin(2*x), label="sin(x) + sin(2x)")
-axes[1, 0].set_title("Superposition")
-axes[1, 0].legend()
-plot_sinus(axes[1, 1], 10, 5)
-for ax in axes.flat:
-    ax.set(xlabel="x", ylabel="y")
-    ax.grid(True)
-fig.tight_layout()
-plt.show()</code></pre>
+fig<span class="tok-operator">,</span> axes <span class="tok-operator">=</span> plt<span class="tok-operator">.</span>subplots<span class="tok-operator">(</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> figsize<span class="tok-operator">=</span><span class="tok-operator">(</span><span class="tok-number">10</span><span class="tok-operator">,</span> <span class="tok-number">7</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">1001</span><span class="tok-operator">)</span>
+axes<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">.</span>plot<span class="tok-operator">(</span>x<span class="tok-operator">,</span> x<span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"red"</span><span class="tok-operator">,</span> linestyle<span class="tok-operator">=</span><span class="tok-string">"dashdot"</span><span class="tok-operator">)</span>
+axes<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">.</span>set_title<span class="tok-operator">(</span><span class="tok-string">"Fonction carrée"</span><span class="tok-operator">)</span>
+x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">*</span>np<span class="tok-operator">.</span>pi<span class="tok-operator">,</span> <span class="tok-number">1001</span><span class="tok-operator">)</span>
+axes<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">.</span>plot<span class="tok-operator">(</span>x<span class="tok-operator">,</span> np<span class="tok-operator">.</span>cos<span class="tok-operator">(</span>x<span class="tok-operator">)</span><span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"green"</span><span class="tok-operator">)</span>
+axes<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">.</span>set_title<span class="tok-operator">(</span><span class="tok-string">"cos(x)"</span><span class="tok-operator">)</span>
+x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">5</span><span class="tok-operator">,</span> <span class="tok-number">5</span><span class="tok-operator">,</span> <span class="tok-number">1001</span><span class="tok-operator">)</span>
+axes<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">.</span>plot<span class="tok-operator">(</span>x<span class="tok-operator">,</span> np<span class="tok-operator">.</span>sin<span class="tok-operator">(</span>x<span class="tok-operator">)</span><span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"sin(x)"</span><span class="tok-operator">)</span>
+axes<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">.</span>plot<span class="tok-operator">(</span>x<span class="tok-operator">,</span> np<span class="tok-operator">.</span>sin<span class="tok-operator">(</span>x<span class="tok-operator">)</span> <span class="tok-operator">+</span> np<span class="tok-operator">.</span>sin<span class="tok-operator">(</span><span class="tok-number">2</span><span class="tok-operator">*</span>x<span class="tok-operator">)</span><span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"sin(x) + sin(2x)"</span><span class="tok-operator">)</span>
+axes<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">.</span>set_title<span class="tok-operator">(</span><span class="tok-string">"Superposition"</span><span class="tok-operator">)</span>
+axes<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">.</span>legend<span class="tok-operator">(</span><span class="tok-operator">)</span>
+<span class="tok-function">plot_sinus</span><span class="tok-operator">(</span>axes<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-number">10</span><span class="tok-operator">,</span> <span class="tok-number">5</span><span class="tok-operator">)</span>
+<span class="tok-keyword">for</span> ax <span class="tok-keyword">in</span> axes<span class="tok-operator">.</span>flat<span class="tok-operator">:</span>
+    ax<span class="tok-operator">.</span><span class="tok-builtin">set</span><span class="tok-operator">(</span>xlabel<span class="tok-operator">=</span><span class="tok-string">"x"</span><span class="tok-operator">,</span> ylabel<span class="tok-operator">=</span><span class="tok-string">"y"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>grid<span class="tok-operator">(</span><span class="tok-keyword">True</span><span class="tok-operator">)</span>
+fig<span class="tok-operator">.</span>tight_layout<span class="tok-operator">(</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>show<span class="tok-operator">(</span><span class="tok-operator">)</span></code></pre>
       </div></details>
     </section>
 
@@ -194,25 +194,25 @@ plt.show()</code></pre>
       <figure class="plot"><img src="images/tp3-lemniscates.png" alt="Trois lemniscates emboîtées pour a égal à 0,2, 1 et 3."><figcaption>Lemniscates pour a = 0,2, 1 et 3 ; les deux axes ont la même échelle.</figcaption></figure>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Multiplier a par un facteur multiplie les coordonnées par ce facteur ; a = 0 donne l'origine. Remplacer a par −a donne la même courbe, parcourue autrement.</p>
-        <pre><code>import numpy as np
-import matplotlib.pyplot as plt
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+<span class="tok-keyword">import</span> matplotlib<span class="tok-operator">.</span>pyplot <span class="tok-keyword">as</span> plt
 
-def plot_lemniscates(valeurs):
-    t = np.linspace(0, 2*np.pi, 1001)
-    fig, ax = plt.subplots(figsize=(8, 4))
-    for a in valeurs:
-        x = a*np.sqrt(2)*np.cos(t)/(1 + np.sin(t)**2)
-        y = x*np.sin(t)
-        ax.plot(x, y, label=f"a = {a}")
-    ax.set(xlabel="x", ylabel="y", title="Lemniscates de Bernoulli")
-    ax.set_aspect("equal", adjustable="box")
-    ax.grid(True)
-    ax.legend()
-    fig.tight_layout()
-    return fig, ax
+<span class="tok-keyword">def</span> <span class="tok-function">plot_lemniscates</span><span class="tok-operator">(</span>valeurs<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    t <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">*</span>np<span class="tok-operator">.</span>pi<span class="tok-operator">,</span> <span class="tok-number">1001</span><span class="tok-operator">)</span>
+    fig<span class="tok-operator">,</span> ax <span class="tok-operator">=</span> plt<span class="tok-operator">.</span>subplots<span class="tok-operator">(</span>figsize<span class="tok-operator">=</span><span class="tok-operator">(</span><span class="tok-number">8</span><span class="tok-operator">,</span> <span class="tok-number">4</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">for</span> a <span class="tok-keyword">in</span> valeurs<span class="tok-operator">:</span>
+        x <span class="tok-operator">=</span> a<span class="tok-operator">*</span>np<span class="tok-operator">.</span>sqrt<span class="tok-operator">(</span><span class="tok-number">2</span><span class="tok-operator">)</span><span class="tok-operator">*</span>np<span class="tok-operator">.</span>cos<span class="tok-operator">(</span>t<span class="tok-operator">)</span><span class="tok-operator">/</span><span class="tok-operator">(</span><span class="tok-number">1</span> <span class="tok-operator">+</span> np<span class="tok-operator">.</span>sin<span class="tok-operator">(</span>t<span class="tok-operator">)</span><span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">)</span>
+        y <span class="tok-operator">=</span> x<span class="tok-operator">*</span>np<span class="tok-operator">.</span>sin<span class="tok-operator">(</span>t<span class="tok-operator">)</span>
+        ax<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>x<span class="tok-operator">,</span> y<span class="tok-operator">,</span> label<span class="tok-operator">=</span>f"a = <span class="tok-operator">{</span>a<span class="tok-operator">}</span>"<span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span><span class="tok-builtin">set</span><span class="tok-operator">(</span>xlabel<span class="tok-operator">=</span><span class="tok-string">"x"</span><span class="tok-operator">,</span> ylabel<span class="tok-operator">=</span><span class="tok-string">"y"</span><span class="tok-operator">,</span> title<span class="tok-operator">=</span><span class="tok-string">"Lemniscates de Bernoulli"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>set_aspect<span class="tok-operator">(</span><span class="tok-string">"equal"</span><span class="tok-operator">,</span> adjustable<span class="tok-operator">=</span><span class="tok-string">"box"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>grid<span class="tok-operator">(</span><span class="tok-keyword">True</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>legend<span class="tok-operator">(</span><span class="tok-operator">)</span>
+    fig<span class="tok-operator">.</span>tight_layout<span class="tok-operator">(</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> fig<span class="tok-operator">,</span> ax
 
-fig, ax = plot_lemniscates([0.2, 1, 3])
-plt.show()</code></pre>
+fig<span class="tok-operator">,</span> ax <span class="tok-operator">=</span> <span class="tok-function">plot_lemniscates</span><span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">0.2</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>show<span class="tok-operator">(</span><span class="tok-operator">)</span></code></pre>
       </div></details>
     </section>
 
@@ -222,60 +222,60 @@ plt.show()</code></pre>
       <figure class="plot"><img src="images/tp3-reflexion.png" alt="Rayons verticaux incidents et rayons réfléchis par la parabole y égale x carré passant par son foyer."><figcaption>Rayons verticaux : les rayons réfléchis passent par le foyer (0 ; 1/4).</figcaption></figure>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Au point <code>(x, x²)</code>, la normale unitaire est proportionnelle à <code>(−2x, 1)</code>. Pour une direction incidente unitaire v, la direction réfléchie est <code>v − 2(v·n)n</code>. Les segments sont limités à la prochaine intersection éventuelle avec la parabole.</p>
-        <pre><code>import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.animation import FuncAnimation
-from matplotlib.lines import Line2D
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+<span class="tok-keyword">import</span> matplotlib<span class="tok-operator">.</span>pyplot <span class="tok-keyword">as</span> plt
+<span class="tok-keyword">from</span> matplotlib<span class="tok-operator">.</span>animation <span class="tok-keyword">import</span> FuncAnimation
+<span class="tok-keyword">from</span> matplotlib<span class="tok-operator">.</span>lines <span class="tok-keyword">import</span> Line2D
 
-def longueur_avant_intersection(x, direction, longueur):
-    dx, dy = direction
-    if abs(dx) &lt; 1e-12:
-        return longueur
-    return min(longueur, max(0, (dy - 2*x*dx)/dx**2))
+<span class="tok-keyword">def</span> <span class="tok-function">longueur_avant_intersection</span><span class="tok-operator">(</span>x<span class="tok-operator">,</span> direction<span class="tok-operator">,</span> longueur<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    dx<span class="tok-operator">,</span> dy <span class="tok-operator">=</span> direction
+    <span class="tok-keyword">if</span> <span class="tok-builtin">abs</span><span class="tok-operator">(</span>dx<span class="tok-operator">)</span> <span class="tok-operator">&lt;</span> <span class="tok-number">1e-12</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">return</span> longueur
+    <span class="tok-keyword">return</span> <span class="tok-builtin">min</span><span class="tok-operator">(</span>longueur<span class="tok-operator">,</span> <span class="tok-builtin">max</span><span class="tok-operator">(</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-operator">(</span>dy <span class="tok-operator">-</span> <span class="tok-number">2</span><span class="tok-operator">*</span>x<span class="tok-operator">*</span>dx<span class="tok-operator">)</span><span class="tok-operator">/</span>dx<span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
 
-def dessiner(ax, angle=0, N=13):
-    ax.clear()
-    courbe = np.linspace(-2, 2, 500)
-    ax.plot(courbe, courbe**2, color="navy", label="y = x²")
-    v = np.array([np.sin(angle), -np.cos(angle)])
-    for x in np.linspace(-1.5, 1.5, N):
-        point = np.array([x, x*x])
-        normale = np.array([-2*x, 1.0])
-        normale /= np.linalg.norm(normale)
-        if v @ normale >= 0:
-            continue
-        reflet = v - 2*(v @ normale)*normale
-        entree = point - longueur_avant_intersection(x, -v, 1.2)*v
-        sortie = point + longueur_avant_intersection(x, reflet, 4)*reflet
-        ax.plot([entree[0], point[0]], [entree[1], point[1]],
-                color="green", alpha=0.5)
-        ax.plot([point[0], sortie[0]], [point[1], sortie[1]],
-                color="crimson", alpha=0.5)
-        for debut, fin, couleur in ((entree, point, "green"), (point, sortie, "crimson")):
-            ax.annotate("", xy=debut + 0.6*(fin - debut),
-                        xytext=debut + 0.4*(fin - debut),
-                        arrowprops=dict(arrowstyle="->", color=couleur, alpha=0.7))
-    ax.scatter([0], [0.25], color="black", s=20, label="Foyer")
-    ax.set(xlim=(-2, 2), ylim=(-0.5, 4), xlabel="x", ylabel="y",
-           title=f"Rayons réfléchis, angle = {np.degrees(angle):.0f}°")
-    ax.set_aspect("equal", adjustable="box")
-    ax.grid(True)
-    ax.legend(handles=[Line2D([], [], color="navy", label="y = x²"),
-                       Line2D([], [], color="green", label="Incident"),
-                       Line2D([], [], color="crimson", label="Réfléchi"),
-                       Line2D([], [], color="black", marker="o", linestyle="", label="Foyer")])
+<span class="tok-keyword">def</span> <span class="tok-function">dessiner</span><span class="tok-operator">(</span>ax<span class="tok-operator">,</span> angle<span class="tok-operator">=</span><span class="tok-number">0</span><span class="tok-operator">,</span> N<span class="tok-operator">=</span><span class="tok-number">13</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    ax<span class="tok-operator">.</span>clear<span class="tok-operator">(</span><span class="tok-operator">)</span>
+    courbe <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">500</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>courbe<span class="tok-operator">,</span> courbe<span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"navy"</span><span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"y = x²"</span><span class="tok-operator">)</span>
+    v <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span>np<span class="tok-operator">.</span>sin<span class="tok-operator">(</span>angle<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-operator">-</span>np<span class="tok-operator">.</span>cos<span class="tok-operator">(</span>angle<span class="tok-operator">)</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">for</span> x <span class="tok-keyword">in</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1.5</span><span class="tok-operator">,</span> <span class="tok-number">1.5</span><span class="tok-operator">,</span> N<span class="tok-operator">)</span><span class="tok-operator">:</span>
+        point <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span>x<span class="tok-operator">,</span> x<span class="tok-operator">*</span>x<span class="tok-operator">]</span><span class="tok-operator">)</span>
+        normale <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">-</span><span class="tok-number">2</span><span class="tok-operator">*</span>x<span class="tok-operator">,</span> <span class="tok-number">1.0</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+        normale <span class="tok-operator">/=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>norm<span class="tok-operator">(</span>normale<span class="tok-operator">)</span>
+        <span class="tok-keyword">if</span> v <span class="tok-operator">@</span> normale <span class="tok-operator">&gt;=</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+            <span class="tok-keyword">continue</span>
+        reflet <span class="tok-operator">=</span> v <span class="tok-operator">-</span> <span class="tok-number">2</span><span class="tok-operator">*</span><span class="tok-operator">(</span>v <span class="tok-operator">@</span> normale<span class="tok-operator">)</span><span class="tok-operator">*</span>normale
+        entree <span class="tok-operator">=</span> point <span class="tok-operator">-</span> <span class="tok-function">longueur_avant_intersection</span><span class="tok-operator">(</span>x<span class="tok-operator">,</span> <span class="tok-operator">-</span>v<span class="tok-operator">,</span> <span class="tok-number">1.2</span><span class="tok-operator">)</span><span class="tok-operator">*</span>v
+        sortie <span class="tok-operator">=</span> point <span class="tok-operator">+</span> <span class="tok-function">longueur_avant_intersection</span><span class="tok-operator">(</span>x<span class="tok-operator">,</span> reflet<span class="tok-operator">,</span> <span class="tok-number">4</span><span class="tok-operator">)</span><span class="tok-operator">*</span>reflet
+        ax<span class="tok-operator">.</span>plot<span class="tok-operator">(</span><span class="tok-operator">[</span>entree<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">,</span> point<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span>entree<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span> point<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">,</span>
+                color<span class="tok-operator">=</span><span class="tok-string">"green"</span><span class="tok-operator">,</span> alpha<span class="tok-operator">=</span><span class="tok-number">0.5</span><span class="tok-operator">)</span>
+        ax<span class="tok-operator">.</span>plot<span class="tok-operator">(</span><span class="tok-operator">[</span>point<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">,</span> sortie<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span>point<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span> sortie<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">,</span>
+                color<span class="tok-operator">=</span><span class="tok-string">"crimson"</span><span class="tok-operator">,</span> alpha<span class="tok-operator">=</span><span class="tok-number">0.5</span><span class="tok-operator">)</span>
+        <span class="tok-keyword">for</span> debut<span class="tok-operator">,</span> fin<span class="tok-operator">,</span> couleur <span class="tok-keyword">in</span> <span class="tok-operator">(</span><span class="tok-operator">(</span>entree<span class="tok-operator">,</span> point<span class="tok-operator">,</span> <span class="tok-string">"green"</span><span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-operator">(</span>point<span class="tok-operator">,</span> sortie<span class="tok-operator">,</span> <span class="tok-string">"crimson"</span><span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+            ax<span class="tok-operator">.</span>annotate<span class="tok-operator">(</span><span class="tok-string">""</span><span class="tok-operator">,</span> xy<span class="tok-operator">=</span>debut <span class="tok-operator">+</span> <span class="tok-number">0.6</span><span class="tok-operator">*</span><span class="tok-operator">(</span>fin <span class="tok-operator">-</span> debut<span class="tok-operator">)</span><span class="tok-operator">,</span>
+                        xytext<span class="tok-operator">=</span>debut <span class="tok-operator">+</span> <span class="tok-number">0.4</span><span class="tok-operator">*</span><span class="tok-operator">(</span>fin <span class="tok-operator">-</span> debut<span class="tok-operator">)</span><span class="tok-operator">,</span>
+                        arrowprops<span class="tok-operator">=</span><span class="tok-builtin">dict</span><span class="tok-operator">(</span>arrowstyle<span class="tok-operator">=</span><span class="tok-string">"-&gt;"</span><span class="tok-operator">,</span> color<span class="tok-operator">=</span>couleur<span class="tok-operator">,</span> alpha<span class="tok-operator">=</span><span class="tok-number">0.7</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>scatter<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">0.25</span><span class="tok-operator">]</span><span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"black"</span><span class="tok-operator">,</span> s<span class="tok-operator">=</span><span class="tok-number">20</span><span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"Foyer"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span><span class="tok-builtin">set</span><span class="tok-operator">(</span>xlim<span class="tok-operator">=</span><span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">)</span><span class="tok-operator">,</span> ylim<span class="tok-operator">=</span><span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">0.5</span><span class="tok-operator">,</span> <span class="tok-number">4</span><span class="tok-operator">)</span><span class="tok-operator">,</span> xlabel<span class="tok-operator">=</span><span class="tok-string">"x"</span><span class="tok-operator">,</span> ylabel<span class="tok-operator">=</span><span class="tok-string">"y"</span><span class="tok-operator">,</span>
+           title<span class="tok-operator">=</span>f"Rayons réfléchis, angle = <span class="tok-operator">{</span>np<span class="tok-operator">.</span>degrees<span class="tok-operator">(</span>angle<span class="tok-operator">)</span><span class="tok-operator">:</span>.0f<span class="tok-operator">}</span>°"<span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>set_aspect<span class="tok-operator">(</span><span class="tok-string">"equal"</span><span class="tok-operator">,</span> adjustable<span class="tok-operator">=</span><span class="tok-string">"box"</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>grid<span class="tok-operator">(</span><span class="tok-keyword">True</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>legend<span class="tok-operator">(</span>handles<span class="tok-operator">=</span><span class="tok-operator">[</span>Line2D<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-operator">]</span><span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"navy"</span><span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"y = x²"</span><span class="tok-operator">)</span><span class="tok-operator">,</span>
+                       Line2D<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-operator">]</span><span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"green"</span><span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"Incident"</span><span class="tok-operator">)</span><span class="tok-operator">,</span>
+                       Line2D<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-operator">]</span><span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"crimson"</span><span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"Réfléchi"</span><span class="tok-operator">)</span><span class="tok-operator">,</span>
+                       Line2D<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-operator">]</span><span class="tok-operator">,</span> color<span class="tok-operator">=</span><span class="tok-string">"black"</span><span class="tok-operator">,</span> marker<span class="tok-operator">=</span><span class="tok-string">"o"</span><span class="tok-operator">,</span> linestyle<span class="tok-operator">=</span><span class="tok-string">""</span><span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"Foyer"</span><span class="tok-operator">)</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
 
-fig, ax = plt.subplots(figsize=(6, 6))
-dessiner(ax)
-fig.tight_layout()
+fig<span class="tok-operator">,</span> ax <span class="tok-operator">=</span> plt<span class="tok-operator">.</span>subplots<span class="tok-operator">(</span>figsize<span class="tok-operator">=</span><span class="tok-operator">(</span><span class="tok-number">6</span><span class="tok-operator">,</span> <span class="tok-number">6</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+<span class="tok-function">dessiner</span><span class="tok-operator">(</span>ax<span class="tok-operator">)</span>
+fig<span class="tok-operator">.</span>tight_layout<span class="tok-operator">(</span><span class="tok-operator">)</span>
 
-# Pour animer dans une fenêtre interactive, remplacer False par True.
-animer = False
-if animer:
-    angles = np.linspace(-np.pi/3, np.pi/3, 100)
-    animation = FuncAnimation(fig, lambda i: dessiner(ax, angles[i]),
-                              frames=len(angles), interval=50)
-plt.show()</code></pre>
+<span class="tok-comment"># Pour animer dans une fenêtre interactive, remplacer False par True.</span>
+animer <span class="tok-operator">=</span> <span class="tok-keyword">False</span>
+<span class="tok-keyword">if</span> animer<span class="tok-operator">:</span>
+    angles <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span><span class="tok-operator">-</span>np<span class="tok-operator">.</span>pi<span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>pi<span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-number">100</span><span class="tok-operator">)</span>
+    animation <span class="tok-operator">=</span> FuncAnimation<span class="tok-operator">(</span>fig<span class="tok-operator">,</span> <span class="tok-keyword">lambda</span> i<span class="tok-operator">:</span> <span class="tok-function">dessiner</span><span class="tok-operator">(</span>ax<span class="tok-operator">,</span> angles<span class="tok-operator">[</span>i<span class="tok-operator">]</span><span class="tok-operator">)</span><span class="tok-operator">,</span>
+                              frames<span class="tok-operator">=</span><span class="tok-builtin">len</span><span class="tok-operator">(</span>angles<span class="tok-operator">)</span><span class="tok-operator">,</span> interval<span class="tok-operator">=</span><span class="tok-number">50</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>show<span class="tok-operator">(</span><span class="tok-operator">)</span></code></pre>
       </div></details>
     </section>
 
@@ -285,37 +285,37 @@ plt.show()</code></pre>
       <figure class="plot"><img src="images/tp3-images.png" alt="Image synthétique et ses versions recadrée, négatives, rouge, verte, bleue et en niveaux de gris."><figcaption>Illustration avec une image synthétique : aucune image extérieure n'est nécessaire.</figcaption></figure>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Ici les composantes sont des flottants entre 0 et 1 : le négatif est <code>1 − composante</code>. Pour une image entière sur 8 bits, la valeur maximale est 255 ; l'échelle dépend du format de lecture.</p>
-        <pre><code>import numpy as np
-import matplotlib.pyplot as plt
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+<span class="tok-keyword">import</span> matplotlib<span class="tok-operator">.</span>pyplot <span class="tok-keyword">as</span> plt
 
-y, x = np.mgrid[0:200, 0:300]
-image = np.stack((x/299, y/199, (x+y)/498), axis=-1)
-recadrage = image[40:160, 70:230]
-negatif = 1 - image
-canaux, negatifs_partiels = [], []
-for canal in range(3):
-    copie = np.zeros_like(image)
-    copie[:, :, canal] = image[:, :, canal]
-    canaux.append(copie)
-    copie = image.copy()
-    copie[:, :, canal] = 1 - copie[:, :, canal]
-    negatifs_partiels.append(copie)
-gris = 0.2126*image[:, :, 0] + 0.7152*image[:, :, 1] + 0.0722*image[:, :, 2]
+y<span class="tok-operator">,</span> x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>mgrid<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">:</span><span class="tok-number">200</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">:</span><span class="tok-number">300</span><span class="tok-operator">]</span>
+image <span class="tok-operator">=</span> np<span class="tok-operator">.</span>stack<span class="tok-operator">(</span><span class="tok-operator">(</span>x<span class="tok-operator">/</span><span class="tok-number">299</span><span class="tok-operator">,</span> y<span class="tok-operator">/</span><span class="tok-number">199</span><span class="tok-operator">,</span> <span class="tok-operator">(</span>x<span class="tok-operator">+</span>y<span class="tok-operator">)</span><span class="tok-operator">/</span><span class="tok-number">498</span><span class="tok-operator">)</span><span class="tok-operator">,</span> axis<span class="tok-operator">=</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">)</span>
+recadrage <span class="tok-operator">=</span> image<span class="tok-operator">[</span><span class="tok-number">40</span><span class="tok-operator">:</span><span class="tok-number">160</span><span class="tok-operator">,</span> <span class="tok-number">70</span><span class="tok-operator">:</span><span class="tok-number">230</span><span class="tok-operator">]</span>
+negatif <span class="tok-operator">=</span> <span class="tok-number">1</span> <span class="tok-operator">-</span> image
+canaux<span class="tok-operator">,</span> negatifs_partiels <span class="tok-operator">=</span> <span class="tok-operator">[</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-operator">]</span>
+<span class="tok-keyword">for</span> canal <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">3</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    copie <span class="tok-operator">=</span> np<span class="tok-operator">.</span>zeros_like<span class="tok-operator">(</span>image<span class="tok-operator">)</span>
+    copie<span class="tok-operator">[</span><span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-operator">:</span><span class="tok-operator">,</span> canal<span class="tok-operator">]</span> <span class="tok-operator">=</span> image<span class="tok-operator">[</span><span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-operator">:</span><span class="tok-operator">,</span> canal<span class="tok-operator">]</span>
+    canaux<span class="tok-operator">.</span>append<span class="tok-operator">(</span>copie<span class="tok-operator">)</span>
+    copie <span class="tok-operator">=</span> image<span class="tok-operator">.</span>copy<span class="tok-operator">(</span><span class="tok-operator">)</span>
+    copie<span class="tok-operator">[</span><span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-operator">:</span><span class="tok-operator">,</span> canal<span class="tok-operator">]</span> <span class="tok-operator">=</span> <span class="tok-number">1</span> <span class="tok-operator">-</span> copie<span class="tok-operator">[</span><span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-operator">:</span><span class="tok-operator">,</span> canal<span class="tok-operator">]</span>
+    negatifs_partiels<span class="tok-operator">.</span>append<span class="tok-operator">(</span>copie<span class="tok-operator">)</span>
+gris <span class="tok-operator">=</span> <span class="tok-number">0.2126</span><span class="tok-operator">*</span>image<span class="tok-operator">[</span><span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span> <span class="tok-operator">+</span> <span class="tok-number">0.7152</span><span class="tok-operator">*</span>image<span class="tok-operator">[</span><span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span> <span class="tok-operator">+</span> <span class="tok-number">0.0722</span><span class="tok-operator">*</span>image<span class="tok-operator">[</span><span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">]</span>
 
-fig, axes = plt.subplots(3, 4, figsize=(12, 9))
-figures = [(image, "Original"), (recadrage, "Recadrage"),
-           (negatif, "Négatif RVB"), (gris, "Niveaux de gris"),
-           (negatifs_partiels[0], "Négatif rouge"), (negatifs_partiels[1], "Négatif vert"),
-           (negatifs_partiels[2], "Négatif bleu"),
-           (canaux[0], "Rouge"), (canaux[1], "Vert"), (canaux[2], "Bleu")]
-for ax, (img, titre) in zip(axes.flat, figures):
-    ax.imshow(img, cmap="gray", vmin=0, vmax=1)
-    ax.set_title(titre)
-    ax.axis("off")
-for ax in axes.flat[len(figures):]:
-    ax.axis("off")
-fig.tight_layout()
-plt.show()</code></pre>
+fig<span class="tok-operator">,</span> axes <span class="tok-operator">=</span> plt<span class="tok-operator">.</span>subplots<span class="tok-operator">(</span><span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-number">4</span><span class="tok-operator">,</span> figsize<span class="tok-operator">=</span><span class="tok-operator">(</span><span class="tok-number">12</span><span class="tok-operator">,</span> <span class="tok-number">9</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+figures <span class="tok-operator">=</span> <span class="tok-operator">[</span><span class="tok-operator">(</span>image<span class="tok-operator">,</span> <span class="tok-string">"Original"</span><span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-operator">(</span>recadrage<span class="tok-operator">,</span> <span class="tok-string">"Recadrage"</span><span class="tok-operator">)</span><span class="tok-operator">,</span>
+           <span class="tok-operator">(</span>negatif<span class="tok-operator">,</span> <span class="tok-string">"Négatif RVB"</span><span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-operator">(</span>gris<span class="tok-operator">,</span> <span class="tok-string">"Niveaux de gris"</span><span class="tok-operator">)</span><span class="tok-operator">,</span>
+           <span class="tok-operator">(</span>negatifs_partiels<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-string">"Négatif rouge"</span><span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-operator">(</span>negatifs_partiels<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-string">"Négatif vert"</span><span class="tok-operator">)</span><span class="tok-operator">,</span>
+           <span class="tok-operator">(</span>negatifs_partiels<span class="tok-operator">[</span><span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-string">"Négatif bleu"</span><span class="tok-operator">)</span><span class="tok-operator">,</span>
+           <span class="tok-operator">(</span>canaux<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-string">"Rouge"</span><span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-operator">(</span>canaux<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-string">"Vert"</span><span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-operator">(</span>canaux<span class="tok-operator">[</span><span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-string">"Bleu"</span><span class="tok-operator">)</span><span class="tok-operator">]</span>
+<span class="tok-keyword">for</span> ax<span class="tok-operator">,</span> <span class="tok-operator">(</span>img<span class="tok-operator">,</span> titre<span class="tok-operator">)</span> <span class="tok-keyword">in</span> <span class="tok-builtin">zip</span><span class="tok-operator">(</span>axes<span class="tok-operator">.</span>flat<span class="tok-operator">,</span> figures<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    ax<span class="tok-operator">.</span>imshow<span class="tok-operator">(</span>img<span class="tok-operator">,</span> cmap<span class="tok-operator">=</span><span class="tok-string">"gray"</span><span class="tok-operator">,</span> vmin<span class="tok-operator">=</span><span class="tok-number">0</span><span class="tok-operator">,</span> vmax<span class="tok-operator">=</span><span class="tok-number">1</span><span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>set_title<span class="tok-operator">(</span>titre<span class="tok-operator">)</span>
+    ax<span class="tok-operator">.</span>axis<span class="tok-operator">(</span><span class="tok-string">"off"</span><span class="tok-operator">)</span>
+<span class="tok-keyword">for</span> ax <span class="tok-keyword">in</span> axes<span class="tok-operator">.</span>flat<span class="tok-operator">[</span><span class="tok-builtin">len</span><span class="tok-operator">(</span>figures<span class="tok-operator">)</span><span class="tok-operator">:</span><span class="tok-operator">]</span><span class="tok-operator">:</span>
+    ax<span class="tok-operator">.</span>axis<span class="tok-operator">(</span><span class="tok-string">"off"</span><span class="tok-operator">)</span>
+fig<span class="tok-operator">.</span>tight_layout<span class="tok-operator">(</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>show<span class="tok-operator">(</span><span class="tok-operator">)</span></code></pre>
       </div></details>
     </section>
 
@@ -324,36 +324,36 @@ plt.show()</code></pre>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Calculer les déterminants 2 × 2 et 3 × 3, puis développer récursivement en dimension n.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Le développement de Laplace est pédagogique mais très coûteux lorsque la dimension augmente. Pour les grandes matrices, privilégier <code>np.linalg.det</code>.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-def det2d(M):
-    M = np.asarray(M)
-    if M.shape != (2, 2):
-        raise ValueError("M doit être 2 × 2")
-    return M[0, 0]*M[1, 1] - M[0, 1]*M[1, 0]
+<span class="tok-keyword">def</span> <span class="tok-function">det2d</span><span class="tok-operator">(</span>M<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    M <span class="tok-operator">=</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>M<span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> M<span class="tok-operator">.</span>shape <span class="tok-operator">!=</span> <span class="tok-operator">(</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"M doit être 2 × 2"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> M<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">*</span>M<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span> <span class="tok-operator">-</span> M<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">*</span>M<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span>
 
-def det3d(M):
-    M = np.asarray(M)
-    if M.shape != (3, 3):
-        raise ValueError("M doit être 3 × 3")
-    return (M[0, 0]*det2d(M[1:, 1:])
-            - M[0, 1]*det2d(M[1:, ::2])
-            + M[0, 2]*det2d(M[1:, :2]))
+<span class="tok-keyword">def</span> <span class="tok-function">det3d</span><span class="tok-operator">(</span>M<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    M <span class="tok-operator">=</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>M<span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> M<span class="tok-operator">.</span>shape <span class="tok-operator">!=</span> <span class="tok-operator">(</span><span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"M doit être 3 × 3"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> <span class="tok-operator">(</span>M<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">*</span><span class="tok-function">det2d</span><span class="tok-operator">(</span>M<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">:</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+            <span class="tok-operator">-</span> M<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">*</span><span class="tok-function">det2d</span><span class="tok-operator">(</span>M<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-operator">:</span><span class="tok-operator">:</span><span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+            <span class="tok-operator">+</span> M<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">*</span><span class="tok-function">det2d</span><span class="tok-operator">(</span>M<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-operator">:</span><span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
 
-def detNd(M):
-    M = np.asarray(M)
-    if M.ndim != 2 or M.shape[0] != M.shape[1]:
-        raise ValueError("M doit être carrée")
-    n = M.shape[0]
-    if n == 0:
-        return 1
-    if n == 1:
-        return M[0, 0]
-    return sum((-1)**i * M[i, 0] * detNd(np.delete(M, i, axis=0)[:, 1:])
-               for i in range(n))
+<span class="tok-keyword">def</span> <span class="tok-function">detNd</span><span class="tok-operator">(</span>M<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    M <span class="tok-operator">=</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>M<span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> M<span class="tok-operator">.</span>ndim <span class="tok-operator">!=</span> <span class="tok-number">2</span> <span class="tok-keyword">or</span> M<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span> <span class="tok-operator">!=</span> M<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"M doit être carrée"</span><span class="tok-operator">)</span>
+    n <span class="tok-operator">=</span> M<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span>
+    <span class="tok-keyword">if</span> n <span class="tok-operator">==</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">return</span> <span class="tok-number">1</span>
+    <span class="tok-keyword">if</span> n <span class="tok-operator">==</span> <span class="tok-number">1</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">return</span> M<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span>
+    <span class="tok-keyword">return</span> <span class="tok-builtin">sum</span><span class="tok-operator">(</span><span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">)</span><span class="tok-operator">**</span>i <span class="tok-operator">*</span> M<span class="tok-operator">[</span>i<span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span> <span class="tok-operator">*</span> <span class="tok-function">detNd</span><span class="tok-operator">(</span>np<span class="tok-operator">.</span>delete<span class="tok-operator">(</span>M<span class="tok-operator">,</span> i<span class="tok-operator">,</span> axis<span class="tok-operator">=</span><span class="tok-number">0</span><span class="tok-operator">)</span><span class="tok-operator">[</span><span class="tok-operator">:</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">:</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+               <span class="tok-keyword">for</span> i <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span>n<span class="tok-operator">)</span><span class="tok-operator">)</span>
 
-M = np.array([[2, 3, -1], [0, 1, 2], [4, -1, -2]])
-print(det3d(M), detNd(M), np.linalg.det(M))</code></pre>
+M <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">4</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">det3d</span><span class="tok-operator">(</span>M<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-function">detNd</span><span class="tok-operator">(</span>M<span class="tok-operator">)</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>det<span class="tok-operator">(</span>M<span class="tok-operator">)</span><span class="tok-operator">)</span></code></pre>
       </div></details>
     </section>
 
@@ -362,22 +362,22 @@ print(det3d(M), detNd(M), np.linalg.det(M))</code></pre>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Calculer des valeurs et vecteurs propres, puis résoudre un système linéaire.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Les colonnes de P sont des vecteurs propres. On vérifie <code>AP = PD</code> ; la diagonalisation n'est possible que si les vecteurs propres forment une base. Pour le système, <code>solve</code> évite de former l'inverse.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-A = np.array([[1, 2, 3], [0, 5, 6], [1, -1, 3]])
-valeurs, P = np.linalg.eig(A)
-D = np.diag(valeurs)
-print("Valeurs propres :", valeurs)
-print("AP ≈ PD :", np.allclose(A @ P, P @ D))
-if np.linalg.matrix_rank(P) == len(A):
-    print("A ≈ PDP⁻¹ :", np.allclose(A, P @ D @ np.linalg.inv(P)))
-else:
-    print("Les vecteurs propres calculés ne forment pas une base.")
+A <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">5</span><span class="tok-operator">,</span> <span class="tok-number">6</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+valeurs<span class="tok-operator">,</span> P <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>eig<span class="tok-operator">(</span>A<span class="tok-operator">)</span>
+D <span class="tok-operator">=</span> np<span class="tok-operator">.</span>diag<span class="tok-operator">(</span>valeurs<span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Valeurs propres :"</span><span class="tok-operator">,</span> valeurs<span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"AP ≈ PD :"</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>allclose<span class="tok-operator">(</span>A <span class="tok-operator">@</span> P<span class="tok-operator">,</span> P <span class="tok-operator">@</span> D<span class="tok-operator">)</span><span class="tok-operator">)</span>
+<span class="tok-keyword">if</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>matrix_rank<span class="tok-operator">(</span>P<span class="tok-operator">)</span> <span class="tok-operator">==</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>A<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"A ≈ PDP⁻¹ :"</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>allclose<span class="tok-operator">(</span>A<span class="tok-operator">,</span> P <span class="tok-operator">@</span> D <span class="tok-operator">@</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>inv<span class="tok-operator">(</span>P<span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+<span class="tok-keyword">else</span><span class="tok-operator">:</span>
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Les vecteurs propres calculés ne forment pas une base."</span><span class="tok-operator">)</span>
 
-M = np.array([[1, -1, 2], [-1, 2, 3], [0, -1, 1]])
-b = np.array([3, -7, 1])
-x = np.linalg.solve(M, b)
-print("Solution :", x, "| résidu :", M @ x - b)</code></pre>
+M <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+b <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">7</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>solve<span class="tok-operator">(</span>M<span class="tok-operator">,</span> b<span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Solution :"</span><span class="tok-operator">,</span> x<span class="tok-operator">,</span> <span class="tok-string">"| résidu :"</span><span class="tok-operator">,</span> M <span class="tok-operator">@</span> x <span class="tok-operator">-</span> b<span class="tok-operator">)</span></code></pre>
       </div></details>
     </section>
 
@@ -386,13 +386,13 @@ print("Solution :", x, "| résidu :", M @ x - b)</code></pre>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Calculer le rang de deux matrices rectangulaires.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Le rang est la dimension de l'espace engendré par les colonnes ; NumPy le calcule numériquement à partir des valeurs singulières et d'un seuil.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-M = np.array([[1, -1, 2, 1, 2], [-1, 2, 3, -4, 1], [0, -1, 1, 0, 0]])
-N = np.array([[1, 2, 3, 16, 0, 17], [-2, -1, -3, -14, 0, -16],
-              [-1, -2, -3, -16, 0, -17]])
-print("Rang de M :", np.linalg.matrix_rank(M))
-print("Rang de N :", np.linalg.matrix_rank(N))</code></pre>
+M <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">4</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+N <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-number">16</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">17</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-operator">-</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">14</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">16</span><span class="tok-operator">]</span><span class="tok-operator">,</span>
+              <span class="tok-operator">[</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">16</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">17</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Rang de M :"</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>matrix_rank<span class="tok-operator">(</span>M<span class="tok-operator">)</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Rang de N :"</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>matrix_rank<span class="tok-operator">(</span>N<span class="tok-operator">)</span><span class="tok-operator">)</span></code></pre>
       </div></details>
     </section>
 
@@ -401,34 +401,34 @@ print("Rang de N :", np.linalg.matrix_rank(N))</code></pre>
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Calculer une puissance matricielle par itération et vérifier Cayley-Hamilton pour des matrices 2 × 2 et 3 × 3.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Si χ<sub>A</sub>(t) = det(A − tI), le théorème affirme que χ<sub>A</sub>(A) = 0. <code>np.poly</code> fournit les coefficients de det(tI − A) dans l'ordre décroissant ; on adapte donc leur signe.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-def puissMat(M, n):
-    M = np.asarray(M)
-    if M.ndim != 2 or M.shape[0] != M.shape[1]:
-        raise ValueError("M doit être carrée")
-    if not isinstance(n, (int, np.integer)) or n &lt; 0:
-        raise ValueError("n doit être un entier naturel")
-    P = np.eye(M.shape[0], dtype=M.dtype)
-    for _ in range(n):
-        P = M @ P
-    return P
+<span class="tok-keyword">def</span> <span class="tok-function">puissMat</span><span class="tok-operator">(</span>M<span class="tok-operator">,</span> n<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    M <span class="tok-operator">=</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>M<span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> M<span class="tok-operator">.</span>ndim <span class="tok-operator">!=</span> <span class="tok-number">2</span> <span class="tok-keyword">or</span> M<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span> <span class="tok-operator">!=</span> M<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"M doit être carrée"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> <span class="tok-keyword">not</span> <span class="tok-builtin">isinstance</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> <span class="tok-operator">(</span><span class="tok-builtin">int</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>integer<span class="tok-operator">)</span><span class="tok-operator">)</span> <span class="tok-keyword">or</span> n <span class="tok-operator">&lt;</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"n doit être un entier naturel"</span><span class="tok-operator">)</span>
+    P <span class="tok-operator">=</span> np<span class="tok-operator">.</span>eye<span class="tok-operator">(</span>M<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">,</span> dtype<span class="tok-operator">=</span>M<span class="tok-operator">.</span>dtype<span class="tok-operator">)</span>
+    <span class="tok-keyword">for</span> _ <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span>n<span class="tok-operator">)</span><span class="tok-operator">:</span>
+        P <span class="tok-operator">=</span> M <span class="tok-operator">@</span> P
+    <span class="tok-keyword">return</span> P
 
-def cayley(A):
-    A = np.asarray(A, dtype=float)
-    if A.ndim != 2 or A.shape[0] != A.shape[1] or not A.size:
-        raise ValueError("A doit être une matrice carrée non vide")
-    coeff = (-1)**len(A) * np.poly(A)
-    resultat = np.zeros_like(A)
-    for c in coeff:
-        resultat = resultat @ A + c*np.eye(len(A))
-    return coeff, resultat
+<span class="tok-keyword">def</span> <span class="tok-function">cayley</span><span class="tok-operator">(</span>A<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    A <span class="tok-operator">=</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>A<span class="tok-operator">,</span> dtype<span class="tok-operator">=</span><span class="tok-builtin">float</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> A<span class="tok-operator">.</span>ndim <span class="tok-operator">!=</span> <span class="tok-number">2</span> <span class="tok-keyword">or</span> A<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span> <span class="tok-operator">!=</span> A<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span> <span class="tok-keyword">or</span> <span class="tok-keyword">not</span> A<span class="tok-operator">.</span>size<span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"A doit être une matrice carrée non vide"</span><span class="tok-operator">)</span>
+    coeff <span class="tok-operator">=</span> <span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">)</span><span class="tok-operator">**</span><span class="tok-builtin">len</span><span class="tok-operator">(</span>A<span class="tok-operator">)</span> <span class="tok-operator">*</span> np<span class="tok-operator">.</span>poly<span class="tok-operator">(</span>A<span class="tok-operator">)</span>
+    resultat <span class="tok-operator">=</span> np<span class="tok-operator">.</span>zeros_like<span class="tok-operator">(</span>A<span class="tok-operator">)</span>
+    <span class="tok-keyword">for</span> c <span class="tok-keyword">in</span> coeff<span class="tok-operator">:</span>
+        resultat <span class="tok-operator">=</span> resultat <span class="tok-operator">@</span> A <span class="tok-operator">+</span> c<span class="tok-operator">*</span>np<span class="tok-operator">.</span>eye<span class="tok-operator">(</span><span class="tok-builtin">len</span><span class="tok-operator">(</span>A<span class="tok-operator">)</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> coeff<span class="tok-operator">,</span> resultat
 
-for A in (np.array([[2, -3], [1, -1]]),
-          np.array([[1, 2, 3], [1, 2, 0], [0, 1, 3]])):
-    print("M² =\n", puissMat(A, 2))
-    coeff, valeur = cayley(A)
-    print("Coefficients :", coeff, "| χ(A) ≈ 0 :", np.allclose(valeur, 0))</code></pre>
+<span class="tok-keyword">for</span> A <span class="tok-keyword">in</span> <span class="tok-operator">(</span>np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">3</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span><span class="tok-operator">,</span>
+          np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"M² =\n"</span><span class="tok-operator">,</span> <span class="tok-function">puissMat</span><span class="tok-operator">(</span>A<span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">)</span><span class="tok-operator">)</span>
+    coeff<span class="tok-operator">,</span> valeur <span class="tok-operator">=</span> <span class="tok-function">cayley</span><span class="tok-operator">(</span>A<span class="tok-operator">)</span>
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Coefficients :"</span><span class="tok-operator">,</span> coeff<span class="tok-operator">,</span> <span class="tok-string">"| χ(A) ≈ 0 :"</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>allclose<span class="tok-operator">(</span>valeur<span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">)</span><span class="tok-operator">)</span></code></pre>
       </div></details>
     </section>
 
@@ -437,34 +437,34 @@ for A in (np.array([[2, -3], [1, -1]]),
       <div class="statement"><h3>Objectif déduit du corrigé</h3><p>Évaluer det(A − λI), retrouver ses coefficients par interpolation et évaluer ce polynôme en une matrice.</p></div>
       <details class="solution-details"><summary>Afficher la solution</summary><div class="solution-body">
         <p>Le coefficient de λ<sup>d</sup> est (−1)<sup>d</sup>. Les d autres coefficients sont obtenus avec une matrice de Vandermonde et <code>solve</code>. Cette interpolation peut être très mal conditionnée : les résultats sont numériques et ne constituent pas une preuve du théorème.</p>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-def evalP(A, points):
-    A = np.asarray(A, dtype=float)
-    if A.ndim != 2 or A.shape[0] != A.shape[1] or not A.size:
-        raise ValueError("A doit être une matrice carrée non vide")
-    return np.array([np.linalg.det(A - t*np.eye(len(A))) for t in points])
+<span class="tok-keyword">def</span> <span class="tok-function">evalP</span><span class="tok-operator">(</span>A<span class="tok-operator">,</span> points<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    A <span class="tok-operator">=</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>A<span class="tok-operator">,</span> dtype<span class="tok-operator">=</span><span class="tok-builtin">float</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> A<span class="tok-operator">.</span>ndim <span class="tok-operator">!=</span> <span class="tok-number">2</span> <span class="tok-keyword">or</span> A<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span> <span class="tok-operator">!=</span> A<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span> <span class="tok-keyword">or</span> <span class="tok-keyword">not</span> A<span class="tok-operator">.</span>size<span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"A doit être une matrice carrée non vide"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span>np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>det<span class="tok-operator">(</span>A <span class="tok-operator">-</span> t<span class="tok-operator">*</span>np<span class="tok-operator">.</span>eye<span class="tok-operator">(</span><span class="tok-builtin">len</span><span class="tok-operator">(</span>A<span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">)</span> <span class="tok-keyword">for</span> t <span class="tok-keyword">in</span> points<span class="tok-operator">]</span><span class="tok-operator">)</span>
 
-def cayleydimd(A, M):
-    A, M = np.asarray(A, dtype=float), np.asarray(M, dtype=float)
-    if A.ndim != 2 or A.shape[0] != A.shape[1] or not A.size or M.shape != A.shape:
-        raise ValueError("A et M doivent être carrées et de même dimension")
-    d = len(A)
-    points = np.linspace(-1, 1, d) if d > 1 else np.array([0.0])
-    V = np.vander(points, N=d, increasing=True)
-    condition = np.linalg.cond(V)
-    reste = evalP(A, points) - (-1)**d * points**d
-    coeff = np.append(np.linalg.solve(V, reste), (-1)**d)
-    resultat = np.zeros_like(M)
-    for c in coeff[::-1]:
-        resultat = resultat @ M + c*np.eye(d)
-    return resultat, coeff, condition
+<span class="tok-keyword">def</span> <span class="tok-function">cayleydimd</span><span class="tok-operator">(</span>A<span class="tok-operator">,</span> M<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    A<span class="tok-operator">,</span> M <span class="tok-operator">=</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>A<span class="tok-operator">,</span> dtype<span class="tok-operator">=</span><span class="tok-builtin">float</span><span class="tok-operator">)</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>asarray<span class="tok-operator">(</span>M<span class="tok-operator">,</span> dtype<span class="tok-operator">=</span><span class="tok-builtin">float</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">if</span> A<span class="tok-operator">.</span>ndim <span class="tok-operator">!=</span> <span class="tok-number">2</span> <span class="tok-keyword">or</span> A<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span> <span class="tok-operator">!=</span> A<span class="tok-operator">.</span>shape<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">]</span> <span class="tok-keyword">or</span> <span class="tok-keyword">not</span> A<span class="tok-operator">.</span>size <span class="tok-keyword">or</span> M<span class="tok-operator">.</span>shape <span class="tok-operator">!=</span> A<span class="tok-operator">.</span>shape<span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"A et M doivent être carrées et de même dimension"</span><span class="tok-operator">)</span>
+    d <span class="tok-operator">=</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>A<span class="tok-operator">)</span>
+    points <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> d<span class="tok-operator">)</span> <span class="tok-keyword">if</span> d <span class="tok-operator">&gt;</span> <span class="tok-number">1</span> <span class="tok-keyword">else</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">0.0</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+    V <span class="tok-operator">=</span> np<span class="tok-operator">.</span>vander<span class="tok-operator">(</span>points<span class="tok-operator">,</span> N<span class="tok-operator">=</span>d<span class="tok-operator">,</span> increasing<span class="tok-operator">=</span><span class="tok-keyword">True</span><span class="tok-operator">)</span>
+    condition <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>cond<span class="tok-operator">(</span>V<span class="tok-operator">)</span>
+    reste <span class="tok-operator">=</span> <span class="tok-function">evalP</span><span class="tok-operator">(</span>A<span class="tok-operator">,</span> points<span class="tok-operator">)</span> <span class="tok-operator">-</span> <span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">)</span><span class="tok-operator">**</span>d <span class="tok-operator">*</span> points<span class="tok-operator">**</span>d
+    coeff <span class="tok-operator">=</span> np<span class="tok-operator">.</span>append<span class="tok-operator">(</span>np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>solve<span class="tok-operator">(</span>V<span class="tok-operator">,</span> reste<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">)</span><span class="tok-operator">**</span>d<span class="tok-operator">)</span>
+    resultat <span class="tok-operator">=</span> np<span class="tok-operator">.</span>zeros_like<span class="tok-operator">(</span>M<span class="tok-operator">)</span>
+    <span class="tok-keyword">for</span> c <span class="tok-keyword">in</span> coeff<span class="tok-operator">[</span><span class="tok-operator">:</span><span class="tok-operator">:</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">:</span>
+        resultat <span class="tok-operator">=</span> resultat <span class="tok-operator">@</span> M <span class="tok-operator">+</span> c<span class="tok-operator">*</span>np<span class="tok-operator">.</span>eye<span class="tok-operator">(</span>d<span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> resultat<span class="tok-operator">,</span> coeff<span class="tok-operator">,</span> condition
 
-A = np.ones((3, 3)) + 2*np.eye(3)
-valeur, coefficients, condition = cayleydimd(A, A)
-print("Coefficients croissants :", coefficients)
-print("Conditionnement :", condition)
-print("χ(A) ≈ 0 :", np.allclose(valeur, 0, atol=1e-8))</code></pre>
+A <span class="tok-operator">=</span> np<span class="tok-operator">.</span>ones<span class="tok-operator">(</span><span class="tok-operator">(</span><span class="tok-number">3</span><span class="tok-operator">,</span> <span class="tok-number">3</span><span class="tok-operator">)</span><span class="tok-operator">)</span> <span class="tok-operator">+</span> <span class="tok-number">2</span><span class="tok-operator">*</span>np<span class="tok-operator">.</span>eye<span class="tok-operator">(</span><span class="tok-number">3</span><span class="tok-operator">)</span>
+valeur<span class="tok-operator">,</span> coefficients<span class="tok-operator">,</span> condition <span class="tok-operator">=</span> <span class="tok-function">cayleydimd</span><span class="tok-operator">(</span>A<span class="tok-operator">,</span> A<span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Coefficients croissants :"</span><span class="tok-operator">,</span> coefficients<span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Conditionnement :"</span><span class="tok-operator">,</span> condition<span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"χ(A) ≈ 0 :"</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>allclose<span class="tok-operator">(</span>valeur<span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">,</span> atol<span class="tok-operator">=</span><span class="tok-number">1e-8</span><span class="tok-operator">)</span><span class="tok-operator">)</span></code></pre>
       </div></details>
     </section>
   </main>

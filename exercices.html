@@ -117,12 +117,12 @@
       <h2>Calculer une moyenne</h2>
       <p>Écrivez une fonction <code>moyenne(valeurs)</code> qui reçoit une liste de nombres et renvoie leur moyenne. Testez-la avec <code>[12, 15, 18]</code>, puis essayez une liste différente.</p>
       <details><summary>Afficher une correction possible</summary>
-        <pre><code>def moyenne(valeurs):
-    if len(valeurs) == 0:
-        raise ValueError("La liste ne doit pas être vide")
-    return sum(valeurs) / len(valeurs)
+        <pre><code><span class="tok-keyword">def</span> <span class="tok-function">moyenne</span><span class="tok-operator">(</span>valeurs<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">if</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>valeurs<span class="tok-operator">)</span> <span class="tok-operator">==</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">raise</span> <span class="tok-builtin">ValueError</span><span class="tok-operator">(</span><span class="tok-string">"La liste ne doit pas être vide"</span><span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> <span class="tok-builtin">sum</span><span class="tok-operator">(</span>valeurs<span class="tok-operator">)</span> <span class="tok-operator">/</span> <span class="tok-builtin">len</span><span class="tok-operator">(</span>valeurs<span class="tok-operator">)</span>
 
-print(moyenne([12, 15, 18]))  # 15.0</code></pre>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">moyenne</span><span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">12</span><span class="tok-operator">,</span> <span class="tok-number">15</span><span class="tok-operator">,</span> <span class="tok-number">18</span><span class="tok-operator">]</span><span class="tok-operator">)</span><span class="tok-operator">)</span>  <span class="tok-comment"># 15.0</span></code></pre>
         <p>Le test sur la liste vide évite une division par zéro. D'autres solutions sont possibles si elles traitent aussi ce cas clairement.</p>
       </details>
     </section>
@@ -132,14 +132,14 @@ print(moyenne([12, 15, 18]))  # 15.0</code></pre>
       <h2>Calculer un PGCD</h2>
       <p>Écrivez <code>pgcd(a, b)</code> pour deux entiers, même négatifs. Testez 84 et 30, puis 12 et 0.</p>
       <details><summary>Afficher une correction possible</summary>
-        <pre><code>def pgcd(a, b):
-    a, b = abs(a), abs(b)
-    while b != 0:
-        a, b = b, a % b
-    return a
+        <pre><code><span class="tok-keyword">def</span> <span class="tok-function">pgcd</span><span class="tok-operator">(</span>a<span class="tok-operator">,</span> b<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    a<span class="tok-operator">,</span> b <span class="tok-operator">=</span> <span class="tok-builtin">abs</span><span class="tok-operator">(</span>a<span class="tok-operator">)</span><span class="tok-operator">,</span> <span class="tok-builtin">abs</span><span class="tok-operator">(</span>b<span class="tok-operator">)</span>
+    <span class="tok-keyword">while</span> b <span class="tok-operator">!=</span> <span class="tok-number">0</span><span class="tok-operator">:</span>
+        a<span class="tok-operator">,</span> b <span class="tok-operator">=</span> b<span class="tok-operator">,</span> a <span class="tok-operator">%</span> b
+    <span class="tok-keyword">return</span> a
 
-print(pgcd(84, 30))  # 6
-print(pgcd(12, 0))   # 12</code></pre>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">pgcd</span><span class="tok-operator">(</span><span class="tok-number">84</span><span class="tok-operator">,</span> <span class="tok-number">30</span><span class="tok-operator">)</span><span class="tok-operator">)</span>  <span class="tok-comment"># 6</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">pgcd</span><span class="tok-operator">(</span><span class="tok-number">12</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">)</span><span class="tok-operator">)</span>   <span class="tok-comment"># 12</span></code></pre>
         <p>Le dernier reste non nul est le PGCD. Par convention, cette fonction renvoie 0 si les deux entiers sont nuls.</p>
       </details>
       <a class="text-link" href="cours-debutant.html#euclide">Revoir le cours →</a>
@@ -150,17 +150,17 @@ print(pgcd(12, 0))   # 12</code></pre>
       <h2>Lister les nombres premiers</h2>
       <p>Écrivez une fonction qui renvoie les nombres premiers inférieurs ou égaux à n. Vérifiez le résultat pour n = 10 et pour n = 1.</p>
       <details><summary>Afficher une correction possible</summary>
-        <pre><code>from math import isqrt
+        <pre><code><span class="tok-keyword">from</span> math <span class="tok-keyword">import</span> isqrt
 
-def premiers_jusqua(n):
-    resultat = []
-    for valeur in range(2, n + 1):
-        if all(valeur % d != 0 for d in range(2, isqrt(valeur) + 1)):
-            resultat.append(valeur)
-    return resultat
+<span class="tok-keyword">def</span> <span class="tok-function">premiers_jusqua</span><span class="tok-operator">(</span>n<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    resultat <span class="tok-operator">=</span> <span class="tok-operator">[</span><span class="tok-operator">]</span>
+    <span class="tok-keyword">for</span> valeur <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">2</span><span class="tok-operator">,</span> n <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+        <span class="tok-keyword">if</span> <span class="tok-builtin">all</span><span class="tok-operator">(</span>valeur <span class="tok-operator">%</span> d <span class="tok-operator">!=</span> <span class="tok-number">0</span> <span class="tok-keyword">for</span> d <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">2</span><span class="tok-operator">,</span> isqrt<span class="tok-operator">(</span>valeur<span class="tok-operator">)</span> <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+            resultat<span class="tok-operator">.</span>append<span class="tok-operator">(</span>valeur<span class="tok-operator">)</span>
+    <span class="tok-keyword">return</span> resultat
 
-print(premiers_jusqua(10))  # [2, 3, 5, 7]
-print(premiers_jusqua(1))   # []</code></pre>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">premiers_jusqua</span><span class="tok-operator">(</span><span class="tok-number">10</span><span class="tok-operator">)</span><span class="tok-operator">)</span>  <span class="tok-comment"># [2, 3, 5, 7]</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-function">premiers_jusqua</span><span class="tok-operator">(</span><span class="tok-number">1</span><span class="tok-operator">)</span><span class="tok-operator">)</span>   <span class="tok-comment"># []</span></code></pre>
         <p>La liste est vide pour n &lt; 2 ; l'absence de diviseur jusqu'à √n suffit à reconnaître un nombre premier.</p>
       </details>
       <a class="text-link" href="solutions-tp2.html#exercice-8">Voir le corrigé associé →</a>
@@ -171,13 +171,13 @@ print(premiers_jusqua(1))   # []</code></pre>
       <h2>Résoudre et vérifier un système</h2>
       <p>Avec NumPy, résolvez 3x − y = 7 et 2x + y = 3. Vérifiez la solution en recalculant Ax. Que se passe-t-il si les deux équations sont proportionnelles ?</p>
       <details><summary>Afficher une correction possible</summary>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-A = np.array([[3.0, -1.0], [2.0, 1.0]])
-b = np.array([7.0, 3.0])
-solution = np.linalg.solve(A, b)
-print(solution)                 # [ 2. -1.]
-print(np.allclose(A @ solution, b))  # True</code></pre>
+A <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-number">3.0</span><span class="tok-operator">,</span> <span class="tok-operator">-</span><span class="tok-number">1.0</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">2.0</span><span class="tok-operator">,</span> <span class="tok-number">1.0</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+b <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-number">7.0</span><span class="tok-operator">,</span> <span class="tok-number">3.0</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+solution <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>solve<span class="tok-operator">(</span>A<span class="tok-operator">,</span> b<span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span>solution<span class="tok-operator">)</span>                 <span class="tok-comment"># [ 2. -1.]</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span>np<span class="tok-operator">.</span>allclose<span class="tok-operator">(</span>A <span class="tok-operator">@</span> solution<span class="tok-operator">,</span> b<span class="tok-operator">)</span><span class="tok-operator">)</span>  <span class="tok-comment"># True</span></code></pre>
         <p><code>allclose</code> compare avec une tolérance adaptée aux arrondis flottants. Si les équations sont proportionnelles, la matrice est singulière et <code>solve</code> lève <code>LinAlgError</code> : il n'y a pas de solution unique.</p>
       </details>
       <a class="text-link" href="cours-intermediaire.html#matrices">Revoir le cours →</a>
@@ -188,17 +188,17 @@ print(np.allclose(A @ solution, b))  # True</code></pre>
       <h2>Comparer deux fonctions</h2>
       <p>Tracez x et x² sur [−1, 2], avec une légende et une grille. Quels sont les points d'intersection ?</p>
       <details><summary>Afficher une correction possible</summary>
-        <pre><code>import numpy as np
-import matplotlib.pyplot as plt
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+<span class="tok-keyword">import</span> matplotlib<span class="tok-operator">.</span>pyplot <span class="tok-keyword">as</span> plt
 
-x = np.linspace(-1, 2, 501)
-fig, ax = plt.subplots()
-ax.plot(x, x, label="x")
-ax.plot(x, x**2, label="x²")
-ax.set(xlabel="x", ylabel="y")
-ax.legend()
-ax.grid(True)
-plt.show()</code></pre>
+x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> <span class="tok-number">501</span><span class="tok-operator">)</span>
+fig<span class="tok-operator">,</span> ax <span class="tok-operator">=</span> plt<span class="tok-operator">.</span>subplots<span class="tok-operator">(</span><span class="tok-operator">)</span>
+ax<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>x<span class="tok-operator">,</span> x<span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"x"</span><span class="tok-operator">)</span>
+ax<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>x<span class="tok-operator">,</span> x<span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">,</span> label<span class="tok-operator">=</span><span class="tok-string">"x²"</span><span class="tok-operator">)</span>
+ax<span class="tok-operator">.</span><span class="tok-builtin">set</span><span class="tok-operator">(</span>xlabel<span class="tok-operator">=</span><span class="tok-string">"x"</span><span class="tok-operator">,</span> ylabel<span class="tok-operator">=</span><span class="tok-string">"y"</span><span class="tok-operator">)</span>
+ax<span class="tok-operator">.</span>legend<span class="tok-operator">(</span><span class="tok-operator">)</span>
+ax<span class="tok-operator">.</span>grid<span class="tok-operator">(</span><span class="tok-keyword">True</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>show<span class="tok-operator">(</span><span class="tok-operator">)</span></code></pre>
         <p>Résoudre x² = x donne x(x−1) = 0 : les courbes se rencontrent en (0, 0) et (1, 1).</p>
       </details>
       <a class="text-link" href="solutions-tp3.html#tp3-4">Voir d'autres tracés →</a>
@@ -209,20 +209,20 @@ plt.show()</code></pre>
       <h2>Comparer des estimations pour le cœur</h2>
       <p>Dans [−1, 1] × [−1, 2], un point appartient au cœur si <code>x² + (y − ∛(x²))² ≤ 1</code>. Répétez cinq estimations de son aire avec 1 000 tirs, puis cinq avec 100 000 tirs. Comparez les écarts à π.</p>
       <details><summary>Afficher une correction possible</summary>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-rng = np.random.default_rng(2026)
+rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-number">2026</span><span class="tok-operator">)</span>
 
-def estimer_aire(n):
-    x = rng.uniform(-1, 1, n)
-    y = rng.uniform(-1, 2, n)
-    touche = x**2 + (y - np.cbrt(x**2))**2 &lt;= 1
-    return 6 * np.mean(touche)
+<span class="tok-keyword">def</span> <span class="tok-function">estimer_aire</span><span class="tok-operator">(</span>n<span class="tok-operator">)</span><span class="tok-operator">:</span>
+    x <span class="tok-operator">=</span> rng<span class="tok-operator">.</span>uniform<span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">,</span> n<span class="tok-operator">)</span>
+    y <span class="tok-operator">=</span> rng<span class="tok-operator">.</span>uniform<span class="tok-operator">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">2</span><span class="tok-operator">,</span> n<span class="tok-operator">)</span>
+    touche <span class="tok-operator">=</span> x<span class="tok-operator">**</span><span class="tok-number">2</span> <span class="tok-operator">+</span> <span class="tok-operator">(</span>y <span class="tok-operator">-</span> np<span class="tok-operator">.</span>cbrt<span class="tok-operator">(</span>x<span class="tok-operator">**</span><span class="tok-number">2</span><span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">**</span><span class="tok-number">2</span> <span class="tok-operator">&lt;=</span> <span class="tok-number">1</span>
+    <span class="tok-keyword">return</span> <span class="tok-number">6</span> <span class="tok-operator">*</span> np<span class="tok-operator">.</span>mean<span class="tok-operator">(</span>touche<span class="tok-operator">)</span>
 
-for n in (1000, 100_000):
-    estimations = np.array([estimer_aire(n) for _ in range(5)])
-    print(n, "estimations :", estimations)
-    print("Écart absolu moyen à π :", np.mean(np.abs(estimations - np.pi)))</code></pre>
+<span class="tok-keyword">for</span> n <span class="tok-keyword">in</span> <span class="tok-operator">(</span><span class="tok-number">1000</span><span class="tok-operator">,</span> <span class="tok-number">100_000</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    estimations <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-function">estimer_aire</span><span class="tok-operator">(</span>n<span class="tok-operator">)</span> <span class="tok-keyword">for</span> _ <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">5</span><span class="tok-operator">)</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> <span class="tok-string">"estimations :"</span><span class="tok-operator">,</span> estimations<span class="tok-operator">)</span>
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Écart absolu moyen à π :"</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>mean<span class="tok-operator">(</span>np<span class="tok-operator">.</span><span class="tok-builtin">abs</span><span class="tok-operator">(</span>estimations <span class="tok-operator">-</span> np<span class="tok-operator">.</span>pi<span class="tok-operator">)</span><span class="tok-operator">)</span><span class="tok-operator">)</span></code></pre>
         <p>La cible reste un cœur. Multiplier la proportion de touches par l'aire 6 du rectangle donne une estimation. Plus de tirs réduisent généralement les fluctuations, mais cette comparaison sur cinq essais ne garantit pas un meilleur résultat à chaque fois.</p>
       </details>
       <a class="text-link" href="solutions-exercices-cc.html#exercice-1">Voir le corrigé complet et le graphique →</a>
@@ -233,11 +233,11 @@ for n in (1000, 100_000):
       <h2>Inverser une image</h2>
       <p>Un pixel RVB a les composantes <code>[0.2, 0.5, 0.8]</code>, toutes comprises entre 0 et 1. Calculez son négatif puis appliquez la même opération à un tableau d'image.</p>
       <details><summary>Afficher une correction possible</summary>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-image = np.array([[[0.2, 0.5, 0.8], [1.0, 0.0, 0.5]]])
-negatif = 1 - image
-print(negatif[0, 0])  # [0.8 0.5 0.2]</code></pre>
+image <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-operator">[</span><span class="tok-number">0.2</span><span class="tok-operator">,</span> <span class="tok-number">0.5</span><span class="tok-operator">,</span> <span class="tok-number">0.8</span><span class="tok-operator">]</span><span class="tok-operator">,</span> <span class="tok-operator">[</span><span class="tok-number">1.0</span><span class="tok-operator">,</span> <span class="tok-number">0.0</span><span class="tok-operator">,</span> <span class="tok-number">0.5</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+negatif <span class="tok-operator">=</span> <span class="tok-number">1</span> <span class="tok-operator">-</span> image
+<span class="tok-builtin">print</span><span class="tok-operator">(</span>negatif<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> <span class="tok-number">0</span><span class="tok-operator">]</span><span class="tok-operator">)</span>  <span class="tok-comment"># [0.8 0.5 0.2]</span></code></pre>
         <p>Chaque composante est soustraite de 1. Pour une image composée d'entiers sur 8 bits, la valeur maximale est 255.</p>
       </details>
       <a class="text-link" href="solutions-tp3.html#tp3-7">Voir les transformations d'image →</a>
@@ -248,13 +248,13 @@ print(negatif[0, 0])  # [0.8 0.5 0.2]</code></pre>
       <h2>Approcher une aire avec des trapèzes</h2>
       <p>Approchez l'intégrale de sin(x) sur [0, π] avec 10 puis 100 trapèzes. Comparez les erreurs à la valeur exacte 2.</p>
       <details><summary>Afficher une correction possible</summary>
-        <pre><code>import numpy as np
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
-for n in (10, 100):
-    x = np.linspace(0, np.pi, n + 1)
-    y = np.sin(x)
-    approximation = np.pi / n * (0.5*y[0] + np.sum(y[1:-1]) + 0.5*y[-1])
-    print(n, "trapèzes :", approximation, "erreur :", abs(approximation - 2))</code></pre>
+<span class="tok-keyword">for</span> n <span class="tok-keyword">in</span> <span class="tok-operator">(</span><span class="tok-number">10</span><span class="tok-operator">,</span> <span class="tok-number">100</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    x <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linspace<span class="tok-operator">(</span><span class="tok-number">0</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>pi<span class="tok-operator">,</span> n <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-operator">)</span>
+    y <span class="tok-operator">=</span> np<span class="tok-operator">.</span>sin<span class="tok-operator">(</span>x<span class="tok-operator">)</span>
+    approximation <span class="tok-operator">=</span> np<span class="tok-operator">.</span>pi <span class="tok-operator">/</span> n <span class="tok-operator">*</span> <span class="tok-operator">(</span><span class="tok-number">0.5</span><span class="tok-operator">*</span>y<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">]</span> <span class="tok-operator">+</span> np<span class="tok-operator">.</span><span class="tok-builtin">sum</span><span class="tok-operator">(</span>y<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">:</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">)</span> <span class="tok-operator">+</span> <span class="tok-number">0.5</span><span class="tok-operator">*</span>y<span class="tok-operator">[</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">)</span>
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> <span class="tok-string">"trapèzes :"</span><span class="tok-operator">,</span> approximation<span class="tok-operator">,</span> <span class="tok-string">"erreur :"</span><span class="tok-operator">,</span> <span class="tok-builtin">abs</span><span class="tok-operator">(</span>approximation <span class="tok-operator">-</span> <span class="tok-number">2</span><span class="tok-operator">)</span><span class="tok-operator">)</span></code></pre>
         <p>Chaque sous-intervalle a pour largeur π/n. La primitive −cos(x) donne l'intégrale exacte 2. Ici, l'erreur diminue lorsque n passe de 10 à 100.</p>
       </details>
       <a class="text-link" href="cours-intermediaire.html#integration">Revoir la méthode →</a>
@@ -265,10 +265,10 @@ for n in (10, 100):
       <h2>Calculer une suite récurrente</h2>
       <p>Avec v₀ = 0, v₁ = 1 et vₙ₊₂ = (vₙ + vₙ₊₁)/2, calculez les six premiers termes. Observez leur évolution.</p>
       <details><summary>Afficher une correction possible</summary>
-        <pre><code>a, b = 0.0, 1.0
-for n in range(6):
-    print(n, a)
-    a, b = b, (a + b) / 2</code></pre>
+        <pre><code>a<span class="tok-operator">,</span> b <span class="tok-operator">=</span> <span class="tok-number">0.0</span><span class="tok-operator">,</span> <span class="tok-number">1.0</span>
+<span class="tok-keyword">for</span> n <span class="tok-keyword">in</span> <span class="tok-builtin">range</span><span class="tok-operator">(</span><span class="tok-number">6</span><span class="tok-operator">)</span><span class="tok-operator">:</span>
+    <span class="tok-builtin">print</span><span class="tok-operator">(</span>n<span class="tok-operator">,</span> a<span class="tok-operator">)</span>
+    a<span class="tok-operator">,</span> b <span class="tok-operator">=</span> b<span class="tok-operator">,</span> <span class="tok-operator">(</span>a <span class="tok-operator">+</span> b<span class="tok-operator">)</span> <span class="tok-operator">/</span> <span class="tok-number">2</span></code></pre>
         <p>Les premiers termes sont 0, 1, 0,5, 0,75, 0,625 et 0,6875. La suite converge vers 2/3.</p>
       </details>
       <a class="text-link" href="solutions-exercices-cc.html#exercice-5">Voir l'étude complète →</a>
@@ -279,19 +279,19 @@ for n in range(6):
       <h2>Simuler une marche avec drift</h2>
       <p>Simulez 1 000 pas indépendants valant +1 ou −1 avec la même probabilité. Ajoutez 0,01 à chaque pas et tracez les positions depuis 0. Quelle est la position moyenne théorique après 1 000 pas ?</p>
       <details><summary>Afficher une correction possible</summary>
-        <pre><code>import numpy as np
-import matplotlib.pyplot as plt
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+<span class="tok-keyword">import</span> matplotlib<span class="tok-operator">.</span>pyplot <span class="tok-keyword">as</span> plt
 
-rng = np.random.default_rng(2026)
-n, drift = 1000, 0.01
-pas = rng.choice([-1, 1], size=n) + drift
-positions = np.r_[0, np.cumsum(pas)]
-plt.plot(positions)
-plt.xlabel("Étape")
-plt.ylabel("Position")
-plt.grid(True)
-plt.show()
-print("Moyenne théorique :", n * drift)  # 10</code></pre>
+rng <span class="tok-operator">=</span> np<span class="tok-operator">.</span>random<span class="tok-operator">.</span>default_rng<span class="tok-operator">(</span><span class="tok-number">2026</span><span class="tok-operator">)</span>
+n<span class="tok-operator">,</span> drift <span class="tok-operator">=</span> <span class="tok-number">1000</span><span class="tok-operator">,</span> <span class="tok-number">0.01</span>
+pas <span class="tok-operator">=</span> rng<span class="tok-operator">.</span>choice<span class="tok-operator">(</span><span class="tok-operator">[</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-operator">,</span> <span class="tok-number">1</span><span class="tok-operator">]</span><span class="tok-operator">,</span> size<span class="tok-operator">=</span>n<span class="tok-operator">)</span> <span class="tok-operator">+</span> drift
+positions <span class="tok-operator">=</span> np<span class="tok-operator">.</span>r_<span class="tok-operator">[</span><span class="tok-number">0</span><span class="tok-operator">,</span> np<span class="tok-operator">.</span>cumsum<span class="tok-operator">(</span>pas<span class="tok-operator">)</span><span class="tok-operator">]</span>
+plt<span class="tok-operator">.</span>plot<span class="tok-operator">(</span>positions<span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>xlabel<span class="tok-operator">(</span><span class="tok-string">"Étape"</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>ylabel<span class="tok-operator">(</span><span class="tok-string">"Position"</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>grid<span class="tok-operator">(</span><span class="tok-keyword">True</span><span class="tok-operator">)</span>
+plt<span class="tok-operator">.</span>show<span class="tok-operator">(</span><span class="tok-operator">)</span>
+<span class="tok-builtin">print</span><span class="tok-operator">(</span><span class="tok-string">"Moyenne théorique :"</span><span class="tok-operator">,</span> n <span class="tok-operator">*</span> drift<span class="tok-operator">)</span>  <span class="tok-comment"># 10</span></code></pre>
         <p>Les pas aléatoires sont de moyenne nulle. Le drift apporte 0,01 à chaque étape ; une trajectoire seule peut finir loin de 10.</p>
       </details>
       <a class="text-link" href="solutions-exercices-cc.html#exercice-6">Voir le corrigé complet →</a>
