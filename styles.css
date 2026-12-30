@@ -200,6 +200,11 @@ summary { width: fit-content; color: #176f86; font-size: 13px; font-weight: 700;
 .profile-link.profile-hal { color: #9ec8ff; }
 .profile-link.profile-idref { color: #e5c56f; }
 .profile-link.profile-text { font-family: "DM Mono", monospace; font-size: 6.5px; font-weight: 800; letter-spacing: -.04em; }
+.profile-more { position: relative; }
+.profile-more summary { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid rgba(142, 188, 255, .24); border-radius: 50%; color: #b2c0d0; font-size: 8px; line-height: 1; list-style: none; cursor: pointer; }
+.profile-more summary::-webkit-details-marker { display: none; }
+.profile-more[open] summary { border-color: var(--cyan); color: var(--cyan); background: rgba(65, 194, 230, .12); }
+.profile-more-links { position: absolute; right: -28px; bottom: 36px; display: flex; gap: 7px; padding: 8px; border: 1px solid rgba(142, 188, 255, .22); border-radius: 8px; background: var(--navy); box-shadow: 0 10px 24px rgba(5, 18, 38, .28); }
 .footer-inner p, .back-top { margin: 0; font-size: 9px; }
 .back-top { color: #b2c0d0; text-decoration: none; }
 .back-top:hover { color: var(--cyan); }

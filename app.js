@@ -111,7 +111,8 @@ if (languageButton && header && main) {
     "Un mini-projet pour consolider.": "A mini-project to reinforce your skills.",
     "Cours de programmation Python": "Python programming courses",
     "Revenir en haut ↑": "Back to top ↑",
-    "Profils scientifiques": "Academic profiles"
+    "Profils scientifiques": "Academic profiles",
+    "Autres profils": "Other profiles"
   };
   if (course) Object.assign(english, window.courseTranslations);
   if (translatedPractice) Object.assign(english, translatedPractice.translations);
@@ -149,16 +150,21 @@ if (languageButton && header && main) {
         <a class="profile-link" href="https://github.com/magaboubacrine" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.3 11.3 0 0 0 8.42 22.72c.56.1.77-.24.77-.54v-2.08c-3.13.68-3.79-1.32-3.79-1.32-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.31 3.11 1.15A10.8 10.8 0 0 1 12 6.24c.96 0 1.92.13 2.82.38 2.16-1.46 3.11-1.15 3.11-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.13 5.55.4.35.76 1.04.76 2.1v3.06c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .7Z"/></svg>
         </a>
-        <a class="profile-link" href="https://magaboubacrine.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Site personnel">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.92 9H15.9a15.9 15.9 0 0 0-1.1-5.03A8.05 8.05 0 0 1 18.92 11ZM12 4c.9 1.25 1.78 3.58 2.13 7H9.87C10.22 7.58 11.1 5.25 12 4ZM5.08 11A8.05 8.05 0 0 1 9.2 5.97 15.9 15.9 0 0 0 8.1 11H5.08Zm3.02 2h3.26c.35 3.42 1.23 5.75 2.13 7a8.02 8.02 0 0 1-5.39-7Zm3.77 7.03A15.9 15.9 0 0 0 13.97 13h3.95a8.02 8.02 0 0 1-6.05 7.03Z"/></svg>
-        </a>
         <a class="profile-link" href="https://www.linkedin.com/in/mohamed-alfaki-aboubacrine-assadek-ba402614b?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.32 3.5A2.32 2.32 0 1 1 5.32 8.14 2.32 2.32 0 0 1 5.32 3.5ZM3.4 9.65h3.84V20H3.4V9.65ZM9.33 9.65h3.68v1.42h.05c.51-.97 1.76-1.99 3.63-1.99 3.88 0 4.59 2.55 4.59 5.87V20h-3.84v-4.47c0-1.07-.02-2.44-1.49-2.44-1.49 0-1.72 1.16-1.72 2.36V20H9.33V9.65Z"/></svg>
         </a>
         <a class="profile-link profile-hal profile-text" href="https://cv.hal.science/magaboubacrine" target="_blank" rel="noopener noreferrer" aria-label="HAL">HAL</a>
         <a class="profile-link profile-arxiv profile-text" href="https://arxiv.org/a/aboubacrineassadek_m_1.html" target="_blank" rel="noopener noreferrer" aria-label="arXiv">arXiv</a>
         <a class="profile-link profile-orcid profile-text" href="https://orcid.org/0000-0002-3281-1954" target="_blank" rel="noopener noreferrer" aria-label="ORCID">iD</a>
-        <a class="profile-link profile-idref profile-text" href="https://www.idref.fr/291702821" target="_blank" rel="noopener noreferrer" aria-label="IdRef">IdRef</a>
+        <details class="profile-more">
+          <summary aria-label="Autres profils">•••</summary>
+          <div class="profile-more-links">
+            <a class="profile-link" href="https://magaboubacrine.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Site personnel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.92 9H15.9a15.9 15.9 0 0 0-1.1-5.03A8.05 8.05 0 0 1 18.92 11ZM12 4c.9 1.25 1.78 3.58 2.13 7H9.87C10.22 7.58 11.1 5.25 12 4ZM5.08 11A8.05 8.05 0 0 1 9.2 5.97 15.9 15.9 0 0 0 8.1 11H5.08Zm3.02 2h3.26c.35 3.42 1.23 5.75 2.13 7a8.02 8.02 0 0 1-5.39-7Zm3.77 7.03A15.9 15.9 0 0 0 13.97 13h3.95a8.02 8.02 0 0 1-6.05 7.03Z"/></svg>
+            </a>
+            <a class="profile-link profile-idref profile-text" href="https://www.idref.fr/291702821" target="_blank" rel="noopener noreferrer" aria-label="IdRef">IdRef</a>
+          </div>
+        </details>
       </nav>`;
     const footerInner = footer.querySelector(".footer-inner");
     const existingParagraph = footerInner?.querySelector(":scope > p");
@@ -209,6 +215,10 @@ if (languageButton && header && main) {
       element.setAttribute(name, useEnglish ? translation : original);
     }
     document.querySelectorAll(".quiz-card").forEach(updateQuizFeedback);
+    document.querySelectorAll(".profile-more summary").forEach((summary) => {
+      summary.textContent = "•••";
+      summary.setAttribute("aria-label", useEnglish ? "Other profiles" : "Autres profils");
+    });
     document.documentElement.lang = useEnglish && isTranslatedPage ? "en" : "fr";
     header.lang = useEnglish ? "en" : "fr";
     const skipLink = document.querySelector(".skip-link");
