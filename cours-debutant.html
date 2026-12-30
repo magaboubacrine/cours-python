@@ -110,6 +110,60 @@ moyenne = sum(temperatures) / len(temperatures)</code></pre>
       </div>
     </section>
 
+    <section class="lesson" id="euclide">
+      <span class="lesson-number">06</span>
+      <div>
+        <h2>Reste et algorithme d'Euclide</h2>
+        <p>Le reste de la division entière s'écrit <code>a % b</code>. Il permet de tester la divisibilité et de calculer le plus grand diviseur commun : tant que b n'est pas nul, on remplace (a, b) par (b, a % b).</p>
+        <pre><code>def pgcd(a, b):
+    a, b = abs(a), abs(b)
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+print(pgcd(84, 30))  # 6
+print(pgcd(12, 0))   # 12</code></pre>
+        <p>On prend les valeurs absolues pour accepter les entiers négatifs. Ici <code>pgcd(0, 0)</code> vaut 0 par convention.</p>
+        <a class="text-link" href="solutions-tp2.html#exercice-4">Voir le corrigé sur l'algorithme d'Euclide →</a>
+      </div>
+    </section>
+
+    <section class="lesson" id="diviseurs">
+      <span class="lesson-number">07</span>
+      <div>
+        <h2>Diviseurs et nombres premiers</h2>
+        <p>Un entier supérieur ou égal à 2 est premier s'il n'a pas d'autre diviseur positif que 1 et lui-même. Pour chercher un diviseur, il suffit d'aller jusqu'à sa racine carrée.</p>
+        <pre><code>from math import isqrt
+
+def est_premier(n):
+    if n &lt; 2:
+        return False
+    for d in range(2, isqrt(n) + 1):
+        if n % d == 0:
+            return False
+    return True
+
+print([n for n in range(2, 20) if est_premier(n)])</code></pre>
+        <p>Si n = a × b, l'un des deux facteurs est inférieur ou égal à √n. La borne <code>isqrt(n) + 1</code> inclut donc la racine entière.</p>
+        <a class="text-link" href="solutions-tp2.html#exercice-8">Voir le corrigé sur les nombres premiers →</a>
+      </div>
+    </section>
+
+    <section class="lesson" id="sommes">
+      <span class="lesson-number">08</span>
+      <div>
+        <h2>Sommes et boucles imbriquées</h2>
+        <p>Une variable accumule les termes d'une somme. Pour une double somme, une boucle intérieure est exécutée pour chaque valeur de la boucle extérieure.</p>
+        <pre><code>total = 0
+for i in range(1, 4):
+    for j in range(1, i + 1):
+        total += i * j
+print(total)  # 25 : 1 + (2 + 4) + (3 + 6 + 9)</code></pre>
+        <p>Écrivez les premiers termes à la main pour vérifier les bornes, puis comparez votre résultat à celui du programme.</p>
+        <a class="text-link" href="solutions-tp2.html#exercice-2">Voir le corrigé sur les sommes →</a>
+      </div>
+    </section>
+
     <section class="callout next-step">
       <div>
         <strong>À vous de jouer</strong>

@@ -5,9 +5,9 @@ Petit site pédagogique statique, sans dépendance ni étape de compilation.
 ## Pages
 
 - `index.html` : accueil et parcours
-- `cours-debutant.html` : premiers concepts Python
-- `cours-intermediaire.html` : simulation, approximation numérique et modélisation
-- `exercices.html` : quiz avec retour immédiat et corrections dépliables
+- `cours-debutant.html` : premiers concepts Python, divisibilité et sommes
+- `cours-intermediaire.html` : matrices, graphiques, simulations et modélisation
+- `exercices.html` : quiz et exercices à coder avec corrections dépliables
 - `solutions-exercices-cc.html` : solutions de quelques exercices de CC (énoncés reformulés)
 - `solutions-tp2.html` : solutions d'exercices sur les équations et les nombres
 - `solutions-tp3.html` : solutions d'exercices sur les matrices et les graphiques
