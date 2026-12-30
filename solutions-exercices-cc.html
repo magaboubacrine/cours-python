@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07182d">
-  <meta name="description" content="Énoncés reformulés et corrigés détaillés des quatre exercices de programmation Python : Monte-Carlo, dés, interpolation et régression.">
+  <meta name="description" content="Énoncés reformulés et corrigés détaillés de six exercices de programmation Python : Monte-Carlo, dés, interpolation, régression, suites et marches aléatoires.">
   <title>Solutions de quelques exercices de CC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,12 +32,12 @@
     <header class="page-intro">
       <p class="eyebrow eyebrow-dark">L2 · Calcul scientifique</p>
       <h1>Solutions de quelques exercices de CC</h1>
-      <p>Quatre exercices autour des simulations aléatoires, de l'interpolation polynomiale et de la régression. Chaque corrigé explique le raisonnement, puis donne une implémentation complète que vous pouvez adapter.</p>
+      <p>Six exercices autour des simulations aléatoires, de l'interpolation polynomiale, de la régression et des suites récurrentes. Chaque corrigé explique le raisonnement, puis donne une implémentation complète que vous pouvez adapter.</p>
     </header>
 
     <aside class="callout">
       <strong>Comment utiliser cette fiche</strong>
-      <p>Les parties « Sur feuille » sont expliquées avant le code. Les solutions sont repliées pour permettre de chercher chaque question avant de les consulter. Le code des exercices 1 à 3 requiert NumPy et Matplotlib ; l'exercice 4 utilise aussi NumPy.</p>
+      <p>Les parties « Sur feuille » sont expliquées avant le code. Les solutions sont repliées pour permettre de chercher chaque question avant de les consulter. Le code requiert NumPy et Matplotlib.</p>
     </aside>
 
     <nav class="exercise-index" aria-label="Sommaire des exercices">
@@ -45,6 +45,8 @@
       <a href="#exercice-2"><span>02</span> Défi des dés</a>
       <a href="#exercice-3"><span>03</span> Interpolation et intégration</a>
       <a href="#exercice-4"><span>04</span> Régression polynomiale</a>
+      <a href="#exercice-5"><span>05</span> Suites récurrentes (CC2 2026)</a>
+      <a href="#exercice-6"><span>06</span> Marche aléatoire (CC2 2026)</a>
     </nav>
 
     <section class="solution-exercise" id="exercice-1">
@@ -353,6 +355,183 @@ plt.show()</code></pre>
 
           <h3>4. Que se passe-t-il si n &lt; d+1 ?</h3>
           <p>Il y a davantage de coefficients à déterminer que d'équations d'observation. La matrice A ne peut pas être de rang colonne plein et <code>AᵀA</code> est singulière : la formule avec son inverse ne s'applique pas et les coefficients ne sont pas uniques. Pour des abscisses distinctes, des polynômes de degré au plus d peuvent toutefois interpoler les n observations exactement ; il existe alors généralement plusieurs solutions de résidu nul. Une routine de moindres carrés peut fournir une solution de norme minimale, mais ce n'est pas l'unique polynôme déterminé par les données.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="solution-exercise" id="exercice-5">
+      <p class="card-index">EXERCICE 05 / CC2 DU 15 AVRIL 2026 — EXERCICE 1</p>
+      <h2>Suites récurrentes linéaires</h2>
+      <div class="statement">
+        <h3>Énoncé reformulé</h3>
+        <p>Soient <code>p ≥ 1</code> un entier, <code>a = (a₀, …, a_{p−1})ᵀ</code> un vecteur réel et <code>(vₙ)</code> la suite définie par ses p premiers termes et <code>v_{n+p} = a₀vₙ + … + a_{p−1}v_{n+p−1}</code>. On pose <code>Vₙ = (vₙ, …, v_{n+p−1})ᵀ</code>.</p>
+        <ol>
+          <li>Montrer que <code>V_{n+1} = M Vₙ</code> et expliciter M.</li>
+          <li>Écrire <code>suiteV(V0, a, n)</code>, qui renvoie vₙ.</li>
+          <li>Écrire <code>suiteU(U0, n)</code> pour la suite <code>u_{n+p} = (uₙ u_{n+1} … u_{n+p−1})^{1/p}</code>, à l'aide de <code>np.log</code> et de <code>suiteV</code>.</li>
+          <li>Pour p = 2, tracer les 1000 premiers termes de (vₙ), en bleu, et la limite éventuelle, en rouge : <code>V0 = a = (1,1)</code>, puis <code>V0 = (0,1)</code> et <code>a = (1/2,1/2)</code>.</li>
+          <li>Faire de même pour (uₙ) avec <code>u₀ = 1</code> et <code>u₁ = e</code>.</li>
+          <li>Pour p = 3, <code>V0 = (0,1,2)</code> et <code>a = (1/3,1/3,1/3)</code>, on admet que <code>vₙ = α + βzⁿ + γz̄ⁿ</code>, où z est une valeur propre non réelle de M. Calculer α, β, γ, justifier la convergence et tracer (vₙ), puis (uₙ) avec <code>u₀ = 1</code>, <code>u₁ = e</code>, <code>u₂ = e²</code>.</li>
+        </ol>
+      </div>
+      <figure class="plot">
+        <img src="images/exercice5-suites-p2.png" alt="Trois graphiques pour p = 2 : suite de Fibonacci divergente, suite v convergeant vers 2/3 et suite u convergeant vers exp(2/3)">
+        <figcaption>Figure 4. Questions 4 et 5 (p = 2). La suite de Fibonacci est en échelle logarithmique.</figcaption>
+      </figure>
+      <figure class="plot">
+        <img src="images/exercice5-suites-p3.png" alt="Deux graphiques pour p = 3 : suite v convergeant vers 4/3 et suite u convergeant vers exp(4/3)">
+        <figcaption>Figure 5. Question 6 (p = 3).</figcaption>
+      </figure>
+      <details class="solution-details">
+        <summary>Afficher les démonstrations et le corrigé complet</summary>
+        <div class="solution-body">
+          <h3>1. Écriture matricielle</h3>
+          <p>Les p−1 premières composantes de <code>V_{n+1}</code> sont les p−1 dernières de <code>Vₙ</code>, et la dernière vaut <code>aᵀVₙ</code>. M est donc la matrice compagnon : des 1 sur la sur-diagonale, <code>aᵀ</code> sur la dernière ligne et des 0 ailleurs. On en déduit <code>Vₙ = Mⁿ V0</code>, et vₙ est la première composante.</p>
+
+          <h3>3. Passage au logarithme</h3>
+          <p>Si les termes initiaux sont strictement positifs, tous les uₙ le sont, et <code>wₙ = ln(uₙ)</code> vérifie <code>w_{n+p} = (wₙ + … + w_{n+p−1})/p</code>. Donc <code>uₙ = exp(wₙ)</code>, avec wₙ calculé par <code>suiteV</code>.</p>
+
+          <h3>4–5. Limites pour p = 2</h3>
+          <p>Avec <code>V0 = a = (1,1)</code>, on obtient la suite de Fibonacci, qui diverge vers +∞. Dans le second cas, les racines de <code>r² = (r+1)/2</code> sont 1 et −1/2 : <code>vₙ = 2/3 − (2/3)(−1/2)ⁿ → 2/3</code>. Avec <code>u₀ = 1</code> et <code>u₁ = e</code>, on a <code>wₙ = vₙ</code>, donc <code>uₙ → e^{2/3}</code>.</p>
+
+          <h3>6. Cas p = 3</h3>
+          <p>Le polynôme caractéristique vérifie <code>3r³ − r² − r − 1 = (r−1)(3r² + 2r + 1)</code>. Les valeurs propres sont 1, <code>z = (−1 + i√2)/3</code> et son conjugué. On obtient α, β, γ en résolvant les équations écrites pour n = 0, 1, 2. Comme <code>|z| = 1/√3 &lt; 1</code>, les termes en zⁿ et z̄ⁿ tendent vers 0, donc <code>vₙ → α = 4/3</code>. Pour <code>U0 = (1, e, e²)</code>, <code>uₙ = exp(vₙ) → e^{4/3}</code>.</p>
+
+          <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+def suiteV(V0, a, n):
+    p = len(V0)
+    if n &lt; p:
+        return V0[n]
+    M = np.eye(p, k=1)
+    M[p - 1, :] = a
+    Vn = np.linalg.matrix_power(M, n) @ V0
+    return Vn[0]
+
+def suiteU(U0, n):
+    p = len(U0)
+    return np.exp(suiteV(np.log(U0), [1 / p] * p, n))
+
+def tracer(ax, suite, titre, limite=None):
+    n = np.arange(1000)
+    ax.plot(n, [suite(k) for k in n], ".", color="blue")
+    if limite is not None:
+        ax.axhline(limite, color="red")
+    ax.set(xlabel="n", title=titre)
+
+# Questions 4 et 5
+fig1, axes = plt.subplots(1, 3, figsize=(12, 3.6))
+tracer(axes[0], lambda n: suiteV([1, 1], [1, 1], n), "Fibonacci (divergente)")
+axes[0].set_yscale("log")
+tracer(axes[1], lambda n: suiteV([0, 1], [1/2, 1/2], n), "v_n, limite 2/3", 2/3)
+tracer(axes[2], lambda n: suiteU([1, np.e], n), "u_n, limite exp(2/3)", np.exp(2/3))
+fig1.tight_layout()
+
+# Question 6 : calcul de alpha, beta, gamma
+M = np.eye(3, k=1)
+M[2, :] = [1/3, 1/3, 1/3]
+valeurs_propres = np.linalg.eigvals(M)
+# On choisit la valeur propre non réelle sans supposer l'ordre renvoyé.
+z = valeurs_propres[np.argmax(valeurs_propres.imag)]
+S = np.array([[1, 1, 1],
+              [1, z, np.conj(z)],
+              [1, z**2, np.conj(z)**2]])
+alpha, beta, gamma = np.linalg.solve(S, [0, 1, 2])
+print("z =", z, "| |z| =", abs(z))
+print("alpha =", alpha, "beta =", beta, "gamma =", gamma)
+
+fig2, axes = plt.subplots(1, 2, figsize=(10, 3.6))
+tracer(axes[0], lambda n: suiteV([0, 1, 2], [1/3, 1/3, 1/3], n),
+       "v_n, limite 4/3", 4/3)
+tracer(axes[1], lambda n: suiteU([1, np.e, np.e**2], n),
+       "u_n, limite exp(4/3)", np.exp(4/3))
+fig2.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </details>
+    </section>
+
+    <section class="solution-exercise" id="exercice-6">
+      <p class="card-index">EXERCICE 06 / CC2 DU 15 AVRIL 2026 — EXERCICE 2</p>
+      <h2>Marche aléatoire avec drift</h2>
+      <div class="statement">
+        <h3>Énoncé reformulé</h3>
+        <p>Une particule part de <code>X₀ = 0</code> et suit <code>Xₙ = X_{n−1} + Sₙ + d</code>, où les pas indépendants Sₙ valent +1 avec probabilité p et −1 avec probabilité 1−p, et où d est un drift.</p>
+        <ol>
+          <li>Écrire <code>marche_drift(n, p, d)</code> et tracer une trajectoire (n = 1000, p = 0,5, d = 0,01). Simuler N = 1000 positions finales, tracer leur histogramme et le commenter.</li>
+          <li>Comparer moyenne et variance empiriques à <code>E[Xₙ] = n(2p−1+d)</code> et <code>Var(Xₙ) = 4np(1−p)</code>.</li>
+          <li>Simuler une marche 2D avec drifts dx et dy, puis la comparer à une marche sans drift.</li>
+        </ol>
+      </div>
+      <figure class="plot">
+        <img src="images/exercice6-marche-1d.png" alt="Trajectoire d'une marche aléatoire avec drift et histogramme de 1000 positions finales">
+        <figcaption>Figure 6. Une trajectoire et 1000 positions finales (graine 2026).</figcaption>
+      </figure>
+      <figure class="plot">
+        <img src="images/exercice6-marche-2d.png" alt="Marche aléatoire plane avec drift, puis comparaison avec la même marche sans drift">
+        <figcaption>Figure 7. Marche 2D : la comparaison utilise les mêmes pas aléatoires, avec et sans drift.</figcaption>
+      </figure>
+      <details class="solution-details">
+        <summary>Afficher les explications et le corrigé complet</summary>
+        <div class="solution-body">
+          <h3>1. Forme de la distribution</h3>
+          <p>L'histogramme est approximativement en cloche (théorème central limite). Le drift décale son centre de 0 à <code>nd = 10</code>. Ce décalage reste modeste devant l'écart-type <code>√1000 ≈ 31,6</code> : de nombreuses trajectoires finissent donc sous 0.</p>
+
+          <h3>2. Moyenne et variance</h3>
+          <p>On a <code>E[Sₙ] = 2p−1</code> et <code>Var(Sₙ) = 1 − (2p−1)² = 4p(1−p)</code>. Les pas étant indépendants, on obtient les formules de l'énoncé, soit ici 10 et 1000. Les valeurs empiriques s'en approchent quand N est grand. Le drift modifie la moyenne, pas la variance.</p>
+
+          <h3>3. Marche plane</h3>
+          <p>Avec drift, la position moyenne se déplace le long du vecteur <code>(dx, dy)</code>. Sans drift et avec p = 0,5, elle reste à l'origine <em>en moyenne</em> ; une trajectoire particulière peut néanmoins s'en éloigner beaucoup.</p>
+
+          <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2026)
+
+def marche_drift(n, p, d):
+    S = np.where(rng.random(n) &lt; p, 1, -1)
+    return np.concatenate(([0.0], np.cumsum(S + d)))
+
+def marche_drift_N(n, p, d, N):
+    return np.array([marche_drift(n, p, d)[-1] for _ in range(N)])
+
+def marche_2D_drift(n, p, dx, dy):
+    return marche_drift(n, p, dx), marche_drift(n, p, dy)
+
+n, p, d, N = 1000, 0.5, 0.01, 1000
+
+# Questions 1 a-d
+X = marche_drift(n, p, d)
+Xf = marche_drift_N(n, p, d, N)
+fig1, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
+ax1.plot(X)
+ax1.set(xlabel="Temps", ylabel="Position", title="Marche aléatoire avec drift")
+# Les positions finales sont espacées de 2 : chaque classe en contient deux.
+ax2.hist(Xf, bins=np.arange(Xf.min() - 1, Xf.max() + 5, 4), edgecolor="white")
+ax2.set(xlabel="X_n", ylabel="Effectif", title="Positions finales")
+fig1.tight_layout()
+
+# Question 2
+print("Moyenne empirique :", Xf.mean(), "| théorique :", n * (2*p - 1 + d))
+print("Variance empirique :", Xf.var(), "| théorique :", 4 * n * p * (1 - p))
+
+# Question 3
+dx, dy = 0.01, 0.01
+X, Y = marche_2D_drift(n, p, dx, dy)
+# Mêmes pas aléatoires, dont on retire le drift.
+temps = np.arange(n + 1)
+X0, Y0 = X - dx * temps, Y - dy * temps
+
+fig2, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+ax1.plot(X, Y)
+ax1.set(xlabel="X_n", ylabel="Y_n", title="Marche 2D avec drift")
+ax2.plot(X, Y, label="Avec drift")
+ax2.plot(X0, Y0, label="Sans drift")
+ax2.set(xlabel="X_n", ylabel="Y_n", title="Comparaison")
+ax2.legend()
+fig2.tight_layout()
+plt.show()</code></pre>
         </div>
       </details>
     </section>
