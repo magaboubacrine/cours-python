@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img">
+<title>Encadrement de la somme des inverses des cubes</title>
+<rect width="800" height="420" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#132943">
+<text x="400" y="30" text-anchor="middle" font-size="20" font-weight="bold">Encadrement de la somme des inverses des cubes</text>
+<path d="M 88 309.83 h 666" stroke="#e0e8ed"/>
+<text x="78" y="314.83" text-anchor="end" font-size="13">1.0</text>
+<path d="M 88 263.50 h 666" stroke="#e0e8ed"/>
+<text x="78" y="268.50" text-anchor="end" font-size="13">1.1</text>
+<path d="M 88 217.17 h 666" stroke="#e0e8ed"/>
+<text x="78" y="222.17" text-anchor="end" font-size="13">1.2</text>
+<path d="M 88 170.83 h 666" stroke="#e0e8ed"/>
+<text x="78" y="175.83" text-anchor="end" font-size="13">1.3</text>
+<path d="M 88 124.50 h 666" stroke="#e0e8ed"/>
+<text x="78" y="129.50" text-anchor="end" font-size="13">1.4</text>
+<path d="M 88 78.17 h 666" stroke="#e0e8ed"/>
+<text x="78" y="83.17" text-anchor="end" font-size="13">1.5</text>
+<path d="M 88.00 55 v 278" stroke="#e0e8ed"/>
+<text x="88.00" y="356" text-anchor="middle" font-size="13">0</text>
+<path d="M 199.00 55 v 278" stroke="#e0e8ed"/>
+<text x="199.00" y="356" text-anchor="middle" font-size="13">5</text>
+<path d="M 310.00 55 v 278" stroke="#e0e8ed"/>
+<text x="310.00" y="356" text-anchor="middle" font-size="13">10</text>
+<path d="M 421.00 55 v 278" stroke="#e0e8ed"/>
+<text x="421.00" y="356" text-anchor="middle" font-size="13">15</text>
+<path d="M 532.00 55 v 278" stroke="#e0e8ed"/>
+<text x="532.00" y="356" text-anchor="middle" font-size="13">20</text>
+<path d="M 643.00 55 v 278" stroke="#e0e8ed"/>
+<text x="643.00" y="356" text-anchor="middle" font-size="13">25</text>
+<path d="M 754.00 55 v 278" stroke="#e0e8ed"/>
+<text x="754.00" y="356" text-anchor="middle" font-size="13">30</text>
+<rect x="88" y="55" width="666" height="278" fill="none" stroke="#71859a"/>
+<polyline points="110.20,309.83 132.40,251.92 154.60,234.76 176.80,227.52 199.00,223.81 221.20,221.66 243.40,220.31 265.60,219.41 287.80,218.77 310.00,218.31 332.20,217.96 354.40,217.69 376.60,217.48 398.80,217.31 421.00,217.18 443.20,217.06 465.40,216.97 487.60,216.89 509.80,216.82 532.00,216.76 554.20,216.71 576.40,216.67 598.60,216.63 620.80,216.60 643.00,216.57 665.20,216.54 687.40,216.52 709.60,216.50 731.80,216.48 754.00,216.46" fill="none" stroke="#175d88" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="110.20,78.17 132.40,194.00 154.60,209.02 176.80,213.04 199.00,214.54 221.20,215.23 243.40,215.59 265.60,215.79 287.80,215.91 310.00,215.99 332.20,216.05 354.40,216.09 376.60,216.11 398.80,216.13 421.00,216.15 443.20,216.16 465.40,216.17 487.60,216.18 509.80,216.18 532.00,216.19 554.20,216.19 576.40,216.19 598.60,216.20 620.80,216.20 643.00,216.20 665.20,216.20 687.40,216.20 709.60,216.20 731.80,216.20 754.00,216.21" fill="none" stroke="#bd3d37" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="421.0" y="391" text-anchor="middle" font-size="15">N</text>
+<text transform="translate(22 194.0) rotate(-90)" text-anchor="middle" font-size="15">Valeur</text>
+<path d="M 95 365 h 22" stroke="#175d88" stroke-width="3"/>
+<text x="123" y="370" font-size="13">S_N</text>
+<path d="M 320 365 h 22" stroke="#bd3d37" stroke-width="3"/>
+<text x="348" y="370" font-size="13">S_N + 1/(2N²)</text>
+</g></svg>

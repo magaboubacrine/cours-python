@@ -9,7 +9,7 @@ Petit site pédagogique statique, sans dépendance ni étape de compilation.
 - `cours-intermediaire.html` : simulation, approximation numérique et modélisation
 - `exercices.html` : quiz avec retour immédiat et corrections dépliables
 - `solutions-exercices-cc.html` : solutions de quelques exercices de CC (énoncés reformulés)
-- `solutions-tp2.html` : solutions des exercices du TP2
+- `solutions-tp2.html` : solutions de quelques exercices de TP (actuellement TP2)
 
 ## Prévisualiser
 

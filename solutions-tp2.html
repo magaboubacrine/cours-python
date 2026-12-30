@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07182d">
   <meta name="description" content="Corrigés des neuf exercices du TP2 de Python : équations, sommes, listes, PGCD, nombres premiers et partitions.">
-  <title>Solutions des exercices du TP2</title>
+  <title>Solutions de quelques exercices de TP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
         <a href="cours-debutant.html">Débutant</a>
         <a href="cours-intermediaire.html">Intermédiaire</a>
-        <a href="solutions-tp2.html" aria-current="page">Solutions TP2</a>
+        <a href="solutions-tp2.html" aria-current="page">Solutions TP</a>
         <a href="solutions-exercices-cc.html">Solutions CC</a>
         <a href="exercices.html" class="nav-contact">Exercices <span aria-hidden="true">↗</span></a>
       </nav>
@@ -32,8 +32,8 @@
     <a class="back-link" href="exercices.html">← Exercices interactifs</a>
     <header class="page-intro">
       <p class="eyebrow eyebrow-dark">L2 · TP2</p>
-      <h1>Solutions des exercices du TP2</h1>
-      <p>Neuf exercices pour travailler les conditions, les boucles, les listes et les fonctions. Cherchez d'abord, puis dépliez la solution.</p>
+      <h1>Solutions de quelques exercices de TP</h1>
+      <p>Neuf exercices du TP2 pour travailler les conditions, les boucles, les listes et les fonctions. Les graphiques illustrent certains exercices. Cherchez d'abord, puis dépliez la solution.</p>
     </header>
 
     <nav class="exercise-index" aria-label="Sommaire des exercices">
@@ -55,6 +55,10 @@
         <h3>Objectif</h3>
         <p>Résoudre <code>ax² + bx + c = 0</code> dans ℝ puis dans ℂ, en renvoyant la liste des solutions.</p>
       </div>
+      <figure class="plot">
+        <img src="images/tp2-equations.svg" alt="Deux paraboles : x²−4 coupe l'axe des abscisses en −2 et 2, tandis que x²+4 ne le coupe pas.">
+        <figcaption>Illustration : les solutions réelles sont les abscisses des intersections avec l'axe horizontal.</figcaption>
+      </figure>
       <details class="solution-details">
         <summary>Afficher la solution</summary>
         <div class="solution-body">
@@ -113,6 +117,10 @@ for k in range(1, 10):
         <h3>Objectif</h3>
         <p>Calculer <code>Σ 1/j²</code> pour j de 1 à n, puis la double somme <code>Σ Σ 1/(j² + k³)</code> dans les deux ordres de sommation.</p>
       </div>
+      <figure class="plot">
+        <img src="images/tp2-sommes.svg" alt="Sommes partielles des inverses des carrés pour n de 1 à 30, croissantes vers π²/6.">
+        <figcaption>Sommes partielles des inverses des carrés et limite π²/6.</figcaption>
+      </figure>
       <details class="solution-details">
         <summary>Afficher la solution</summary>
         <div class="solution-body">
@@ -218,6 +226,10 @@ print(pgcd(1444323442333, 133345676))</code></pre>
         <h3>Objectif</h3>
         <p>Additionner <code>1/N²</code>, puis <code>1/N³</code>, jusqu'à obtenir d décimales exactes de la limite.</p>
       </div>
+      <figure class="plot">
+        <img src="images/tp2-cubes.svg" alt="Pour les inverses des cubes, les sommes partielles et leurs bornes supérieures se rapprochent lorsque N augmente.">
+        <figcaption>Somme des inverses des cubes et borne supérieure S<sub>N</sub> + 1/(2N²).</figcaption>
+      </figure>
       <details class="solution-details">
         <summary>Afficher la solution</summary>
         <div class="solution-body">
@@ -252,6 +264,10 @@ print(eulerDecimalesExactes2(4))</code></pre>
         <h3>Objectif</h3>
         <p>Calculer les diviseurs stricts de n et leur somme, puis lister les nombres parfaits et les couples amicaux jusqu'à n.</p>
       </div>
+      <figure class="plot">
+        <img src="images/tp2-diviseurs.svg" alt="Sommes des diviseurs stricts jusqu'à 30 ; les points d'abscisses 6 et 28 sont sur la droite s(n)=n.">
+        <figcaption>Les nombres parfaits 6 et 28 vérifient s(n) = n.</figcaption>
+      </figure>
       <details class="solution-details">
         <summary>Afficher la solution</summary>
         <div class="solution-body">
@@ -303,6 +319,10 @@ print(suppr_doublons([2, 4, 1, 1, 4, 5]))  # [2, 4, 1, 5]</code></pre>
         <h3>Objectif</h3>
         <p>Lister les nombres premiers jusqu'à n par tests individuels puis par le crible d'Ératosthène, comparer les temps et trouver les nombres premiers jumeaux.</p>
       </div>
+      <figure class="plot">
+        <img src="images/tp2-premiers.svg" alt="Nombre de nombres premiers inférieurs ou égaux à n, de 0 à 100 : on en compte 25 pour n égal à 100.">
+        <figcaption>Nombre de nombres premiers inférieurs ou égaux à n : 25 jusqu'à 100.</figcaption>
+      </figure>
       <details class="solution-details">
         <summary>Afficher la solution</summary>
         <div class="solution-body">

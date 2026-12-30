@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img">
+<title>Somme des diviseurs stricts</title>
+<rect width="800" height="420" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#132943">
+<text x="400" y="30" text-anchor="middle" font-size="20" font-weight="bold">Somme des diviseurs stricts</text>
+<path d="M 88 333.00 h 666" stroke="#e0e8ed"/>
+<text x="78" y="338.00" text-anchor="end" font-size="13">0</text>
+<path d="M 88 302.11 h 666" stroke="#e0e8ed"/>
+<text x="78" y="307.11" text-anchor="end" font-size="13">5</text>
+<path d="M 88 271.22 h 666" stroke="#e0e8ed"/>
+<text x="78" y="276.22" text-anchor="end" font-size="13">10</text>
+<path d="M 88 240.33 h 666" stroke="#e0e8ed"/>
+<text x="78" y="245.33" text-anchor="end" font-size="13">15</text>
+<path d="M 88 209.44 h 666" stroke="#e0e8ed"/>
+<text x="78" y="214.44" text-anchor="end" font-size="13">20</text>
+<path d="M 88 178.56 h 666" stroke="#e0e8ed"/>
+<text x="78" y="183.56" text-anchor="end" font-size="13">25</text>
+<path d="M 88 147.67 h 666" stroke="#e0e8ed"/>
+<text x="78" y="152.67" text-anchor="end" font-size="13">30</text>
+<path d="M 88 116.78 h 666" stroke="#e0e8ed"/>
+<text x="78" y="121.78" text-anchor="end" font-size="13">35</text>
+<path d="M 88 85.89 h 666" stroke="#e0e8ed"/>
+<text x="78" y="90.89" text-anchor="end" font-size="13">40</text>
+<path d="M 88 55.00 h 666" stroke="#e0e8ed"/>
+<text x="78" y="60.00" text-anchor="end" font-size="13">45</text>
+<path d="M 88.00 55 v 278" stroke="#e0e8ed"/>
+<text x="88.00" y="356" text-anchor="middle" font-size="13">0</text>
+<path d="M 199.00 55 v 278" stroke="#e0e8ed"/>
+<text x="199.00" y="356" text-anchor="middle" font-size="13">5</text>
+<path d="M 310.00 55 v 278" stroke="#e0e8ed"/>
+<text x="310.00" y="356" text-anchor="middle" font-size="13">10</text>
+<path d="M 421.00 55 v 278" stroke="#e0e8ed"/>
+<text x="421.00" y="356" text-anchor="middle" font-size="13">15</text>
+<path d="M 532.00 55 v 278" stroke="#e0e8ed"/>
+<text x="532.00" y="356" text-anchor="middle" font-size="13">20</text>
+<path d="M 643.00 55 v 278" stroke="#e0e8ed"/>
+<text x="643.00" y="356" text-anchor="middle" font-size="13">25</text>
+<path d="M 754.00 55 v 278" stroke="#e0e8ed"/>
+<text x="754.00" y="356" text-anchor="middle" font-size="13">30</text>
+<rect x="88" y="55" width="666" height="278" fill="none" stroke="#71859a"/>
+<circle cx="110.20" cy="333.00" r="2.8" fill="#175d88"/>
+<circle cx="132.40" cy="326.82" r="2.8" fill="#175d88"/>
+<circle cx="154.60" cy="326.82" r="2.8" fill="#175d88"/>
+<circle cx="176.80" cy="314.47" r="2.8" fill="#175d88"/>
+<circle cx="199.00" cy="326.82" r="2.8" fill="#175d88"/>
+<circle cx="221.20" cy="295.93" r="2.8" fill="#175d88"/>
+<circle cx="243.40" cy="326.82" r="2.8" fill="#175d88"/>
+<circle cx="265.60" cy="289.76" r="2.8" fill="#175d88"/>
+<circle cx="287.80" cy="308.29" r="2.8" fill="#175d88"/>
+<circle cx="310.00" cy="283.58" r="2.8" fill="#175d88"/>
+<circle cx="332.20" cy="326.82" r="2.8" fill="#175d88"/>
+<circle cx="354.40" cy="234.16" r="2.8" fill="#175d88"/>
+<circle cx="376.60" cy="326.82" r="2.8" fill="#175d88"/>
+<circle cx="398.80" cy="271.22" r="2.8" fill="#175d88"/>
+<circle cx="421.00" cy="277.40" r="2.8" fill="#175d88"/>
+<circle cx="443.20" cy="240.33" r="2.8" fill="#175d88"/>
+<circle cx="465.40" cy="326.82" r="2.8" fill="#175d88"/>
+<circle cx="487.60" cy="203.27" r="2.8" fill="#175d88"/>
+<circle cx="509.80" cy="326.82" r="2.8" fill="#175d88"/>
+<circle cx="532.00" cy="197.09" r="2.8" fill="#175d88"/>
+<circle cx="554.20" cy="265.04" r="2.8" fill="#175d88"/>
+<circle cx="576.40" cy="246.51" r="2.8" fill="#175d88"/>
+<circle cx="598.60" cy="326.82" r="2.8" fill="#175d88"/>
+<circle cx="620.80" cy="110.60" r="2.8" fill="#175d88"/>
+<circle cx="643.00" cy="295.93" r="2.8" fill="#175d88"/>
+<circle cx="665.20" cy="234.16" r="2.8" fill="#175d88"/>
+<circle cx="687.40" cy="252.69" r="2.8" fill="#175d88"/>
+<circle cx="709.60" cy="160.02" r="2.8" fill="#175d88"/>
+<circle cx="731.80" cy="326.82" r="2.8" fill="#175d88"/>
+<circle cx="754.00" cy="73.53" r="2.8" fill="#175d88"/>
+<polyline points="88.00,333.00 754.00,147.67" fill="none" stroke="#bd3d37" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="221.20" cy="295.93" r="4" fill="#168277"/>
+<circle cx="709.60" cy="160.02" r="4" fill="#168277"/>
+<text x="421.0" y="391" text-anchor="middle" font-size="15">n</text>
+<text transform="translate(22 194.0) rotate(-90)" text-anchor="middle" font-size="15">s(n)</text>
+<path d="M 95 365 h 22" stroke="#175d88" stroke-width="3"/>
+<text x="123" y="370" font-size="13">s(n)</text>
+<path d="M 320 365 h 22" stroke="#bd3d37" stroke-width="3"/>
+<text x="348" y="370" font-size="13">s(n) = n</text>
+<path d="M 545 365 h 22" stroke="#168277" stroke-width="3"/>
+<text x="573" y="370" font-size="13">6 et 28</text>
+</g></svg>
