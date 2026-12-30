@@ -3,76 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07182d">
   <meta name="description" content="Cours et exercices progressifs pour apprendre la programmation Python.">
   <title>Python, à votre rythme — Cours</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark">Py</span> Python, à votre rythme</a>
-    <nav aria-label="Navigation principale">
-      <a href="cours-debutant.html">Débutant</a>
-      <a href="cours-intermediaire.html">Intermédiaire</a>
-      <a href="exercices.html">Exercices</a>
-    </nav>
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html" aria-label="Python, à votre rythme — accueil">
+        <span class="wordmark-mark">Py</span>
+        <span class="wordmark-name">Python, à votre rythme</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Ouvrir le menu</span>
+        <span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="cours-debutant.html">Débutant</a>
+        <a href="cours-intermediaire.html">Intermédiaire</a>
+        <a href="exercices.html" class="nav-contact">Exercices <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow">Cours de programmation</p>
-      <h1>Apprenez Python,<br>un projet à la fois.</h1>
-      <p class="hero-copy">Des premiers programmes aux simulations et à la modélisation, avancez à votre rythme avec des notions concrètes et des exercices pour pratiquer.</p>
-      <a class="button button-light" href="#parcours">Explorer les parcours <span aria-hidden="true">→</span></a>
-      <span class="hero-orbit" aria-hidden="true"></span>
-    </section>
-
-    <section id="parcours" class="section">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow eyebrow-blue">Choisissez votre point de départ</p>
-          <h2>Des parcours progressifs</h2>
+  <main id="contenu">
+    <section class="hero" id="accueil">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span>Cours de programmation · Tous niveaux</p>
+          <h1>Comprendre le code.<br><span>Construire des projets.</span></h1>
+          <p class="hero-description">Des premiers programmes aux simulations numériques et à la modélisation, progressez avec des notions expliquées simplement et des exercices pour pratiquer.</p>
+          <div class="hero-tags" aria-label="Thèmes du cours">
+            <span>Python</span><span>Algorithmique</span><span>Simulation</span><span>Calcul scientifique</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#parcours">Explorer les parcours <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="exercices.html">Faire des exercices <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-location"><span aria-hidden="true">⌖</span> Parcours débutant · intermédiaire · avancé</p>
         </div>
-        <p>Vous pouvez commencer par les bases, puis approfondir les outils de calcul scientifique.</p>
+        <div class="code-window" aria-label="Exemple de code Python">
+          <div class="code-window-bar"><span></span><span></span><span></span><small>python / cours.py</small></div>
+          <pre><code><span class="code-purple">def</span> <span class="code-cyan">moyenne</span>(valeurs):
+    total = <span class="code-blue">sum</span>(valeurs)
+    <span class="code-purple">return</span> total / <span class="code-blue">len</span>(valeurs)
+
+notes = [<span class="code-gold">12</span>, <span class="code-gold">15</span>, <span class="code-gold">18</span>]
+<span class="code-blue">print</span>(moyenne(notes))</code></pre>
+          <div class="code-output"><span>&gt;</span> 15.0</div>
+          <span class="orbit-label orbit-label-top" aria-hidden="true">P · B · I</span>
+          <span class="orbit-label orbit-label-bottom" aria-hidden="true">n : ℕ → expérience</span>
+        </div>
       </div>
-      <div class="card-grid">
-        <article class="course-card">
-          <span class="card-icon mint" aria-hidden="true">⌨️</span>
-          <p class="card-level">Parcours 01 · Débutant</p>
-          <h3>Les fondamentaux de Python</h3>
-          <p>Variables, conditions, boucles, fonctions et listes : les outils pour écrire vos premiers programmes.</p>
-          <a class="text-link" href="cours-debutant.html">Commencer le cours <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="course-card">
-          <span class="card-icon lilac" aria-hidden="true">📊</span>
-          <p class="card-level">Parcours 02 · Intermédiaire</p>
-          <h3>Calcul scientifique et modèles</h3>
-          <p>Explorez les simulations, les approximations numériques et l'ajustement de modèles aux données.</p>
-          <a class="text-link" href="cours-intermediaire.html">Découvrir le parcours <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="course-card">
-          <span class="card-icon peach" aria-hidden="true">✍️</span>
-          <p class="card-level">Tous niveaux · Entraînement</p>
-          <h3>Exercices avec correction</h3>
-          <p>Testez votre compréhension avec des questions immédiates, des indices et des solutions expliquées.</p>
-          <a class="text-link" href="exercices.html">S'entraîner <span aria-hidden="true">→</span></a>
-        </article>
+      <div class="hero-bottom container">
+        <span>Syntaxe & logique</span><span class="hero-bottom-line" aria-hidden="true"></span><span>De la théorie aux applications</span>
       </div>
     </section>
 
-    <section class="method">
-      <div>
-        <p class="eyebrow eyebrow-blue">La méthode</p>
-        <h2>Comprendre, pratiquer, progresser.</h2>
-        <p>Chaque étape associe une explication courte, un exemple exécutable et une activité pour réutiliser la notion.</p>
+    <section id="parcours" class="intro section-pad">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark">Choisir un parcours</p>
+            <h2>De l’écriture du premier script<br><span>à la modélisation.</span></h2>
+          </div>
+          <p class="section-intro">Vous pouvez commencer par les bases, puis approfondir les outils de calcul scientifique à votre rythme.</p>
+        </div>
+        <div class="course-grid">
+          <article class="course-card">
+            <span class="card-index">01 / FONDAMENTAUX</span>
+            <div class="card-symbol" aria-hidden="true">⌨</div>
+            <h3>Les fondamentaux de Python</h3>
+            <p>Variables, conditions, boucles, fonctions et listes : les outils pour écrire vos premiers programmes.</p>
+            <div class="card-tags"><span>Syntaxe</span><span>Logique</span></div>
+            <a class="text-link" href="cours-debutant.html">Commencer le cours <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="course-card course-card-featured">
+            <span class="card-index">02 / MODÉLISATION</span>
+            <div class="card-symbol" aria-hidden="true">∿</div>
+            <h3>Calcul scientifique et modèles</h3>
+            <p>Explorez les simulations, les approximations numériques et l'ajustement de modèles aux données.</p>
+            <div class="card-tags"><span>NumPy</span><span>Simulation</span></div>
+            <a class="text-link" href="cours-intermediaire.html">Découvrir le parcours <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="course-card">
+            <span class="card-index">03 / ENTRAÎNEMENT</span>
+            <div class="card-symbol" aria-hidden="true">✓</div>
+            <h3>Exercices avec correction</h3>
+            <p>Testez votre compréhension avec des questions immédiates, des indices et des solutions expliquées.</p>
+            <div class="card-tags"><span>Quiz</span><span>Pratique</span></div>
+            <a class="text-link" href="exercices.html">S'entraîner <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
       </div>
-      <div class="steps">
-        <div class="step"><span>01</span><strong>Découvrir</strong><small>Une notion à la fois</small></div>
-        <div class="step"><span>02</span><strong>Pratiquer</strong><small>Des exercices guidés</small></div>
-        <div class="step"><span>03</span><strong>Appliquer</strong><small>Un projet concret</small></div>
+    </section>
+
+    <section class="method section-pad">
+      <div class="container method-grid">
+        <div>
+          <p class="eyebrow eyebrow-dark">La méthode</p>
+          <h2>Comprendre, pratiquer,<br><span>progresser.</span></h2>
+        </div>
+        <div class="method-list">
+          <div class="method-item"><span class="method-number">01</span><div><h3>Découvrir</h3><p>Une notion expliquée à la fois.</p></div></div>
+          <div class="method-item"><span class="method-number">02</span><div><h3>Pratiquer</h3><p>Des exercices pour réutiliser le code.</p></div></div>
+          <div class="method-item"><span class="method-number">03</span><div><h3>Appliquer</h3><p>Un mini-projet pour consolider.</p></div></div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">Cours de programmation Python · Apprenez à votre rythme</footer>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark footer-wordmark" href="#accueil"><span class="wordmark-mark">Py</span><span class="wordmark-name">Python, à votre rythme</span></a>
+      <p>Cours de programmation Python</p>
+      <a class="back-top" href="#accueil">Revenir en haut ↑</a>
+    </div>
+  </footer>
 </body>
 </html>

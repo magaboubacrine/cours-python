@@ -5,17 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Exercices interactifs de Python avec réponses et explications.">
   <title>Exercices interactifs — Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark">Py</span> Python, à votre rythme</a>
-    <nav aria-label="Navigation principale">
-      <a href="cours-debutant.html">Débutant</a>
-      <a href="cours-intermediaire.html">Intermédiaire</a>
-      <a href="exercices.html" aria-current="page">Exercices</a>
-    </nav>
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html"><span class="wordmark-mark">Py</span><span class="wordmark-name">Python, à votre rythme</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Ouvrir le menu</span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="cours-debutant.html">Débutant</a>
+        <a href="cours-intermediaire.html">Intermédiaire</a>
+        <a href="exercices.html" aria-current="page" class="nav-contact">Exercices <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </header>
   <main class="content">
     <a class="back-link" href="index.html">← Accueil</a>
@@ -78,6 +84,12 @@ print(moyenne([12, 15, 18]))  # 15.0</code></pre>
 
     <p class="note">Ces exercices sont des activités d'entraînement originales ; ils ne fournissent pas les réponses au contrôle continu.</p>
   </main>
-  <footer class="site-footer"><a href="index.html">Accueil</a> · <a href="cours-debutant.html">Revoir le cours débutant</a></footer>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark footer-wordmark" href="index.html"><span class="wordmark-mark">Py</span><span class="wordmark-name">Python, à votre rythme</span></a>
+      <p><a href="cours-debutant.html">Revoir le cours débutant</a></p>
+      <a class="back-top" href="#">Revenir en haut ↑</a>
+    </div>
+  </footer>
 </body>
 </html>
