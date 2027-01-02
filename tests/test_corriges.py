@@ -172,7 +172,13 @@ class CorrigesTests(unittest.TestCase):
         self.assertIsNone(first_passage([1, 0, 0], 1))
         self.assertIsNone(first_passage([], 1))
 
-        ergodic, spectral, continuous, gillespie = examples[1:]
+        ergodic = examples[1]
+        spectral = examples[2]
+        continuous = examples[3]
+        gillespie = examples[4]
+        periodic = examples[5]
+        classification = examples[6]
+        jump = examples[7]
         expected = np.array([2/7, 3/7, 2/7])
         self.assertTrue(np.allclose(expected @ ergodic["P"], expected))
         self.assertAlmostEqual(ergodic["frequence"][-1], expected[2], delta=0.05)
@@ -182,6 +188,11 @@ class CorrigesTests(unittest.TestCase):
         self.assertTrue(np.allclose(continuous["pi"], [5/9, 5/18, 1/6]))
         self.assertTrue(np.allclose(gillespie["temps"] / gillespie["t_max"],
                                     continuous["pi"], atol=0.05))
+        self.assertTrue(np.allclose(periodic["P"] @ periodic["P"] @ periodic["P"], np.eye(3)))
+        self.assertTrue(np.allclose(periodic["cesaro"], periodic["Pi"]))
+        self.assertEqual(classification["classes"], ([0, 1], [2]))
+        self.assertTrue(np.allclose(jump["Ptilde"].sum(axis=1), [1, 1, 1]))
+        self.assertTrue(np.allclose(jump["pi"] @ jump["Q"], 0))
 
 
 if __name__ == "__main__":

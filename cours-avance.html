@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=language-3">
-  <script src="advanced-translations.js?v=language-8" defer></script>
-  <script src="app.js?v=language-8" defer></script>
+  <script src="advanced-translations.js?v=language-9" defer></script>
+  <script src="app.js?v=language-9" defer></script>
 </head>
 <body data-course="advanced">
   <header class="site-header">
@@ -215,6 +215,68 @@ temps <span class="tok-operator">=</span> np<span class="tok-operator">.</span>z
             <p>Le spectre est <code>{1, 1/2, −1/6}</code>. Comme les deux autres modules sont strictement inférieurs à 1, <code>Pⁿ→Π</code>. Le second module dominant vaut <code>1/2</code>.</p>
           </details>
         </article>
+
+        <article class="statement">
+          <p class="eyebrow eyebrow-dark">Exercice 4 · Période et Cesàro</p>
+          <p>Soit un cycle orienté de période 3. Vérifier que <code>P³</code> vaut l'identité, que <code>Pⁿ</code> n'a pas de limite, mais que ses moyennes de Cesàro convergent vers <code>Π</code>.</p>
+          <details><summary>Afficher la solution</summary>
+            <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+
+P <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">([[</span><span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">0</span><span class="tok-operator">]</span>,
+             <span class="tok-operator">[</span><span class="tok-number">0</span>, <span class="tok-number">0</span>, <span class="tok-number">1</span><span class="tok-operator">]</span>,
+             <span class="tok-operator">[</span><span class="tok-number">1</span>, <span class="tok-number">0</span>, <span class="tok-number">0</span><span class="tok-operator">]</span>])
+Pi <span class="tok-operator">=</span> np<span class="tok-operator">.</span><span class="tok-builtin">full</span>((<span class="tok-number">3</span>, <span class="tok-number">3</span>), <span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span>)
+cesaro <span class="tok-operator">=</span> np<span class="tok-operator">.</span><span class="tok-builtin">zeros</span>((<span class="tok-number">3</span>, <span class="tok-number">3</span>))
+<span class="tok-keyword">for</span> n <span class="tok-keyword">in</span> <span class="tok-builtin">range</span>(<span class="tok-number">1</span>, <span class="tok-number">301</span>):
+    cesaro <span class="tok-operator">+=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>matrix_power(P, n)
+cesaro <span class="tok-operator">/=</span> <span class="tok-number">300</span>
+<span class="tok-builtin">print</span>(np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>matrix_power(P, <span class="tok-number">3</span>))
+<span class="tok-builtin">print</span>(np<span class="tok-operator">.</span>max(np<span class="tok-operator">.</span><span class="tok-builtin">abs</span>(cesaro <span class="tok-operator">-</span> Pi)))</code></pre>
+            <p>Les valeurs propres sont <code>1, e^{2iπ/3}, e^{−2iπ/3}</code>. La périodicité empêche la convergence ordinaire, mais l'ergodicité temporelle reste vraie.</p>
+          </details>
+        </article>
+
+        <article class="statement">
+          <p class="eyebrow eyebrow-dark">Exercice 5 · Classification des états</p>
+          <p>Classer les états 0, 1 et 2 de la chaîne dont la matrice est donnée ci-dessous.</p>
+          <details><summary>Afficher la solution</summary>
+            <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+
+P <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">([[</span><span class="tok-number">.8</span>, <span class="tok-number">.2</span>, <span class="tok-number">0</span><span class="tok-operator">]</span>,
+             <span class="tok-operator">[</span><span class="tok-number">.3</span>, <span class="tok-number">.7</span>, <span class="tok-number">0</span><span class="tok-operator">]</span>,
+             <span class="tok-operator">[</span><span class="tok-number">0</span>, <span class="tok-number">.1</span>, <span class="tok-number">.9</span><span class="tok-operator">]</span>])
+communicants <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array(<span class="tok-operator">[</span>
+    <span class="tok-operator">[</span><span class="tok-builtin">bool</span>(P<span class="tok-operator">[</span><span class="tok-number">i</span>, j]) <span class="tok-keyword">or</span> i <span class="tok-operator">==</span> j <span class="tok-keyword">for</span> j <span class="tok-keyword">in</span> <span class="tok-builtin">range</span>(<span class="tok-number">3</span>)<span class="tok-operator">]</span>
+    <span class="tok-keyword">for</span> i <span class="tok-keyword">in</span> <span class="tok-builtin">range</span>(<span class="tok-number">3</span>)
+])
+classes <span class="tok-operator">=</span> ([<span class="tok-number">0</span>, <span class="tok-number">1</span>], [<span class="tok-number">2</span>])</code></pre>
+            <p>Les états 0 et 1 communiquent et sont récurrents positifs. L'état 2 est un état absorbant récurrent positif. Ici les classes ne sont pas à l'intérieur d'une chaîne irréductible unique.</p>
+          </details>
+        </article>
+
+        <article class="statement">
+          <p class="eyebrow eyebrow-dark">Exercice 6 · Chaîne continue et chaîne incluse</p>
+          <p>Pour le générateur <code>Q</code> du temps continu, montrer que la chaîne incluse conserve les sauts et retrouver la loi stationnaire continue.</p>
+          <details><summary>Afficher la solution</summary>
+            <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+
+Q <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">([[</span><span class="tok-operator">-</span><span class="tok-number">2</span>, <span class="tok-number">2</span>, <span class="tok-number">0</span><span class="tok-operator">]</span>,
+             <span class="tok-operator">[</span><span class="tok-number">1</span>, <span class="tok-operator">-</span><span class="tok-number">4</span>, <span class="tok-number">3</span><span class="tok-operator">]</span>,
+             <span class="tok-operator">[</span><span class="tok-number">5</span>, <span class="tok-number">0</span>, <span class="tok-operator">-</span><span class="tok-number">5</span><span class="tok-operator">]</span>])
+q <span class="tok-operator">=</span> <span class="tok-operator">-</span>np<span class="tok-operator">.</span>diag(Q)
+Ptilde <span class="tok-operator">=</span> np<span class="tok-operator">.</span><span class="tok-builtin">zeros</span>((<span class="tok-number">3</span>, <span class="tok-number">3</span>))
+<span class="tok-keyword">for</span> i <span class="tok-keyword">in</span> <span class="tok-builtin">range</span>(<span class="tok-number">3</span>):
+    <span class="tok-keyword">for</span> j <span class="tok-keyword">in</span> <span class="tok-builtin">range</span>(<span class="tok-number">3</span>):
+        <span class="tok-keyword">if</span> i <span class="tok-operator">!=</span> j:
+            Ptilde[i, j] <span class="tok-operator">=</span> Q[i, j] <span class="tok-operator">/</span> q[i]
+w, V <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>eig(Ptilde.T)
+rho <span class="tok-operator">=</span> V[:, np<span class="tok-operator">.</span>argmin(np<span class="tok-operator">.</span><span class="tok-builtin">abs</span>(w <span class="tok-operator">-</span> <span class="tok-number">1</span>))].real
+rho <span class="tok-operator">/=</span> rho<span class="tok-operator">.</span>sum()
+pi <span class="tok-operator">=</span> rho <span class="tok-operator">/</span> q
+pi <span class="tok-operator">/=</span> pi<span class="tok-operator">.</span>sum()</code></pre>
+            <p>On vérifie <code>πQ = 0</code> et <code>∑π = 1</code>. La loi discrète <code>ρ</code> est pondérée par les durées moyennes <code>1/qᵢ</code> pour obtenir la loi continue <code>π</code>.</p>
+          </details>
+        </article>
       </div>
     </section>
 
@@ -226,6 +288,9 @@ temps <span class="tok-operator">=</span> np<span class="tok-operator">.</span>z
         <li>Estimez les temps moyens de premier passage par Monte-Carlo.</li>
         <li>Comparez <code>Pⁿ</code>, sa moyenne de Cesàro et sa loi stationnaire.</li>
         <li>Ajoutez une chaîne continue avec un temps de séjour exponentiel.</li>
+        <li>Produisez un tableau avec les erreurs spectrales pour 10, 50 et 100 pas.</li>
+        <li>Comparez vos résultats avec cinq graines reproductibles différentes.</li>
+        <li>Expliquez les écarts entre simulation, théorie et moyenne empirique.</li>
       </ol>
       <a class="text-link" href="exercices.html">Continuer vers les exercices <span aria-hidden="true">→</span></a>
     </section>
