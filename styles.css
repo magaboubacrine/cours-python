@@ -200,7 +200,16 @@ summary { width: fit-content; color: #176f86; font-size: 13px; font-weight: 700;
 .playground-status { padding: 5px 8px; border-radius: 20px; background: #edf6f7; color: #176f86; font: 700 9px var(--mono); }
 .python-playground > p { color: var(--muted); font-size: 12px; }
 .python-playground label { display: block; margin: 13px 0 5px; color: #557084; font: 800 10px var(--mono); text-transform: uppercase; }
-.python-playground textarea { width: 100%; min-height: 210px; resize: vertical; padding: 16px; border: 1px solid #31465a; border-radius: 5px; background: #19232d; color: #f8fbff; font: 400 13px/1.7 var(--mono); tab-size: 4; }
+.editor-frame { position: relative; border: 1px solid #3a424a; border-radius: 5px; overflow: hidden; background: #19232d; }
+.python-playground .editor-highlight, .python-playground textarea { width: 100%; min-height: 220px; margin: 0; padding: 16px; border: 0; border-radius: 0; font: 400 13px/1.7 var(--mono); letter-spacing: normal; tab-size: 4; white-space: pre; overflow-wrap: normal; }
+.python-playground .editor-highlight { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: #fff; background: #19232d; }
+.python-playground textarea { position: relative; display: block; resize: vertical; overflow: auto; background: #19232d; color: #fff; caret-color: #fff; }
+.editor-frame.highlight-ready .editor-highlight { display: block; }
+.editor-frame.highlight-ready textarea { background: transparent; color: transparent; -webkit-text-fill-color: transparent; }
+.editor-frame textarea::selection { background: rgba(142, 188, 255, .4); }
+.editor-frame:focus-within { outline: 3px solid #ffbf47; outline-offset: 3px; }
+.editor-highlight .tok-function { font-weight: 400; }
+.editor-highlight .tok-string { font-style: normal; }
 .playground-actions { display: flex; gap: 8px; margin: 10px 0 0; }
 .playground-run { border-color: #337d97; background: #337d97; color: var(--white); }
 .python-output { min-height: 82px; white-space: pre-wrap; }

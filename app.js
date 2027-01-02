@@ -82,6 +82,7 @@ if (languageButton && header && main) {
     "Calcul scientifique": "Scientific computing",
     "Explorer les parcours": "Explore courses",
     "Faire des exercices": "Try exercises",
+    "Bien démarrer": "Getting started",
     "Parcours débutant · intermédiaire · avancé": "Beginner · intermediate · advanced courses",
     "n : ℕ → expérience": "n : ℕ → experiment",
     "Syntaxe & logique": "Syntax & logic",
@@ -439,7 +440,10 @@ if (progressPanel) {
         if (typeof snapshot.pythonCode === "string") {
           localStorage.setItem("python-course-code", snapshot.pythonCode);
           const codeInput = document.querySelector("#python-code");
-          if (codeInput) codeInput.value = snapshot.pythonCode;
+          if (codeInput) {
+            codeInput.value = snapshot.pythonCode;
+            codeInput.dispatchEvent(new Event("input"));
+          }
         }
         updateProgress();
         if (snapshot.language === "en" && currentLanguage !== "en") languageButton.click();
@@ -470,12 +474,46 @@ if (playground) {
   const initialCode = codeInput.value;
   let pyodidePromise = null;
 
+  const editorFrame = codeInput.closest(".editor-frame");
+  const editorHighlight = editorFrame?.querySelector(".editor-highlight");
+  if (editorHighlight) {
+    const tokenPattern = /("""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|#[^\n]*|\b(?:def|class|if|elif|else|for|while|in|return|import|from|as|try|except|raise|with|and|or|not|is|pass|break|continue|lambda|yield|True|False|None)\b|\b(?:print|len|sum|range|enumerate|abs|list|int|float|str|next|ValueError)\b|\b\d+(?:\.\d+)?\b)/g;
+    function renderEditor() {
+      const code = codeInput.value;
+      const fragment = document.createDocumentFragment();
+      let end = 0;
+      for (const match of code.matchAll(tokenPattern)) {
+        fragment.append(document.createTextNode(code.slice(end, match.index)));
+        const token = document.createElement("span");
+        const text = match[0];
+        token.className = text.startsWith("#") ? "tok-comment"
+          : /^['"]/.test(text) ? "tok-string"
+          : /^\d/.test(text) ? "tok-number"
+          : /^(print|len|sum|range|enumerate|abs|list|int|float|str|next|ValueError)$/.test(text)
+            ? "tok-builtin" : "tok-keyword";
+        token.textContent = text;
+        fragment.append(token);
+        end = match.index + text.length;
+      }
+      fragment.append(document.createTextNode(code.slice(end) + "\n"));
+      editorHighlight.replaceChildren(fragment);
+    }
+    codeInput.addEventListener("input", renderEditor);
+    codeInput.addEventListener("scroll", () => {
+      editorHighlight.scrollTop = codeInput.scrollTop;
+      editorHighlight.scrollLeft = codeInput.scrollLeft;
+    });
+    renderEditor();
+    editorFrame.classList.add("highlight-ready");
+  }
+
   try {
     const savedCode = localStorage.getItem("python-course-code");
-    if (savedCode) codeInput.value = savedCode;
+    if (savedCode !== null) codeInput.value = savedCode;
   } catch (error) {
     console.warn("Code could not be restored:", error);
   }
+  codeInput.dispatchEvent(new Event("input"));
 
   codeInput.addEventListener("input", () => {
     try {
@@ -487,6 +525,7 @@ if (playground) {
 
   resetButton?.addEventListener("click", () => {
     codeInput.value = initialCode;
+    codeInput.dispatchEvent(new Event("input"));
     codeOutput.textContent = currentLanguage === "en"
       ? "Click Run to execute the program."
       : "Cliquez sur Exécuter pour lancer le programme.";
@@ -513,6 +552,10 @@ if (playground) {
       }));
       script.onerror = () => reject(new Error("Python runtime could not be downloaded."));
       document.head.append(script);
+    });
+    pyodidePromise = pyodidePromise.catch((error) => {
+      pyodidePromise = null;
+      throw error;
     });
     return pyodidePromise;
   }
@@ -585,6 +628,20 @@ def premiers_test():
     assert premiers_jusqua(1) == []
     assert premiers_jusqua(30) == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
 premiers_test()
+`,
+    suite: `
+def suite_test():
+    assert termes_suite(0) == []
+    assert termes_suite(1) == [0]
+    assert termes_suite(6) == [0, 1, 0.5, 0.75, 0.625, 0.6875]
+suite_test()
+`,
+    passage: `
+def passage_test():
+    assert premier_passage([0, 1, 1, 2], 2) == 3
+    assert premier_passage([1, 0, 1], 1) == 2
+    assert premier_passage([1, 0, 0], 1) is None
+passage_test()
 `
   };
 
@@ -608,15 +665,16 @@ try:
     exec(${test}, namespace)
 except BaseException as exc:
     traceback.print_exc(file=_challenge_output)
-    "FAIL\\n" + _challenge_output.getvalue()
+    _challenge_result = "FAIL\\n" + _challenge_output.getvalue()
 else:
-    "PASS"
+    _challenge_result = "PASS"
+_challenge_result
 `);
-      if (String(result).startsWith("PASS")) {
+      if (result === "PASS") {
         challengeResult.className = "challenge-result success";
         challengeResult.textContent = currentLanguage === "en"
-          ? "Tests passed. Your implementation is valid."
-          : "Tests réussis. Votre implémentation est valide.";
+          ? "All listed tests passed; other cases may still fail."
+          : "Tous les tests indiqués ont réussi ; d'autres cas peuvent échouer.";
       } else {
         challengeResult.className = "challenge-result error";
         challengeResult.textContent = currentLanguage === "en"

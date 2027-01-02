@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=language-11">
-  <script src="advanced-translations.js?v=language-11" defer></script>
-  <script src="app.js?v=language-11" defer></script>
+  <link rel="stylesheet" href="styles.css?v=language-12">
+  <script src="advanced-translations.js?v=language-12" defer></script>
+  <script src="app.js?v=language-12" defer></script>
 </head>
 <body data-course="advanced">
   <header class="site-header">
@@ -245,12 +245,13 @@ cesaro <span class="tok-operator">/=</span> <span class="tok-number">300</span>
 P <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">([[</span><span class="tok-number">.8</span>, <span class="tok-number">.2</span>, <span class="tok-number">0</span><span class="tok-operator">]</span>,
              <span class="tok-operator">[</span><span class="tok-number">.3</span>, <span class="tok-number">.7</span>, <span class="tok-number">0</span><span class="tok-operator">]</span>,
              <span class="tok-operator">[</span><span class="tok-number">0</span>, <span class="tok-number">.1</span>, <span class="tok-number">.9</span><span class="tok-operator">]</span>])
-communicants <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array(<span class="tok-operator">[</span>
-    <span class="tok-operator">[</span><span class="tok-builtin">bool</span>(P<span class="tok-operator">[</span><span class="tok-number">i</span>, j]) <span class="tok-keyword">or</span> i <span class="tok-operator">==</span> j <span class="tok-keyword">for</span> j <span class="tok-keyword">in</span> <span class="tok-builtin">range</span>(<span class="tok-number">3</span>)<span class="tok-operator">]</span>
-    <span class="tok-keyword">for</span> i <span class="tok-keyword">in</span> <span class="tok-builtin">range</span>(<span class="tok-number">3</span>)
-])
-classes <span class="tok-operator">=</span> ([<span class="tok-number">0</span>, <span class="tok-number">1</span>], [<span class="tok-number">2</span>])</code></pre>
-            <p>Les états 0 et 1 communiquent et sont récurrents positifs. L'état 2 est un état absorbant récurrent positif. Ici les classes ne sont pas à l'intérieur d'une chaîne irréductible unique.</p>
+accessible <span class="tok-operator">=</span> P <span class="tok-operator">&gt;</span> <span class="tok-number">0</span>
+np.fill_diagonal(accessible, <span class="tok-keyword">True</span>)
+<span class="tok-keyword">for</span> k <span class="tok-keyword">in</span> <span class="tok-builtin">range</span>(<span class="tok-number">3</span>):
+    accessible <span class="tok-operator">|=</span> accessible[:, k, <span class="tok-keyword">None</span>] <span class="tok-operator">&amp;</span> accessible[k, <span class="tok-keyword">None</span>, :]
+communicants <span class="tok-operator">=</span> accessible <span class="tok-operator">&amp;</span> accessible.T
+<span class="tok-builtin">print</span>(communicants)</code></pre>
+            <p>Les états 0 et 1 forment une classe fermée et sont récurrents positifs. L'état 2 est transitoire : il peut atteindre 1, mais aucun des états 0 et 1 ne peut revenir vers 2.</p>
           </details>
         </article>
 

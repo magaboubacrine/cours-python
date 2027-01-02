@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=language-11">
-  <script src="practice-translations.js?v=language-11" defer></script>
-  <script src="app.js?v=language-11" defer></script>
+  <link rel="stylesheet" href="styles.css?v=language-12">
+  <script src="practice-translations.js?v=language-12" defer></script>
+  <script src="app.js?v=language-12" defer></script>
 </head>
 <body data-practice="exercises">
   <header class="site-header">
@@ -35,6 +35,14 @@
       <h1>À vous de pratiquer.</h1>
       <p>Répondez aux questions, puis entraînez-vous à programmer avec des exercices inspirés des solutions. Les corrections s'affichent à la demande.</p>
     </header>
+
+    <section class="callout" id="demarrer">
+      <strong>Bien démarrer</strong>
+      <p>Choisissez un parcours, lisez les prérequis, puis essayez les quiz et les exercices ci-dessous.</p>
+      <p>Pour exécuter Python dans l'atelier, utilisez un navigateur récent et une connexion Internet : le moteur est téléchargé au premier lancement. Si le téléchargement échoue, vérifiez votre connexion et réessayez.</p>
+      <p>La progression des quiz et le code restent dans ce navigateur. Exportez-les pour les transférer ; l'import remplace les données locales.</p>
+      <p>L'atelier exécute du Python simple ; NumPy, les graphiques et la saisie interactive ne sont pas garantis. Pour ces exercices, utilisez votre environnement Python local.</p>
+    </section>
 
     <section class="callout">
       <strong>Vous cherchez le contrôle continu et ses solutions complètes ?</strong>
@@ -71,12 +79,15 @@
       </div>
       <p>Le code est exécuté uniquement sur votre appareil. La première exécution peut prendre quelques secondes.</p>
       <label for="python-code">Votre programme</label>
-      <textarea id="python-code" spellcheck="false">def moyenne(valeurs):
+      <div class="editor-frame">
+      <pre class="editor-highlight" aria-hidden="true"></pre>
+      <textarea id="python-code" spellcheck="false" wrap="off">def moyenne(valeurs):
     if len(valeurs) == 0:
         raise ValueError("Liste vide")
     return sum(valeurs) / len(valeurs)
 
 print(moyenne([12, 15, 18]))</textarea>
+      </div>
       <div class="playground-actions">
         <button class="playground-run" type="button">Exécuter</button>
         <button class="playground-reset" type="button">Code initial</button>
@@ -89,10 +100,23 @@ print(moyenne([12, 15, 18]))</textarea>
           <option value="moyenne">Calculer une moyenne</option>
           <option value="pgcd">Calculer un PGCD</option>
           <option value="premiers">Lister les nombres premiers</option>
+          <option value="suite">Calculer une suite récurrente</option>
+          <option value="passage">Temps de premier passage</option>
         </select>
         <button class="challenge-check" type="button">Tester mon code</button>
         <p class="challenge-result" aria-live="polite"></p>
       </div>
+      <details>
+        <summary>Critères des exercices validés</summary>
+        <p>Pour réussir, tous les tests indiqués doivent passer. C'est une autoévaluation locale, pas une note officielle ni une preuve de correction générale.</p>
+        <ul>
+          <li>Moyenne : valeurs ordinaires et négatives ; une liste vide doit lever ValueError.</li>
+          <li>PGCD : entiers positifs, négatifs et second argument nul.</li>
+          <li>Nombres premiers : listes jusqu'à 1, 10 et 30.</li>
+          <li>Suite : écrire termes_suite(n), qui renvoie les n premiers termes avec v₀ = 0, v₁ = 1 et vₙ₊₂ = (vₙ + vₙ₊₁)/2 ; tester n = 0, 1 et 6.</li>
+          <li>Premier passage : écrire premier_passage(trajectoire, cible), qui renvoie le premier indice strictement positif atteint ou None ; tester une cible atteinte, absente et un retour.</li>
+        </ul>
+      </details>
     </section>
 
     <section class="quiz-card" aria-labelledby="quiz-basics">

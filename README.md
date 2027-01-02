@@ -21,6 +21,8 @@ La page d'exercices conserve localement les réponses correctes et le code de l'
 
 La progression peut être exportée au format JSON depuis la page d'exercices, puis importée sur un autre appareil. Les données restent locales; elles ne sont ni envoyées ni synchronisées sur un serveur.
 
+L'atelier propose une coloration inspirée de Spyder et une autoévaluation locale pour cinq exercices. Les critères sont affichés à côté du validateur : les tests ne constituent ni une note officielle ni une preuve exhaustive. Pour NumPy, les graphiques ou les entrées interactives, utilisez un environnement Python local.
+
 Le pied de chaque page affiche le nom de l'auteur et cinq profils principaux (GitHub, LinkedIn, HAL, arXiv, ORCID). Le menu « Autres profils » regroupe le site personnel et IdRef.
 
 ## Prévisualiser

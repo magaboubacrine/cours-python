@@ -15,7 +15,7 @@ window.advancedTranslations = {
   "La périodicité empêche la convergence ordinaire, mais l'ergodicité temporelle reste vraie.": "Periodicity prevents ordinary convergence, but time ergodicity remains true.",
   "Exercice 5 · Classification des états": "Exercise 5 · State classification",
   "Classer les états 0, 1 et 2 de la chaîne dont la matrice est donnée ci-dessous.": "Classify states 0, 1 and 2 of the chain whose matrix is given below.",
-  "Les états 0 et 1 communiquent et sont récurrents positifs. L'état 2 est un état absorbant récurrent positif. Ici les classes ne sont pas à l'intérieur d'une chaîne irréductible unique.": "States 0 and 1 communicate and are positive recurrent. State 2 is an absorbing positive recurrent state. Here the classes do not belong to a single irreducible chain.",
+  "Les états 0 et 1 forment une classe fermée et sont récurrents positifs. L'état 2 est transitoire : il peut atteindre 1, mais aucun des états 0 et 1 ne peut revenir vers 2.": "States 0 and 1 form a closed class and are positive recurrent. State 2 is transient: it can reach 1, but neither 0 nor 1 can return to 2.",
   "Exercice 6 · Chaîne continue et chaîne incluse": "Exercise 6 · Continuous-time chain and jump chain",
   "Pour le générateur": "For the generator",
   "du temps continu, montrer que la chaîne incluse conserve les sauts et retrouver la loi stationnaire continue.": "of the continuous-time chain, show that the jump chain preserves jumps and recover the continuous stationary distribution.",

@@ -190,7 +190,11 @@ class CorrigesTests(unittest.TestCase):
                                     continuous["pi"], atol=0.05))
         self.assertTrue(np.allclose(periodic["P"] @ periodic["P"] @ periodic["P"], np.eye(3)))
         self.assertTrue(np.allclose(periodic["cesaro"], periodic["Pi"]))
-        self.assertEqual(classification["classes"], ([0, 1], [2]))
+        self.assertTrue(np.array_equal(classification["communicants"],
+                                       [[True, True, False], [True, True, False],
+                                        [False, False, True]]))
+        self.assertTrue(classification["accessible"][2, 0])
+        self.assertFalse(classification["accessible"][0, 2])
         self.assertTrue(np.allclose(jump["Ptilde"].sum(axis=1), [1, 1, 1]))
         self.assertTrue(np.allclose(jump["pi"] @ jump["Q"], 0))
 
