@@ -17,6 +17,8 @@ Le bouton FR/EN mémorise la langue choisie dans le navigateur. L'accueil, les c
 
 Les durées des parcours sont indicatives. Le cours avancé synthétise une sélection du polycopié ; ses trois graphiques sont des schémas illustratifs, pas des sorties de simulation.
 
+La page d'exercices conserve localement les réponses correctes et le code de l'atelier. L'exécution Python utilise Pyodide depuis un CDN au premier lancement; elle reste limitée au navigateur et nécessite une connexion pour charger le moteur.
+
 Le pied de chaque page affiche le nom de l'auteur et cinq profils principaux (GitHub, LinkedIn, HAL, arXiv, ORCID). Le menu « Autres profils » regroupe le site personnel et IdRef.
 
 ## Prévisualiser

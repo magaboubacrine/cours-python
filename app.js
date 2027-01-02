@@ -271,6 +271,22 @@ if (languageButton && header && main) {
     languageButton.lang = useEnglish ? "fr" : "en";
     document.title = useEnglish && isHome ? "Python, at your own pace — Courses"
       : useEnglish && (course || translatedPractice) ? (course || translatedPractice).title : originalTitle;
+    const progressMeter = document.querySelector(".progress-meter");
+    const progressCount = document.querySelector("#progress-count");
+    if (progressMeter && progressCount) {
+      const count = Number(progressMeter.getAttribute("aria-valuenow") || 0);
+      const total = Number(progressMeter.getAttribute("aria-valuemax") || 0);
+      progressCount.textContent = useEnglish
+        ? `${count} / ${total} quizzes completed`
+        : `${count} / ${total} quiz terminés`;
+    }
+    const playgroundStatus = document.querySelector(".playground-status");
+    if (playgroundStatus && ["Prêt", "Ready", "Terminé", "Completed", "Chargement de Python...", "Loading Python...", "Exécution...", "Running...", "Erreur d'exécution", "Runtime error"].includes(playgroundStatus.textContent)) {
+      const statusMap = useEnglish
+        ? { "Prêt": "Ready", "Chargement de Python...": "Loading Python...", "Exécution...": "Running...", "Terminé": "Completed", "Erreur d'exécution": "Runtime error" }
+        : { "Ready": "Ready", "Loading Python...": "Prêt", "Running...": "Prêt", "Completed": "Terminé", "Runtime error": "Erreur d'exécution" };
+      playgroundStatus.textContent = statusMap[playgroundStatus.textContent] || playgroundStatus.textContent;
+    }
   }
 
   let language = "fr";
@@ -310,6 +326,170 @@ document.querySelectorAll(".quiz-card").forEach((quiz) => {
   });
 
 });
+
+const progressPanel = document.querySelector(".progress-panel");
+if (progressPanel) {
+  const progressMeter = progressPanel.querySelector(".progress-meter");
+  const progressCount = progressPanel.querySelector("#progress-count");
+  const progressBar = progressPanel.querySelector("#progress-bar");
+  const resetProgress = progressPanel.querySelector(".progress-reset");
+  const quizCards = [...document.querySelectorAll(".quiz-card")];
+
+  function readCompleted() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("python-course-progress") || "[]");
+      return new Set(saved.filter((index) => Number.isInteger(index)));
+    } catch (error) {
+      return new Set();
+    }
+  }
+
+  function saveCompleted(completed) {
+    try {
+      localStorage.setItem("python-course-progress", JSON.stringify([...completed]));
+    } catch (error) {
+      console.warn("Progress could not be saved:", error);
+    }
+  }
+
+  const completed = readCompleted();
+
+  function updateProgress() {
+    const total = quizCards.length;
+    const count = [...completed].filter((index) => index < total).length;
+    const label = currentLanguage === "en"
+      ? `${count} / ${total} quizzes completed`
+      : `${count} / ${total} quiz terminés`;
+    progressCount.textContent = label;
+    progressBar.style.width = `${total ? (count / total) * 100 : 0}%`;
+    progressMeter.setAttribute("aria-valuenow", String(count));
+    progressMeter.setAttribute("aria-valuemax", String(total));
+  }
+
+  quizCards.forEach((quiz, index) => {
+    quiz.dataset.progressIndex = String(index);
+    if (completed.has(index)) quiz.classList.add("quiz-completed");
+  });
+
+  quizCards.forEach((quiz, index) => {
+    quiz.querySelectorAll(".answer").forEach((answer) => {
+      answer.addEventListener("click", () => {
+        if (answer.dataset.correct === "true") {
+          completed.add(index);
+          quiz.classList.add("quiz-completed");
+          saveCompleted(completed);
+          updateProgress();
+        }
+      });
+    });
+  });
+
+  resetProgress?.addEventListener("click", () => {
+    completed.clear();
+    saveCompleted(completed);
+    quizCards.forEach((quiz) => quiz.classList.remove("quiz-completed"));
+    updateProgress();
+  });
+
+  updateProgress();
+}
+
+const playground = document.querySelector(".python-playground");
+if (playground) {
+  const codeInput = playground.querySelector("#python-code");
+  const codeOutput = playground.querySelector("#python-output");
+  const runButton = playground.querySelector(".playground-run");
+  const resetButton = playground.querySelector(".playground-reset");
+  const status = playground.querySelector(".playground-status");
+  const initialCode = codeInput.value;
+  let pyodidePromise = null;
+
+  try {
+    const savedCode = localStorage.getItem("python-course-code");
+    if (savedCode) codeInput.value = savedCode;
+  } catch (error) {
+    console.warn("Code could not be restored:", error);
+  }
+
+  codeInput.addEventListener("input", () => {
+    try {
+      localStorage.setItem("python-course-code", codeInput.value);
+    } catch (error) {
+      console.warn("Code could not be saved:", error);
+    }
+  });
+
+  resetButton?.addEventListener("click", () => {
+    codeInput.value = initialCode;
+    codeOutput.textContent = currentLanguage === "en"
+      ? "Click Run to execute the program."
+      : "Cliquez sur Exécuter pour lancer le programme.";
+    try {
+      localStorage.setItem("python-course-code", initialCode);
+    } catch (error) {
+      console.warn("Code could not be reset:", error);
+    }
+  });
+
+  function loadPyodideRuntime() {
+    if (pyodidePromise) return pyodidePromise;
+    pyodidePromise = new Promise((resolve, reject) => {
+      if (window.loadPyodide) {
+        resolve(window.loadPyodide({
+          indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"
+        }));
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+      script.onload = () => resolve(window.loadPyodide({
+        indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"
+      }));
+      script.onerror = () => reject(new Error("Python runtime could not be downloaded."));
+      document.head.append(script);
+    });
+    return pyodidePromise;
+  }
+
+  runButton?.addEventListener("click", async () => {
+    status.textContent = currentLanguage === "en" ? "Loading Python..." : "Chargement de Python...";
+    runButton.disabled = true;
+    try {
+      const pyodide = await loadPyodideRuntime();
+      status.textContent = currentLanguage === "en" ? "Running..." : "Exécution...";
+      const code = JSON.stringify(codeInput.value);
+      const output = await pyodide.runPythonAsync(`
+import sys
+import io
+import traceback
+_course_output = io.StringIO()
+_course_stdout = sys.stdout
+sys.stdout = _course_output
+try:
+    exec(${code}, {})
+except BaseException:
+    traceback.print_exc(file=_course_output)
+finally:
+    sys.stdout = _course_stdout
+_course_output.getvalue()
+`);
+      codeOutput.textContent = output || (currentLanguage === "en"
+        ? "Program completed with no output."
+        : "Programme terminé sans résultat.");
+      status.textContent = currentLanguage === "en" ? "Completed" : "Terminé";
+    } catch (error) {
+      const runtimeDownloadError = error?.message === "Python runtime could not be downloaded.";
+      codeOutput.textContent = runtimeDownloadError
+        ? (currentLanguage === "en"
+          ? "The Python runtime could not be downloaded. Check your connection and try again."
+          : "Le moteur Python n'a pas pu être téléchargé. Vérifiez votre connexion puis réessayez.")
+        : (error?.message || String(error));
+      status.textContent = currentLanguage === "en" ? "Runtime error" : "Erreur d'exécution";
+    } finally {
+      runButton.disabled = false;
+    }
+  });
+}
 
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");

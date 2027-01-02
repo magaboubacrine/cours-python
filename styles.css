@@ -183,6 +183,24 @@ code { font-family: var(--mono); }
 details { margin-top: 15px; color: var(--muted); }
 summary { width: fit-content; color: #176f86; font-size: 13px; font-weight: 700; cursor: pointer; }
 .practice-box { margin-top: 28px; }
+.progress-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 280px) auto; align-items: center; gap: 22px; margin: 28px 0; padding: 22px 24px; border: 1px solid #d5e0e9; border-radius: 6px; background: var(--white); }
+.progress-copy h2 { margin: 0 0 5px; font-size: 22px; }
+.progress-copy p:last-child { margin: 0; color: var(--muted); font-size: 12px; }
+.progress-meter { font-size: 11px; font-weight: 800; color: #176f86; }
+.progress-track { height: 7px; margin-top: 7px; overflow: hidden; border-radius: 10px; background: #dde7ef; }
+.progress-track span { display: block; width: 0; height: 100%; border-radius: 10px; background: #337d97; transition: width .25s ease; }
+.quiz-completed { border-color: #83e0ba; }
+.progress-reset, .playground-run, .playground-reset { min-height: 38px; padding: 8px 12px; border: 1px solid #bfd0dd; border-radius: 4px; background: var(--white); color: #176f86; font: 800 11px var(--font); cursor: pointer; }
+.python-playground { margin: 28px 0; padding: 24px; border: 1px solid #d5e0e9; border-radius: 6px; background: var(--white); }
+.playground-heading { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
+.playground-heading h2 { margin: 0; font-size: 24px; }
+.playground-status { padding: 5px 8px; border-radius: 20px; background: #edf6f7; color: #176f86; font: 700 9px var(--mono); }
+.python-playground > p { color: var(--muted); font-size: 12px; }
+.python-playground label { display: block; margin: 13px 0 5px; color: #557084; font: 800 10px var(--mono); text-transform: uppercase; }
+.python-playground textarea { width: 100%; min-height: 210px; resize: vertical; padding: 16px; border: 1px solid #31465a; border-radius: 5px; background: #19232d; color: #f8fbff; font: 400 13px/1.7 var(--mono); tab-size: 4; }
+.playground-actions { display: flex; gap: 8px; margin: 10px 0 0; }
+.playground-run { border-color: #337d97; background: #337d97; color: var(--white); }
+.python-output { min-height: 82px; white-space: pre-wrap; }
 .note { color: var(--muted); font-size: 12px; }
 
 .site-footer { background: var(--navy); color: #8093a9; }
@@ -263,6 +281,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .lesson { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
   .lesson-number { width: 34px; height: 34px; border-radius: 10px; }
   .answers { grid-template-columns: 1fr; }
+  .progress-panel { grid-template-columns: 1fr; }
+  .progress-reset { width: 100%; }
   .next-step { align-items: flex-start; flex-direction: column; }
   .footer-inner { min-height: auto; flex-wrap: wrap; justify-content: space-between; padding: 20px 0; }
   .footer-author { order: 2; width: 100%; margin: 8px 0 2px; }

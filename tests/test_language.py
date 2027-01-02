@@ -82,6 +82,17 @@ class LanguageMarkupTests(unittest.TestCase):
         ):
             self.assertIn(url, app)
 
+    def test_exercise_page_has_progress_and_python_playground(self):
+        page = (ROOT / "exercices.html").read_text(encoding="utf-8")
+        self.assertIn('class="progress-panel"', page)
+        self.assertIn('class="python-playground"', page)
+        self.assertIn('id="python-code"', page)
+        self.assertIn('id="python-output"', page)
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn("python-course-progress", app)
+        self.assertIn("python-course-code", app)
+        self.assertIn("cdn.jsdelivr.net/pyodide", app)
+
     def test_language_button_and_assets_on_each_page(self):
         for page in PAGES:
             with self.subTest(page=page):
@@ -89,22 +100,22 @@ class LanguageMarkupTests(unittest.TestCase):
                 parser.feed((ROOT / page).read_text(encoding="utf-8"))
                 self.assertEqual(len(parser.buttons), 1)
                 self.assertIn("hidden", parser.buttons[0])
-                self.assertIn("app.js?v=language-9", parser.scripts)
+                self.assertIn("app.js?v=language-10", parser.scripts)
                 if page in ("cours-debutant.html", "cours-intermediaire.html"):
-                    self.assertLess(parser.scripts.index("course-translations.js?v=language-9"),
-                                    parser.scripts.index("app.js?v=language-9"))
+                    self.assertLess(parser.scripts.index("course-translations.js?v=language-10"),
+                                    parser.scripts.index("app.js?v=language-10"))
                 if page == "cours-avance.html":
-                    self.assertLess(parser.scripts.index("advanced-translations.js?v=language-9"),
-                                    parser.scripts.index("app.js?v=language-9"))
+                    self.assertLess(parser.scripts.index("advanced-translations.js?v=language-10"),
+                                    parser.scripts.index("app.js?v=language-10"))
                 for script in {
                     "exercices.html": ("practice-translations.js",),
                     "solutions-exercices-cc.html": ("solutions-translations.js", "assessment-translations.js"),
                     "solutions-tp2.html": ("solutions-translations.js",),
                     "solutions-tp3.html": ("solutions-translations.js",),
                 }.get(page, ()):
-                    self.assertLess(parser.scripts.index(f"{script}?v=language-9"),
-                                    parser.scripts.index("app.js?v=language-9"))
-                self.assertIn("styles.css?v=language-3", parser.styles)
+                    self.assertLess(parser.scripts.index(f"{script}?v=language-10"),
+                                    parser.scripts.index("app.js?v=language-10"))
+                self.assertIn("styles.css?v=language-10", parser.styles)
 
     def test_lesson_and_practice_text_has_english_translations(self):
         entries = re.compile(r'^\s*("(?:\\.|[^"\\])*")\s*:\s*("(?:\\.|[^"\\])*")\s*,?\s*$', re.M)
