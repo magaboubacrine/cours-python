@@ -122,7 +122,7 @@ if (languageButton && header && main) {
     "À propos de l'auteur": "About the author",
     "J'ai conçu ce cours pour rendre Python accessible aux débutants comme aux étudiants qui souhaitent approfondir le calcul scientifique.": "I designed this course to make Python accessible to beginners and to students who want to go further in scientific computing.",
     "J'y partage une démarche progressive avec des notions expliquées, des exemples exécutables et des exercices corrigés, afin de relier la théorie à la pratique.": "I share a progressive approach with clear explanations, runnable examples and worked exercises that connect theory with practice.",
-    "Découvrir mon site personnel": "Visit my personal website",
+    "Découvrir mon portfolio complet": "Explore my full portfolio",
     "Cours de programmation Python": "Python programming courses",
     "Revenir en haut ↑": "Back to top ↑",
     "Profils scientifiques": "Academic profiles",

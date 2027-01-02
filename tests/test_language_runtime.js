@@ -36,7 +36,7 @@ function setup(initialLanguage, translationAvailable = true, isHome = false) {
     parentElement: { closest() { return false; } }
   };
   const authorLink = {
-    nodeValue: "Découvrir mon site personnel",
+    nodeValue: "Découvrir mon portfolio complet",
     parentElement: { closest() { return false; } }
   };
   const authorDescription = {
@@ -121,9 +121,9 @@ home.button.click();
 assert.equal(home.authorHeading.nodeValue, "About the author");
 assert.equal(home.authorDescription.nodeValue, "I designed this course to make Python accessible to beginners and to students who want to go further in scientific computing.");
 assert.equal(home.authorMethod.nodeValue, "I share a progressive approach with clear explanations, runnable examples and worked exercises that connect theory with practice.");
-assert.equal(home.authorLink.nodeValue, "Visit my personal website");
+assert.equal(home.authorLink.nodeValue, "Explore my full portfolio");
 home.button.click();
 assert.equal(home.authorHeading.nodeValue, "À propos de l'auteur");
 assert.match(home.authorDescription.nodeValue, /^J'ai conçu ce cours/);
 assert.match(home.authorMethod.nodeValue, /^J'y partage/);
-assert.equal(home.authorLink.nodeValue, "Découvrir mon site personnel");
+assert.equal(home.authorLink.nodeValue, "Découvrir mon portfolio complet");
