@@ -40,11 +40,11 @@ function setup(initialLanguage, translationAvailable = true, isHome = false) {
     parentElement: { closest() { return false; } }
   };
   const authorDescription = {
-    nodeValue: "Ce cours s'adresse aux personnes qui souhaitent apprendre Python ou approfondir le calcul scientifique, notamment par la simulation et les chaînes de Markov.",
+    nodeValue: "J'ai conçu ce cours pour rendre Python accessible aux débutants comme aux étudiants qui souhaitent approfondir le calcul scientifique.",
     parentElement: { closest() { return false; } }
   };
   const authorMethod = {
-    nodeValue: "La démarche associe notions expliquées, exemples de code et exercices corrigés pour relier théorie et pratique.",
+    nodeValue: "J'y partage une démarche progressive avec des notions expliquées, des exemples exécutables et des exercices corrigés, afin de relier la théorie à la pratique.",
     parentElement: { closest() { return false; } }
   };
   correct.dataset.correct = "true";
@@ -119,11 +119,11 @@ const home = setup("fr", true, true);
 assert.equal(home.authorHeading.nodeValue, "À propos de l'auteur");
 home.button.click();
 assert.equal(home.authorHeading.nodeValue, "About the author");
-assert.equal(home.authorDescription.nodeValue, "This course is for people who want to learn Python or explore scientific computing further, including simulation and Markov chains.");
-assert.equal(home.authorMethod.nodeValue, "The approach combines explanations, code examples and worked exercises to connect theory with practice.");
+assert.equal(home.authorDescription.nodeValue, "I designed this course to make Python accessible to beginners and to students who want to go further in scientific computing.");
+assert.equal(home.authorMethod.nodeValue, "I share a progressive approach with clear explanations, runnable examples and worked exercises that connect theory with practice.");
 assert.equal(home.authorLink.nodeValue, "Visit my personal website");
 home.button.click();
 assert.equal(home.authorHeading.nodeValue, "À propos de l'auteur");
-assert.match(home.authorDescription.nodeValue, /^Ce cours s'adresse/);
-assert.match(home.authorMethod.nodeValue, /^La démarche associe/);
+assert.match(home.authorDescription.nodeValue, /^J'ai conçu ce cours/);
+assert.match(home.authorMethod.nodeValue, /^J'y partage/);
 assert.equal(home.authorLink.nodeValue, "Découvrir mon site personnel");

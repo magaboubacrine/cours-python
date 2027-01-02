@@ -117,7 +117,9 @@ h2 { margin-bottom: 0; font-size: clamp(30px, 3.5vw, 43px); font-weight: 700; le
 .method-item p { margin-bottom: 0; color: #67778b; font-size: 11px; }
 .about-author { background: var(--white); }
 .about-author h2 { font-size: clamp(26px, 3vw, 36px); overflow-wrap: anywhere; }
+.author-intro { padding-left: 30px; border-left: 1px solid #d4dde7; }
 .author-intro p { color: #58697f; font-size: 14px; line-height: 1.8; }
+.author-intro p:first-child { color: #1d3147; font-size: 16px; font-weight: 700; }
 
 .content { max-width: 850px; margin: 0 auto; padding: 18px 24px 40px; }
 .back-link { display: inline-block; margin: 0 0 25px; color: #14667d; font-size: 12px; font-weight: 800; text-decoration: none; }
@@ -290,6 +292,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .hero-bottom-line { width: 20px; }
   .section-pad { padding: 70px 0; }
   .section-heading, .method-grid { align-items: start; flex-direction: column; grid-template-columns: 1fr; gap: 22px; }
+  .author-intro { padding-left: 0; border-left: 0; }
   .section-heading { display: flex; }
   .section-intro { font-size: 11px; }
   h2 { font-size: 32px; }

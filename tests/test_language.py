@@ -127,22 +127,22 @@ class LanguageMarkupTests(unittest.TestCase):
                 parser.feed((ROOT / page).read_text(encoding="utf-8"))
                 self.assertEqual(len(parser.buttons), 1)
                 self.assertIn("hidden", parser.buttons[0])
-                self.assertIn("app.js?v=language-13", parser.scripts)
+                self.assertIn("app.js?v=language-14", parser.scripts)
                 if page in ("cours-debutant.html", "cours-intermediaire.html"):
-                    self.assertLess(parser.scripts.index("course-translations.js?v=language-13"),
-                                    parser.scripts.index("app.js?v=language-13"))
+                    self.assertLess(parser.scripts.index("course-translations.js?v=language-14"),
+                                    parser.scripts.index("app.js?v=language-14"))
                 if page == "cours-avance.html":
-                    self.assertLess(parser.scripts.index("advanced-translations.js?v=language-13"),
-                                    parser.scripts.index("app.js?v=language-13"))
+                    self.assertLess(parser.scripts.index("advanced-translations.js?v=language-14"),
+                                    parser.scripts.index("app.js?v=language-14"))
                 for script in {
                     "exercices.html": ("practice-translations.js",),
                     "solutions-exercices-cc.html": ("solutions-translations.js", "assessment-translations.js"),
                     "solutions-tp2.html": ("solutions-translations.js",),
                     "solutions-tp3.html": ("solutions-translations.js",),
                 }.get(page, ()):
-                    self.assertLess(parser.scripts.index(f"{script}?v=language-13"),
-                                    parser.scripts.index("app.js?v=language-13"))
-                self.assertIn("styles.css?v=language-13", parser.styles)
+                    self.assertLess(parser.scripts.index(f"{script}?v=language-14"),
+                                    parser.scripts.index("app.js?v=language-14"))
+                self.assertIn("styles.css?v=language-14", parser.styles)
 
     def test_lesson_and_practice_text_has_english_translations(self):
         entries = re.compile(r'^\s*("(?:\\.|[^"\\])*")\s*:\s*("(?:\\.|[^"\\])*")\s*,?\s*$', re.M)
