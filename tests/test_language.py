@@ -25,6 +25,7 @@ class LanguageMarkup(HTMLParser):
         self.buttons = []
         self.scripts = []
         self.styles = []
+        self.icons = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -34,6 +35,8 @@ class LanguageMarkup(HTMLParser):
             self.scripts.append(attrs.get("src"))
         if tag == "link" and attrs.get("rel") == "stylesheet":
             self.styles.append(attrs.get("href"))
+        if tag == "link" and attrs.get("rel") == "icon":
+            self.icons.append(attrs.get("href"))
 
 
 class CourseText(HTMLParser):
@@ -127,22 +130,30 @@ class LanguageMarkupTests(unittest.TestCase):
                 parser.feed((ROOT / page).read_text(encoding="utf-8"))
                 self.assertEqual(len(parser.buttons), 1)
                 self.assertIn("hidden", parser.buttons[0])
-                self.assertIn("app.js?v=language-15", parser.scripts)
+                self.assertIn("app.js?v=language-17", parser.scripts)
                 if page in ("cours-debutant.html", "cours-intermediaire.html"):
-                    self.assertLess(parser.scripts.index("course-translations.js?v=language-15"),
-                                    parser.scripts.index("app.js?v=language-15"))
+                    self.assertLess(parser.scripts.index("course-translations.js?v=language-17"),
+                                    parser.scripts.index("app.js?v=language-17"))
                 if page == "cours-avance.html":
-                    self.assertLess(parser.scripts.index("advanced-translations.js?v=language-15"),
-                                    parser.scripts.index("app.js?v=language-15"))
+                    self.assertLess(parser.scripts.index("advanced-translations.js?v=language-17"),
+                                    parser.scripts.index("app.js?v=language-17"))
                 for script in {
                     "exercices.html": ("practice-translations.js",),
                     "solutions-exercices-cc.html": ("solutions-translations.js", "assessment-translations.js"),
                     "solutions-tp2.html": ("solutions-translations.js",),
                     "solutions-tp3.html": ("solutions-translations.js",),
                 }.get(page, ()):
-                    self.assertLess(parser.scripts.index(f"{script}?v=language-15"),
-                                    parser.scripts.index("app.js?v=language-15"))
-                self.assertIn("styles.css?v=language-15", parser.styles)
+                    self.assertLess(parser.scripts.index(f"{script}?v=language-17"),
+                                    parser.scripts.index("app.js?v=language-17"))
+                self.assertIn("styles.css?v=language-17", parser.styles)
+
+    def test_every_html_page_has_a_favicon(self):
+        for page in sorted(ROOT.glob("*.html")):
+            with self.subTest(page=page.name):
+                parser = LanguageMarkup()
+                parser.feed(page.read_text(encoding="utf-8"))
+                self.assertIn("favicon.svg", parser.icons)
+        self.assertTrue((ROOT / "favicon.svg").is_file())
 
     def test_lesson_and_practice_text_has_english_translations(self):
         entries = re.compile(r'^\s*("(?:\\.|[^"\\])*")\s*:\s*("(?:\\.|[^"\\])*")\s*,?\s*$', re.M)
