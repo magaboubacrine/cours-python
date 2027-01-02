@@ -1,5 +1,18 @@
 // English translations for the beginner and intermediate courses.
 window.courseTranslations = {
+  "Objectif : écrire et tester de petits programmes avec des variables, des conditions, des boucles et des fonctions.": "Goal: write and test small programs using variables, conditionals, loops and functions.",
+  "Prérequis : aucun en programmation. Durée indicative : 4 à 6 heures, exercices compris.": "Prerequisites: no programming experience. Estimated time: 4 to 6 hours, including exercises.",
+  "1. Téléchargez Python sur le site officiel et suivez les instructions d'installation. Sous Windows, cochez l'option d'ajout de Python au PATH si elle est proposée.": "1. Download Python from the official website and follow the installation instructions. On Windows, select the option to add Python to PATH if offered.",
+  "Télécharger Python": "Download Python",
+  "2. Ouvrez un terminal et vérifiez l'installation avec la commande adaptée à votre système :": "2. Open a terminal and check the installation with the command for your system:",
+  "(Windows) ·": "(Windows) ·",
+  "(macOS / Linux)": "(macOS / Linux)",
+  "3. Dans un éditeur, créez un fichier nommé bonjour.py contenant la ligne suivante, puis enregistrez-le :": "3. In an editor, create a file named bonjour.py containing the following line, then save it:",
+  "4. Dans le terminal, placez-vous dans le dossier du fichier et lancez la commande adaptée :": "4. In the terminal, navigate to the file's folder and run the appropriate command:",
+  "Le terminal doit afficher Bonjour ! Si la commande n'est pas reconnue, vérifiez l'installation et le PATH ; sous Windows, essayez aussi la commande py.": "The terminal should display Bonjour! If the command is not recognised, check your installation and PATH; on Windows, also try the py command.",
+  "En cas d'erreur, lisez la dernière ligne du message et vérifiez le nom du fichier, les guillemets, les parenthèses et l'indentation. Modifiez le fichier puis relancez-le.": "If an error occurs, read the final line of the message and check the filename, quotation marks, parentheses and indentation. Edit the file and run it again.",
+  "Pour chaque exemple du cours, prévoyez d'abord le résultat, puis exécutez le code et comparez.": "For each example in the course, first predict the result, then run the code and compare.",
+  "Objectif : utiliser Python pour simuler, résoudre des systèmes et représenter des résultats. Durée indicative : 6 à 10 heures, exercices compris.": "Goal: use Python to simulate, solve systems and visualise results. Estimated time: 6 to 10 hours, including exercises.",
   "← Tous les parcours": "← All courses",
   "Parcours 01 · Débutant": "Course 01 · Beginner",
   "Les briques essentielles pour lire, écrire et tester vos premiers programmes. Exécutez les exemples au fur et à mesure dans votre environnement Python.": "The essential building blocks for reading, writing and testing your first programs. Run each example in your Python environment as you go.",

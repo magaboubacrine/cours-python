@@ -156,6 +156,33 @@ class CorrigesTests(unittest.TestCase):
         for index in (2, 3, 4, 5):
             self.assertTrue(tp_plots[index], f"Graphique absent dans l'exercice {index + 1}")
 
+    def test_exemples_avances(self):
+        parser = CodeParser()
+        parser.feed((ROOT / "cours-avance.html").read_text(encoding="utf-8"))
+        examples = []
+        for index, code in enumerate(parser.blocks, 1):
+            namespace = {}
+            with contextlib.redirect_stdout(io.StringIO()):
+                exec(compile(code, f"cours-avance.html:{index}", "exec"), namespace)
+            examples.append(namespace)
+
+        first_passage = examples[0]["premier_passage"]
+        self.assertEqual(first_passage([0, 1, 1, 2], 2), 3)
+        self.assertEqual(first_passage([1, 0, 1], 1), 2)
+        self.assertIsNone(first_passage([1, 0, 0], 1))
+        self.assertIsNone(first_passage([], 1))
+
+        ergodic, spectral, continuous, gillespie = examples[1:]
+        expected = np.array([2/7, 3/7, 2/7])
+        self.assertTrue(np.allclose(expected @ ergodic["P"], expected))
+        self.assertAlmostEqual(ergodic["frequence"][-1], expected[2], delta=0.05)
+        self.assertTrue(np.allclose(np.sort(np.linalg.eigvals(spectral["P"])),
+                                    [-1/6, 1/2, 1]))
+        self.assertTrue(np.allclose(continuous["pi"] @ continuous["Q"], 0))
+        self.assertTrue(np.allclose(continuous["pi"], [5/9, 5/18, 1/6]))
+        self.assertTrue(np.allclose(gillespie["temps"] / gillespie["t_max"],
+                                    continuous["pi"], atol=0.05))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -142,6 +142,7 @@ for (let n = 1; n <= 11; n++) {
   window.solutionsTranslations[`EXERCICE ${number}`] = `EXERCISE ${number}`;
 }
 window.solutionImageTranslations = {
+  "Schéma illustratif de la répartition des temps dans les trois états": "Illustrative diagram of the time proportions in the three states",
   "Illustration de la convergence de la fréquence empirique vers la probabilité stationnaire": "Illustration of empirical frequency convergence to the stationary probability",
   "Répartition empirique des trois états dans une simulation exacte de Gillespie": "Distribution of the three states in an exact Gillespie simulation",
   "Illustration de la décroissance géométrique de l'erreur spectrale": "Illustration of geometric decay of the spectral error",

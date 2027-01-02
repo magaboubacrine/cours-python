@@ -1,4 +1,18 @@
 window.advancedTranslations = {
+  "Objectif : relier les résultats théoriques sur les chaînes de Markov à des simulations Python. Durée indicative : 8 à 12 heures, exercices compris.": "Goal: connect theoretical results on Markov chains with Python simulations. Estimated time: 8 to 12 hours, including exercises.",
+  "Ce parcours est une synthèse du polycopié, et non une transcription exhaustive : il propose trois exercices corrigés et une sélection d'exemples.": "This course summarises the course notes rather than reproducing them in full: it includes three solved exercises and selected examples.",
+  "est le plus petit instant strictement positif auquel la chaîne atteint cet état.": "is the first strictly positive time at which the chain reaches that state.",
+  "Sur une trajectoire finie, None signifie que la cible n'a pas été observée : cela ne prouve pas qu'elle ne sera jamais atteinte.": "For a finite trajectory, None means the target was not observed: it does not prove that the target will never be reached.",
+  "Schéma illustratif, non issu de la simulation : la fréquence empirique tend vers π₃ = 2/7.": "Illustrative diagram, not generated from the simulation: the empirical frequency tends to π₃ = 2/7.",
+  "Schéma illustratif, non issu d'un calcul : la matrice de l'exercice 3 converge en 2⁻ⁿ.": "Illustrative diagram, not generated from a calculation: the matrix in exercise 3 converges at rate 2⁻ⁿ.",
+  "Schéma illustratif des proportions théoriques, non issu d'une simulation.": "Illustrative diagram of the theoretical proportions, not generated from a simulation.",
+  "et": "and",
+  ", et ignore les temps de séjour. La loi stationnaire continue vérifie": ", and ignores holding times. The continuous-time stationary distribution satisfies",
+  ". Supposons 0 et 2 absorbants, p + q + r = 1 et q < 1. Calculer la loi de": ". Assume 0 and 2 are absorbing, p + q + r = 1 and q < 1. Find the distribution of",
+  "La loi est défectueuse lorsque r > 0 : la chaîne peut atteindre 2 sans jamais atteindre 0.": "The distribution is defective when r > 0: the chain can reach 2 without ever reaching 0.",
+  "Pour une matrice stochastique finie irréductible apériodique,": "For a finite irreducible, aperiodic stochastic matrix:",
+  "Le théorème de renouvellement donne alors une fréquence de visite qui tend presque sûrement vers zéro.": "The renewal theorem then gives a visit frequency that tends almost surely to zero.",
+  ";": ";",
   "← Tous les parcours": "← All courses",
   "Parcours 03 · Avancé": "Course 03 · Advanced",
   "Chaînes de Markov, renouvellement et ergodicité": "Markov chains, renewal and ergodicity",
@@ -157,6 +171,7 @@ window.advancedTranslations = {
   ". Une chaîne réversible est symétrique dans l'espace pondéré par": ". A reversible chain is symmetric in the space weighted by"
 };
 window.solutionImageTranslations = {
+  "Schéma illustratif de la répartition des temps dans les trois états": "Illustrative diagram of the time proportions in the three states",
   "Illustration de la convergence de la fréquence empirique vers la probabilité stationnaire": "Illustration of empirical frequency convergence to the stationary probability",
   "Répartition empirique des trois états dans une simulation exacte de Gillespie": "Distribution of the three states in an exact Gillespie simulation",
   "Illustration de la décroissance géométrique de l'erreur spectrale": "Illustration of geometric decay of the spectral error"

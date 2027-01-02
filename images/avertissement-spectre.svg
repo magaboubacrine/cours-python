@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320">
   <rect width="720" height="320" fill="#f7fafc"/>
   <g font-family="Arial,sans-serif" fill="#07182d">
-    <text x="360" y="36" text-anchor="middle" font-size="21" font-weight="700">Erreur en fonction du nombre de pas</text>
+    <text x="360" y="36" text-anchor="middle" font-size="21" font-weight="700">2⁻ⁿ</text>
   </g>
   <g stroke="#d8e3ed" stroke-width="1">
     <line x1="70" y1="250" x2="680" y2="250"/><line x1="70" y1="70" x2="680" y2="70"/>

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=language-3">
-  <script src="advanced-translations.js?v=language-7" defer></script>
-  <script src="app.js?v=language-7" defer></script>
+  <script src="advanced-translations.js?v=language-8" defer></script>
+  <script src="app.js?v=language-8" defer></script>
 </head>
 <body data-course="advanced">
   <header class="site-header">
@@ -40,17 +40,24 @@
     <aside class="callout">
       <strong>Prérequis</strong>
       <p>Probabilités conditionnelles, algèbre linéaire, matrices stochastiques, NumPy et Matplotlib.</p>
+      <p>Objectif : relier les résultats théoriques sur les chaînes de Markov à des simulations Python. Durée indicative : 8 à 12 heures, exercices compris.</p>
+      <p>Ce parcours est une synthèse du polycopié, et non une transcription exhaustive : il propose trois exercices corrigés et une sélection d'exemples.</p>
     </aside>
 
     <section class="lesson" id="premier-passage">
       <span class="lesson-number">01</span>
       <div>
         <h2>Temps de premier passage</h2>
-        <p>Pour une chaîne de Markov homogène <code>(Xₙ)</code> à temps discret, le temps de premier passage en <code>j</code> est</p>
-        <pre><code>tau_j <span class="tok-operator">=</span> <span class="tok-builtin">min</span><span class="tok-operator">(</span>n <span class="tok-operator">&gt;=</span> <span class="tok-number">1</span> <span class="tok-keyword">for</span> n, x <span class="tok-keyword">in</span> <span class="tok-builtin">enumerate</span><span class="tok-operator">(</span>X<span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">:</span><span class="tok-operator">]</span>, start<span class="tok-operator">=</span><span class="tok-number">1</span><span class="tok-operator">)</span> <span class="tok-keyword">if</span> x <span class="tok-operator">==</span> j<span class="tok-operator">)</span></code></pre>
-        <p>L'événement <code>{τₘ = n}</code> signifie que <code>j</code> est atteint pour la première fois à l'instant <code>n</code>. Si <code>X₀ = j</code>, <code>τⱼ</code> est appelé temps de retour.</p>
+        <p>Pour une chaîne de Markov homogène <code>(Xₙ)</code> à temps discret, le temps de premier passage en <code>j</code> est le plus petit instant strictement positif auquel la chaîne atteint cet état.</p>
+        <pre><code><span class="tok-keyword">def</span> <span class="tok-function">premier_passage</span>(trajectoire, cible):
+    <span class="tok-keyword">return</span> <span class="tok-builtin">next</span>((n <span class="tok-keyword">for</span> n, etat <span class="tok-keyword">in</span> <span class="tok-builtin">enumerate</span>(trajectoire)
+                 <span class="tok-keyword">if</span> n &gt;= <span class="tok-number">1</span> <span class="tok-keyword">and</span> etat == cible), <span class="tok-keyword">None</span>)
+
+<span class="tok-builtin">print</span>(premier_passage([<span class="tok-number">0</span>, <span class="tok-number">1</span>, <span class="tok-number">1</span>, <span class="tok-number">2</span>], <span class="tok-number">2</span>))  <span class="tok-comment"># 3</span></code></pre>
+        <p>Sur une trajectoire finie, None signifie que la cible n'a pas été observée : cela ne prouve pas qu'elle ne sera jamais atteinte.</p>
+        <p>L'événement <code>{τⱼ = n}</code> signifie que <code>j</code> est atteint pour la première fois à l'instant <code>n</code>. Si <code>X₀ = j</code>, <code>τⱼ</code> est appelé temps de retour.</p>
         <p>La loi vérifie une relation de renouvellement. Pour <code>i ≠ j</code>,</p>
-        <pre><code>k_ij <span class="tok-operator">=</span> <span class="tok-number">1</span> <span class="tok-operator">+</span> <span class="tok-builtin">sum</span><span class="tok-operator">(</span>P[i, m] <span class="tok-operator">*</span> k_mj <span class="tok-keyword">for</span> m <span class="tok-keyword">in</span> Etats <span class="tok-keyword">if</span> m <span class="tok-operator">!=</span> j<span class="tok-operator">)</span></code></pre>
+        <p><code>kᵢⱼ = 1 + ∑ₘ≠ⱼ Pᵢₘ kₘⱼ</code></p>
         <p>Sur un espace fini irréductible, les temps moyens d'atteinte sont finis. Sur un espace infini, certains temps peuvent être infinis.</p>
       </div>
     </section>
@@ -64,7 +71,7 @@
         <p><strong>Récurrent positif :</strong> retour presque sûr et temps moyen fini. <strong>Récurrent nul :</strong> retour presque sûr mais temps moyen infini. <strong>Transient :</strong> probabilité non nulle de ne jamais revenir.</p>
         <details><summary>Exemple : marche symétrique sur Z</summary>
           <p>La marche aléatoire simple sur Z est récurrente nulle. Sa fonction génératrice au point de retour vérifie</p>
-          <pre><code>F00(s) <span class="tok-operator">=</span> <span class="tok-number">1</span> <span class="tok-operator">-</span> np<span class="tok-operator">.</span><span class="tok-builtin">sqrt</span><span class="tok-operator">(</span><span class="tok-number">1</span> <span class="tok-operator">-</span> s<span class="tok-operator">*</span>s<span class="tok-operator">)</span></code></pre>
+          <p><code>F₀₀(s) = 1 − √(1 − s²)</code></p>
           <p><code>f₀₀ = 1</code>, donc l'origine est récurrente. Sa dérivée diverge en 1, donc le temps moyen de retour est infini.</p>
         </details>
       </div>
@@ -75,11 +82,11 @@
       <div>
         <h2>Théorème ergodique</h2>
         <p>Dans une chaîne irréductible récurrente positive, la fréquence de visite de l'état <code>j</code> converge presque sûrement vers</p>
-        <pre><code>pi[j] <span class="tok-operator">=</span> <span class="tok-number">1</span> <span class="tok-operator">/</span> k_jj</code></pre>
+        <p><code>πⱼ = 1 / kⱼⱼ</code></p>
         <p>Cette loi est valide même pour une chaîne périodique. Elle donne une loi forte des grands nombres pour les temps passés dans chaque état.</p>
         <figure class="plot">
-          <img src="images/avertissement-ergodique.svg" alt="Illustration de la convergence de la fréquence empirique vers la probabilité stationnaire">
-          <figcaption>La fréquence empirique fluctue puis converge vers π₃ = 2/7.</figcaption>
+          <img src="images/avertissement-ergodique.svg?v=2" alt="Illustration de la convergence de la fréquence empirique vers la probabilité stationnaire">
+          <figcaption>Schéma illustratif, non issu de la simulation : la fréquence empirique tend vers π₃ = 2/7.</figcaption>
         </figure>
         <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
 
@@ -103,7 +110,7 @@ frequence <span class="tok-operator">=</span> np<span class="tok-operator">.</sp
       <div>
         <h2>Renouvellement et apériodicité</h2>
         <p>Les instants successifs de retour forment un processus de renouvellement. Une chaîne irréductible récurrente positive converge en loi si elle est apériodique:</p>
-        <pre><code>P<span class="tok-operator">^</span>n <span class="tok-operator">-&gt;</span> Pi <span class="tok-keyword">when</span> n <span class="tok-operator">-&gt;</span> infini</code></pre>
+        <p><code>Pⁿ → Π (n → ∞)</code></p>
         <p>Sans apériodicité, <code>Pⁿ</code> peut osciller. Les moyennes de Cesàro convergent néanmoins vers la loi stationnaire. Pour un cycle orienté de période 3, chaque état a une fréquence asymptotique <code>1/3</code> sans que la loi actuelle converge.</p>
       </div>
     </section>
@@ -112,14 +119,16 @@ frequence <span class="tok-operator">=</span> np<span class="tok-operator">.</sp
       <span class="lesson-number">05</span>
       <div>
         <h2>Puissances matricielles et vitesse spectrale</h2>
-        <p>Pour une matrice stochastique irréductible apériodique, <code>Pⁿ(x,y)</code> converge vers <code>π(y)</code>. Si <code>P</code> est diagonalisable,</p>
-        <pre><code>P<span class="tok-operator">^</span>n <span class="tok-operator">=</span> Pi <span class="tok-operator">+</span> <span class="tok-builtin">sum</span><span class="tok-operator">(</span>lambda_k<span class="tok-operator">^</span>n <span class="tok-operator">*</span> r_k <span class="tok-operator">@</span> l_k<span class="tok-operator">)</span></code></pre>
+        <p>Pour une matrice stochastique finie irréductible apériodique, <code>Pⁿ(x,y)</code> converge vers <code>π(y)</code>. Si <code>P</code> est diagonalisable,</p>
+        <p><code>Pⁿ = Π + ∑ₖ λₖⁿ rₖ lₖᵀ</code></p>
         <p>La valeur propre <code>λ⋆</code> de plus grand module hors de 1 contrôle la vitesse: convergence géométrique en <code>O(λ⋆ⁿ)</code>. Une chaîne réversible est symétrique dans l'espace pondéré par <code>π</code>, ce qui garantit une analyse spectrale réelle.</p>
         <figure class="plot">
-          <img src="images/avertissement-spectre.svg" alt="Illustration de la décroissance géométrique de l'erreur spectrale">
-          <figcaption>La matrice de l'exercice 3 converge en 2⁻ⁿ.</figcaption>
+          <img src="images/avertissement-spectre.svg?v=2" alt="Illustration de la décroissance géométrique de l'erreur spectrale">
+          <figcaption>Schéma illustratif, non issu d'un calcul : la matrice de l'exercice 3 converge en 2⁻ⁿ.</figcaption>
         </figure>
-        <pre><code>P <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">([[</span><span class="tok-number">.5</span>, <span class="tok-number">.5</span>, <span class="tok-number">0</span><span class="tok-operator">]</span>,
+        <pre><code><span class="tok-keyword">import</span> numpy <span class="tok-keyword">as</span> np
+
+P <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array<span class="tok-operator">([[</span><span class="tok-number">.5</span>, <span class="tok-number">.5</span>, <span class="tok-number">0</span><span class="tok-operator">]</span>,
              <span class="tok-operator">[</span><span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span>, <span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span>, <span class="tok-number">1</span><span class="tok-operator">/</span><span class="tok-number">3</span><span class="tok-operator">]</span>,
              <span class="tok-operator">[</span><span class="tok-number">0</span>, <span class="tok-number">.5</span>, <span class="tok-number">.5</span><span class="tok-operator">]</span><span class="tok-operator">]</span>)
 Pi <span class="tok-operator">=</span> np<span class="tok-operator">.</span><span class="tok-builtin">tile</span><span class="tok-operator">([</span><span class="tok-number">2</span><span class="tok-operator">/</span><span class="tok-number">7</span>, <span class="tok-number">3</span><span class="tok-operator">/</span><span class="tok-number">7</span>, <span class="tok-number">2</span><span class="tok-operator">/</span><span class="tok-number">7</span><span class="tok-operator">]</span>, <span class="tok-operator">(</span><span class="tok-number">3</span>, <span class="tok-number">1</span><span class="tok-operator">))</span>
@@ -143,10 +152,10 @@ Q <span class="tok-operator">=</span> np<span class="tok-operator">.</span>array
 w, V <span class="tok-operator">=</span> np<span class="tok-operator">.</span>linalg<span class="tok-operator">.</span>eig<span class="tok-operator">(</span>Q<span class="tok-operator">.</span>T<span class="tok-operator">)</span>
 pi <span class="tok-operator">=</span> V<span class="tok-operator">[:,</span> np<span class="tok-operator">.</span>argmin<span class="tok-operator">(</span><span class="tok-builtin">abs</span><span class="tok-operator">(</span>w<span class="tok-operator">))]</span><span class="tok-operator">.</span>real
 pi <span class="tok-operator">/=</span> pi<span class="tok-operator">.</span><span class="tok-builtin">sum</span><span class="tok-operator">()</span></code></pre>
-        <p>La chaîne incluse garde les sauts <code>\u005c\u0077tilde Pᵢⱼ = qᵢⱼ/qᵢ</code> pour <code>i ≠ j</code> et ignore les temps de séjour. La loi stationnaire continue vérifie <code>πQ = 0</code>.</p>
+        <p>La chaîne incluse garde les sauts <code>P̃ᵢⱼ = qᵢⱼ/qᵢ</code> pour <code>i ≠ j</code> et <code>qᵢ &gt; 0</code>, et ignore les temps de séjour. La loi stationnaire continue vérifie <code>πQ = 0</code>.</p>
         <figure class="plot">
-          <img src="images/avertissement-gillespie.svg" alt="Répartition empirique des trois états dans une simulation exacte de Gillespie">
-          <figcaption>Temps stationnaire empirique dans le modèle de maintenance.</figcaption>
+          <img src="images/avertissement-gillespie.svg?v=2" alt="Schéma illustratif de la répartition des temps dans les trois états">
+          <figcaption>Schéma illustratif des proportions théoriques, non issu d'une simulation.</figcaption>
         </figure>
       </div>
     </section>
@@ -182,12 +191,11 @@ temps <span class="tok-operator">=</span> np<span class="tok-operator">.</span>z
 
         <article class="statement">
           <p class="eyebrow eyebrow-dark">Exercice 1 · Défectuosité et ruine</p>
-          <p>Depuis l'état 1, rester en 1 avec probabilité <code>q</code>, passer en 0 avec probabilité <code>p</code> ou en 2 avec probabilité <code>r</code>. Calculer la loi de <code>τ₀</code>.</p>
+          <p>Depuis l'état 1, rester en 1 avec probabilité <code>q</code>, passer en 0 avec probabilité <code>p</code> ou en 2 avec probabilité <code>r</code>. Supposons 0 et 2 absorbants, p + q + r = 1 et q &lt; 1. Calculer la loi de <code>τ₀</code>.</p>
           <details><summary>Afficher la solution</summary>
             <p>Après <code>n−1</code> retours en 1 puis un saut en 0:</p>
-            <pre><code>f_10(n) <span class="tok-operator">=</span> q<span class="tok-operator">**</span><span class="tok-operator">(</span>n <span class="tok-operator">-</span> <span class="tok-number">1</span><span class="tok-operator">)</span> <span class="tok-operator">*</span> p
-f_10 <span class="tok-operator">=</span> p <span class="tok-operator">/</span> <span class="tok-operator">(</span>p <span class="tok-operator">+</span> r<span class="tok-operator">)</span></code></pre>
-            <p>La variable est défectueuse lorsque <code>r &gt; 0</code> et une trajectoire peut rester indéfiniment dans 1 ou atteindre 2.</p>
+            <p><code>f₁₀(n) = qⁿ⁻¹p</code> ; <code>f₁₀ = p / (p + r)</code></p>
+            <p>La loi est défectueuse lorsque r &gt; 0 : la chaîne peut atteindre 2 sans jamais atteindre 0.</p>
           </details>
         </article>
 
@@ -196,6 +204,7 @@ f_10 <span class="tok-operator">=</span> p <span class="tok-operator">/</span> <
           <p>Montrer que l'origine est récurrente nulle et vérifier <code>(1/n)N₀⁽ⁿ⁾ → 0</code> presque sûrement.</p>
           <details><summary>Afficher la solution</summary>
             <p><code>P₀₀(s) = (1−s²)⁻¹/²</code>. Ainsi <code>F₀₀(s)=1−sqrt(1−s²)</code>, donc <code>f₀₀=1</code>. Comme <code>F′₀₀(s) → +∞</code>, le temps moyen de retour est infini.</p>
+            <p>Le théorème de renouvellement donne alors une fréquence de visite qui tend presque sûrement vers zéro.</p>
           </details>
         </article>
 

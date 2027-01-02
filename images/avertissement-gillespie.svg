@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320">
   <rect width="720" height="320" fill="#f7fafc"/>
   <g font-family="Arial,sans-serif" fill="#07182d">
-    <text x="360" y="36" text-anchor="middle" font-size="21" font-weight="700">Temps passé dans chaque état</text>
+    <text x="360" y="36" text-anchor="middle" font-size="21" font-weight="700">π = (5/9, 5/18, 1/6)</text>
   </g>
   <g stroke="#d8e3ed" stroke-width="1">
     <line x1="70" y1="250" x2="680" y2="250"/><line x1="70" y1="70" x2="680" y2="70"/>
   </g>
   <rect x="95" y="80" width="150" height="170" rx="8" fill="#176f86"/>
-  <rect x="285" y="135" width="150" height="115" rx="8" fill="#41c2e6"/>
-  <rect x="475" y="176" width="150" height="74" rx="8" fill="#ef8b56"/>
+  <rect x="285" y="165" width="150" height="85" rx="8" fill="#41c2e6"/>
+  <rect x="475" y="199" width="150" height="51" rx="8" fill="#ef8b56"/>
   <g font-family="Arial,sans-serif" font-size="15" fill="#526881" text-anchor="middle">
-    <text x="170" y="275">Marche</text><text x="360" y="275">Alerte</text><text x="550" y="275">Panne</text>
+    <text x="170" y="275">0</text><text x="360" y="275">1</text><text x="550" y="275">2</text>
   </g>
   <g font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#07182d" text-anchor="middle">
-    <text x="170" y="105">Emp. 54,65%</text><text x="360" y="160">Emp. 28,53%</text><text x="550" y="201">Emp. 16,82%</text>
+    <text x="170" y="105">5/9</text><text x="360" y="190">5/18</text><text x="550" y="224">1/6</text>
   </g>
 </svg>

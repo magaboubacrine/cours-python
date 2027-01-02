@@ -104,7 +104,7 @@ if (languageButton && header && main) {
     "Chaînes de Markov et renouvellement": "Markov chains and renewal",
     "Temps de passage, ergodicité, spectre, simulations continues et chaînes de renouvellement.": "Hitting times, ergodicity, spectra, continuous-time simulations and renewal chains.",
     "Explorer le niveau avancé": "Explore the advanced course",
-    "03 / ENTRAÎNEMENT": "03 / PRACTICE",
+    "04 / ENTRAÎNEMENT": "04 / PRACTICE",
     "Exercices avec correction": "Exercises with solutions",
     "Testez votre compréhension avec des questions immédiates, des indices et des solutions expliquées.": "Test your understanding with quick questions, hints and explained solutions.",
     "Pratique": "Practice",
@@ -128,6 +128,33 @@ if (languageButton && header && main) {
     Object.assign(english, window.advancedTranslations);
   }
   if (translatedPractice) Object.assign(english, translatedPractice.translations);
+  const codeComments = {
+    "# proche de 1/3": "# close to 1/3",
+    "# Aucune solution réelle : deux solutions complexes conjuguées.": "# No real solutions: two complex conjugate solutions.",
+    "# Racine double : le seuil absorbe les erreurs d'arrondi.": "# Double root: the threshold accounts for rounding errors.",
+    "# liste non ordonnée par ordre décroissant": "# list is not in descending order",
+    "# Exemple reproductible :": "# Reproducible example:",
+    "# argmax renvoie le premier maximum : en cas d'égalité,": "# argmax returns the first maximum: if there is a tie,",
+    "# la plus petite face est retenue.": "# the smallest die face is chosen.",
+    "# Estimation reproductible pour k=5 avec 10 000 parties :": "# Reproducible estimate for k=5 with 10,000 games:",
+    "# Avec un seul point d'interpolation, y0 = s.": "# With a single interpolation point, y0 = s.",
+    "# Intégrande et test (10 sous-intervalles, degré 2 sur chacun).": "# Integrand and test (10 subintervals, degree 2 on each).",
+    "# proche de 0.33871": "# close to 0.33871",
+    "# Ici 2 est l'écart-type, selon la convention de numpy.random.normal.": "# Here 2 is the standard deviation, as used by numpy.random.normal.",
+    "# En arithmétique flottante, des tirages distincts sont obtenus": "# With floating-point arithmetic, distinct samples are obtained",
+    "# presque sûrement ; on vérifie néanmoins la condition de rang.": "# almost surely; nevertheless, we check the rank condition.",
+    "# Colonnes : 1, x, x², ..., x^d.": "# Columns: 1, x, x², ..., x^d.",
+    "# Exemple : P(x) = 1 - 2x + 0.5x²": "# Example: P(x) = 1 - 2x + 0.5x²",
+    "# Questions 4 et 5": "# Questions 4 and 5",
+    "# Question 6 : calcul de alpha, beta, gamma": "# Question 6: calculate alpha, beta, gamma",
+    "# On choisit la valeur propre non réelle sans supposer l'ordre renvoyé.": "# Select the non-real eigenvalue without assuming the returned order.",
+    "# Questions 1 a-d": "# Questions 1 a-d",
+    "# Les positions finales sont espacées de 2 : chaque classe en contient deux.": "# Final positions are spaced by 2: each bin contains two.",
+    "# Question 2": "# Question 2",
+    "# Question 3": "# Question 3",
+    "# Mêmes pas aléatoires, dont on retire le drift.": "# Same random steps, with drift removed.",
+    "# Pour animer dans une fenêtre interactive, remplacer False par True.": "# To animate in an interactive window, replace False with True."
+  };
   const roots = [header, document.querySelector(".skip-link")];
   if (isTranslatedPage) roots.push(main, document.querySelector(".site-footer"));
   const textNodes = [];
@@ -135,10 +162,13 @@ if (languageButton && header && main) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      if (node.parentElement.closest("code, .language-toggle")) continue;
+      if (node.parentElement.closest(".language-toggle")) continue;
       const original = node.nodeValue;
-      if (Object.hasOwn(english, original.trim())) {
-        textNodes.push({ node, original, translation: english[original.trim()] });
+      const translations = node.parentElement.closest("code")
+        ? node.parentElement.closest(".tok-comment") ? codeComments : null
+        : english;
+      if (translations && Object.hasOwn(translations, original.trim())) {
+        textNodes.push({ node, original, translation: translations[original.trim()] });
       }
     }
   }
@@ -147,7 +177,7 @@ if (languageButton && header && main) {
   notice.className = "language-notice";
   notice.lang = "en";
   notice.textContent = course || translatedPractice
-    ? "Code examples retain their French identifiers, comments and messages. Text inside graphics may also remain in French."
+    ? "Some code identifiers, comments and messages remain in French. Text inside some graphics may also remain in French."
     : "The English translation is in progress. This page's lessons and solutions are currently in French.";
   notice.hidden = true;
   main.before(notice);

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320">
   <rect width="720" height="320" fill="#f7fafc"/>
   <g font-family="Arial,sans-serif" fill="#07182d">
-    <text x="360" y="36" text-anchor="middle" font-size="21" font-weight="700">Fréquence empirique de l'état 3</text>
+    <text x="360" y="36" text-anchor="middle" font-size="21" font-weight="700">π₃ = 2/7</text>
   </g>
   <g stroke="#d8e3ed" stroke-width="1">
     <line x1="70" y1="250" x2="680" y2="250"/>
@@ -16,7 +16,7 @@
     <text x="70" y="278">1</text>
     <text x="230" y="278">100</text>
     <text x="430" y="278">1 000</text>
-    <text x="620" y="278">3 000 pas</text>
+    <text x="620" y="278">3 000</text>
     <text x="690" y="147" fill="#a34d32">π₃ = 2/7</text>
   </g>
 </svg>

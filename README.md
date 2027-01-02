@@ -13,7 +13,9 @@ Petit site pédagogique statique, sans dépendance ni étape de compilation.
 - `solutions-tp2.html` : solutions d'exercices sur les équations et les nombres
 - `solutions-tp3.html` : solutions d'exercices sur les matrices et les graphiques
 
-Le bouton FR/EN mémorise la langue choisie dans le navigateur. L'accueil, les cours, les exercices et les corrigés sont disponibles en anglais ; les exemples de code conservent leurs noms, commentaires et messages français. Le texte intégré aux graphiques peut rester en français.
+Le bouton FR/EN mémorise la langue choisie dans le navigateur. L'accueil, les cours, les exercices et les corrigés sont disponibles en anglais ; certains commentaires de code sont traduits, mais les identifiants, messages et certains textes de graphiques restent en français.
+
+Les durées des parcours sont indicatives. Le cours avancé synthétise une sélection du polycopié ; ses trois graphiques sont des schémas illustratifs, pas des sorties de simulation.
 
 Le pied de chaque page affiche le nom de l'auteur et cinq profils principaux (GitHub, LinkedIn, HAL, arXiv, ORCID). Le menu « Autres profils » regroupe le site personnel et IdRef.
 

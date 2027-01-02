@@ -23,6 +23,14 @@ function setup(initialLanguage, translationAvailable = true) {
   const quiz = element();
   const correct = element();
   const incorrect = element();
+  const comment = {
+    nodeValue: "# proche de 1/3",
+    parentElement: { closest(selector) { return selector === "code" || selector === ".tok-comment"; } }
+  };
+  const codeIdentifier = {
+    nodeValue: "valeur",
+    parentElement: { closest(selector) { return selector === "code"; } }
+  };
   correct.dataset.correct = "true";
   incorrect.dataset.correct = "false";
   quiz.querySelector = (selector) => selector === ".quiz-feedback" ? feedback : null;
@@ -42,7 +50,16 @@ function setup(initialLanguage, translationAvailable = true) {
     },
     querySelectorAll(selector) { return selector === ".quiz-card" ? [quiz] : []; },
     createElement: element,
-    createTreeWalker() { return { nextNode() { return false; } }; }
+    createTreeWalker(root) {
+      const nodes = root === main ? [comment, codeIdentifier] : [];
+      let index = 0;
+      return {
+        nextNode() {
+          this.currentNode = nodes[index++];
+          return Boolean(this.currentNode);
+        }
+      };
+    }
   };
   const context = {
     document,
@@ -56,15 +73,18 @@ function setup(initialLanguage, translationAvailable = true) {
   };
   const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
   vm.runInNewContext(app, context);
-  return { button, correct, incorrect, feedback, document, storage };
+  return { button, correct, incorrect, feedback, document, storage, comment, codeIdentifier };
 }
 
 const page = setup("en");
 assert.equal(page.document.documentElement.lang, "en");
+assert.equal(page.comment.nodeValue, "# close to 1/3");
+assert.equal(page.codeIdentifier.nodeValue, "valeur");
 page.correct.click();
 assert.match(page.feedback.textContent, /^Correct!/);
 page.button.click();
 assert.equal(page.document.documentElement.lang, "fr");
+assert.equal(page.comment.nodeValue, "# proche de 1/3");
 assert.match(page.feedback.textContent, /^Bonne réponse/);
 assert.equal(page.storage["site-language"], "fr");
 page.incorrect.click();
