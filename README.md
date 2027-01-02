@@ -15,6 +15,8 @@ Petit site pédagogique statique, sans dépendance ni étape de compilation.
 
 Le bouton FR/EN mémorise la langue choisie dans le navigateur. L'accueil, les cours, les exercices et les corrigés sont disponibles en anglais ; certains commentaires de code sont traduits, mais les identifiants, messages et certains textes de graphiques restent en français.
 
+L'accueil présente l'auteur et les objectifs pédagogiques du cours, avec un lien vers son site personnel.
+
 Les durées des parcours sont indicatives. Le cours avancé synthétise une sélection du polycopié ; ses trois graphiques sont des schémas illustratifs, pas des sorties de simulation.
 
 La page d'exercices conserve localement les réponses correctes et le code de l'atelier. L'exécution Python utilise Pyodide depuis un CDN au premier lancement; elle reste limitée au navigateur et nécessite une connexion pour charger le moteur.

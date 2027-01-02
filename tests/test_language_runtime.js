@@ -15,7 +15,7 @@ function element() {
   };
 }
 
-function setup(initialLanguage, translationAvailable = true) {
+function setup(initialLanguage, translationAvailable = true, isHome = false) {
   const button = element();
   const header = element();
   const main = element();
@@ -31,6 +31,22 @@ function setup(initialLanguage, translationAvailable = true) {
     nodeValue: "valeur",
     parentElement: { closest(selector) { return selector === "code"; } }
   };
+  const authorHeading = {
+    nodeValue: "À propos de l'auteur",
+    parentElement: { closest() { return false; } }
+  };
+  const authorLink = {
+    nodeValue: "Découvrir mon site personnel",
+    parentElement: { closest() { return false; } }
+  };
+  const authorDescription = {
+    nodeValue: "Ce cours s'adresse aux personnes qui souhaitent apprendre Python ou approfondir le calcul scientifique, notamment par la simulation et les chaînes de Markov.",
+    parentElement: { closest() { return false; } }
+  };
+  const authorMethod = {
+    nodeValue: "La démarche associe notions expliquées, exemples de code et exercices corrigés pour relier théorie et pratique.",
+    parentElement: { closest() { return false; } }
+  };
   correct.dataset.correct = "true";
   incorrect.dataset.correct = "false";
   quiz.querySelector = (selector) => selector === ".quiz-feedback" ? feedback : null;
@@ -45,13 +61,14 @@ function setup(initialLanguage, translationAvailable = true) {
       return {
         ".language-toggle": button,
         ".site-header": header,
-        "main": main
+        "main": main,
+        ".hero#accueil": isHome ? element() : null
       }[selector] || null;
     },
     querySelectorAll(selector) { return selector === ".quiz-card" ? [quiz] : []; },
     createElement: element,
     createTreeWalker(root) {
-      const nodes = root === main ? [comment, codeIdentifier] : [];
+      const nodes = root === main ? [comment, codeIdentifier, ...(isHome ? [authorHeading, authorDescription, authorMethod, authorLink] : [])] : [];
       let index = 0;
       return {
         nextNode() {
@@ -73,7 +90,7 @@ function setup(initialLanguage, translationAvailable = true) {
   };
   const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
   vm.runInNewContext(app, context);
-  return { button, correct, incorrect, feedback, document, storage, comment, codeIdentifier };
+  return { button, correct, incorrect, feedback, document, storage, comment, codeIdentifier, authorHeading, authorDescription, authorMethod, authorLink };
 }
 
 const page = setup("en");
@@ -97,3 +114,16 @@ const unavailable = setup("en", false);
 assert.equal(unavailable.document.documentElement.lang, "fr");
 unavailable.correct.click();
 assert.match(unavailable.feedback.textContent, /^Bonne réponse/);
+
+const home = setup("fr", true, true);
+assert.equal(home.authorHeading.nodeValue, "À propos de l'auteur");
+home.button.click();
+assert.equal(home.authorHeading.nodeValue, "About the author");
+assert.equal(home.authorDescription.nodeValue, "This course is for people who want to learn Python or explore scientific computing further, including simulation and Markov chains.");
+assert.equal(home.authorMethod.nodeValue, "The approach combines explanations, code examples and worked exercises to connect theory with practice.");
+assert.equal(home.authorLink.nodeValue, "Visit my personal website");
+home.button.click();
+assert.equal(home.authorHeading.nodeValue, "À propos de l'auteur");
+assert.match(home.authorDescription.nodeValue, /^Ce cours s'adresse/);
+assert.match(home.authorMethod.nodeValue, /^La démarche associe/);
+assert.equal(home.authorLink.nodeValue, "Découvrir mon site personnel");
