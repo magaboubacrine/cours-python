@@ -191,6 +191,9 @@ summary { width: fit-content; color: #176f86; font-size: 13px; font-weight: 700;
 .progress-track span { display: block; width: 0; height: 100%; border-radius: 10px; background: #337d97; transition: width .25s ease; }
 .quiz-completed { border-color: #83e0ba; }
 .progress-reset, .playground-run, .playground-reset { min-height: 38px; padding: 8px 12px; border: 1px solid #bfd0dd; border-radius: 4px; background: var(--white); color: #176f86; font: 800 11px var(--font); cursor: pointer; }
+.progress-reset { grid-column: 3; grid-row: 1; }
+.progress-actions { display: flex; gap: 7px; grid-column: 3; grid-row: 2; }
+.progress-export, .progress-import { min-height: 38px; padding: 8px 12px; border: 1px solid #bfd0dd; border-radius: 4px; background: var(--white); color: #176f86; font: 800 11px var(--font); cursor: pointer; }
 .python-playground { margin: 28px 0; padding: 24px; border: 1px solid #d5e0e9; border-radius: 6px; background: var(--white); }
 .playground-heading { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
 .playground-heading h2 { margin: 0; font-size: 24px; }
@@ -201,6 +204,13 @@ summary { width: fit-content; color: #176f86; font-size: 13px; font-weight: 700;
 .playground-actions { display: flex; gap: 8px; margin: 10px 0 0; }
 .playground-run { border-color: #337d97; background: #337d97; color: var(--white); }
 .python-output { min-height: 82px; white-space: pre-wrap; }
+.challenge-validator { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid #dbe4ec; }
+.challenge-validator label { margin: 0; grid-column: 1; }
+.challenge-validator select { grid-column: 1; min-height: 40px; padding: 7px 10px; border: 1px solid #bfd0dd; border-radius: 4px; background: var(--white); color: var(--ink); }
+.challenge-check { grid-column: 2; grid-row: 2; min-height: 40px; padding: 8px 12px; border: 1px solid #337d97; border-radius: 4px; background: #337d97; color: var(--white); font: 800 11px var(--font); cursor: pointer; }
+.challenge-result { grid-column: 1 / -1; min-height: 21px; margin: 4px 0 0; font-size: 12px; font-weight: 700; }
+.challenge-result.success { color: #26744b; }
+.challenge-result.error { color: #a34040; }
 .note { color: var(--muted); font-size: 12px; }
 
 .site-footer { background: var(--navy); color: #8093a9; }
@@ -283,6 +293,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .answers { grid-template-columns: 1fr; }
   .progress-panel { grid-template-columns: 1fr; }
   .progress-reset { width: 100%; }
+  .progress-actions { grid-column: 1; }
+  .challenge-validator { grid-template-columns: 1fr; }
+  .challenge-validator select, .challenge-check { grid-column: 1; grid-row: auto; }
   .next-step { align-items: flex-start; flex-direction: column; }
   .footer-inner { min-height: auto; flex-wrap: wrap; justify-content: space-between; padding: 20px 0; }
   .footer-author { order: 2; width: 100%; margin: 8px 0 2px; }

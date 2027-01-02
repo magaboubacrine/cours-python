@@ -391,6 +391,72 @@ if (progressPanel) {
     updateProgress();
   });
 
+  const exportProgress = progressPanel.querySelector(".progress-export");
+  const importProgress = progressPanel.querySelector(".progress-import");
+  const importFile = progressPanel.querySelector(".progress-file");
+
+  exportProgress?.addEventListener("click", () => {
+    const snapshot = {
+      version: 1,
+      language: currentLanguage,
+      completedQuizIndexes: [...completed],
+      pythonCode: (() => {
+        try { return localStorage.getItem("python-course-code") || ""; }
+        catch (error) { return ""; }
+      })(),
+      exportedAt: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "python-course-progress.json";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  importProgress?.addEventListener("click", () => importFile?.click());
+  importFile?.addEventListener("change", () => {
+    const file = importFile.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const snapshot = JSON.parse(String(reader.result));
+        if (snapshot.version !== 1 || !Array.isArray(snapshot.completedQuizIndexes)) {
+          throw new Error("Invalid progress file");
+        }
+        completed.clear();
+        snapshot.completedQuizIndexes
+          .filter((index) => Number.isInteger(index) && index >= 0 && index < quizCards.length)
+          .forEach((index) => completed.add(index));
+        saveCompleted(completed);
+        quizCards.forEach((quiz, index) => {
+          quiz.classList.toggle("quiz-completed", completed.has(index));
+        });
+        if (typeof snapshot.pythonCode === "string") {
+          localStorage.setItem("python-course-code", snapshot.pythonCode);
+          const codeInput = document.querySelector("#python-code");
+          if (codeInput) codeInput.value = snapshot.pythonCode;
+        }
+        updateProgress();
+        if (snapshot.language === "en" && currentLanguage !== "en") languageButton.click();
+        window.alert(currentLanguage === "en"
+          ? "Progress imported successfully."
+          : "Progression importée avec succès.");
+      } catch (error) {
+        window.alert(currentLanguage === "en"
+          ? "This progress file is not valid."
+          : "Ce fichier de progression n'est pas valide.");
+      } finally {
+        importFile.value = "";
+      }
+    };
+    reader.readAsText(file);
+  });
+
   updateProgress();
 }
 
@@ -487,6 +553,84 @@ _course_output.getvalue()
       status.textContent = currentLanguage === "en" ? "Runtime error" : "Erreur d'exécution";
     } finally {
       runButton.disabled = false;
+    }
+  });
+
+  const challengeSelect = playground.querySelector("#challenge-select");
+  const challengeCheck = playground.querySelector(".challenge-check");
+  const challengeResult = playground.querySelector(".challenge-result");
+
+  const challengeTests = {
+    moyenne: `
+def moyenne_test():
+    assert moyenne([12, 15, 18]) == 15.0
+    assert moyenne([-2, 2]) == 0.0
+    try:
+        moyenne([])
+    except ValueError:
+        return
+    raise AssertionError("moyenne([]) doit lever ValueError")
+moyenne_test()
+`,
+    pgcd: `
+def pgcd_test():
+    assert pgcd(84, 30) == 6
+    assert pgcd(-12, -8) == 4
+    assert pgcd(12, 0) == 12
+pgcd_test()
+`,
+    premiers: `
+def premiers_test():
+    assert premiers_jusqua(10) == [2, 3, 5, 7]
+    assert premiers_jusqua(1) == []
+    assert premiers_jusqua(30) == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+premiers_test()
+`
+  };
+
+  challengeCheck?.addEventListener("click", async () => {
+    challengeResult.className = "challenge-result";
+    challengeCheck.disabled = true;
+    challengeResult.textContent = currentLanguage === "en"
+      ? "Loading Python and running tests..."
+      : "Chargement de Python et tests en cours...";
+    try {
+      const pyodide = await loadPyodideRuntime();
+      const code = JSON.stringify(codeInput.value);
+      const test = JSON.stringify(challengeTests[challengeSelect.value]);
+      const result = await pyodide.runPythonAsync(`
+import io
+import traceback
+_challenge_output = io.StringIO()
+try:
+    namespace = {}
+    exec(${code}, namespace)
+    exec(${test}, namespace)
+except BaseException as exc:
+    traceback.print_exc(file=_challenge_output)
+    "FAIL\\n" + _challenge_output.getvalue()
+else:
+    "PASS"
+`);
+      if (String(result).startsWith("PASS")) {
+        challengeResult.className = "challenge-result success";
+        challengeResult.textContent = currentLanguage === "en"
+          ? "Tests passed. Your implementation is valid."
+          : "Tests réussis. Votre implémentation est valide.";
+      } else {
+        challengeResult.className = "challenge-result error";
+        challengeResult.textContent = currentLanguage === "en"
+          ? "Tests failed. Check the function name and edge cases."
+          : "Tests échoués. Vérifiez le nom de la fonction et les cas limites.";
+        codeOutput.textContent = String(result).replace(/^FAIL\n/, "");
+      }
+    } catch (error) {
+      challengeResult.className = "challenge-result error";
+      challengeResult.textContent = currentLanguage === "en"
+        ? "The Python runtime could not be loaded."
+        : "Le moteur Python n'a pas pu être chargé.";
+    } finally {
+      challengeCheck.disabled = false;
     }
   });
 }
